@@ -37,9 +37,9 @@ mpy分支是基于micropython环境的移植版本，主要用于移植到esp32s
 1.在这个分支模式下，在配置程序预先设定好串口和通讯相关功能，不需要在使用时设置串口和通讯波特率。
 2.当前此版本主要为了测试动作是否可以运行以及保存多个json动作后，允许用户使用手机或者电脑的浏览器来启动这些动作。
 3.浏览器操作（电脑和手机浏览器同时也可以把json动作文件上传到板卡存储单元内），同时也可以通过任何形式请求
-"""
+`
 host:port//load_and_run_actions/xxx.json
-"""
+`
 来执行储存在板卡内的json动作文件。
 4.在"读取信息_esp32_mpy.py"内包含舵机ID重命名方法`bus_servo.rename_servo(0xfe, 0x01)`如果不知道舵机ID，通常接一个舵机并且把广播地址(例如0xfe)设置为你需要的舵机ID（例如0x01），然后运行这个方法，即可设置位置ID舵机的ID（舵机救砖）。
 
@@ -48,6 +48,7 @@ host:port//load_and_run_actions/xxx.json
 
 
 ## json动作文件格式
+
 `
 {
   "metadata": {
@@ -89,6 +90,7 @@ host:port//load_and_run_actions/xxx.json
   ]
 }
 `示例
+
 根对象：整个JSON数据是一个对象，包含两个主要的键：metadata 和 actions。
 
 metadata对象：这个对象提供了导出信息的基本元数据。

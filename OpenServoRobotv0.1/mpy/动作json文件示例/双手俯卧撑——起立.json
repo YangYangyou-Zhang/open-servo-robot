@@ -1,0 +1,614 @@
+{
+  "metadata": {
+    "export_time": "20250717_181202",
+    "total_actions": 11,
+    "controller": "LX225BusServo"
+  },
+  "actions": [
+    {
+      "delay": 1000,
+      "servos": [
+        {
+          "id": 1,
+          "position": 502,
+          "mode": 0
+        },
+        {
+          "id": 2,
+          "position": 628,
+          "mode": 0
+        },
+        {
+          "id": 3,
+          "position": 406,
+          "mode": 0
+        },
+        {
+          "id": 4,
+          "position": 500,
+          "mode": 0
+        },
+        {
+          "id": 5,
+          "position": 377,
+          "mode": 0
+        },
+        {
+          "id": 6,
+          "position": 881,
+          "mode": 0
+        },
+        {
+          "id": 7,
+          "position": 794,
+          "mode": 0
+        },
+        {
+          "id": 8,
+          "position": 234,
+          "mode": 0
+        },
+        {
+          "id": 9,
+          "position": 811,
+          "mode": 0
+        },
+        {
+          "id": 10,
+          "position": 257,
+          "mode": 0
+        }
+      ]
+    },
+    {
+      "delay": 1000,
+      "servos": [
+        {
+          "id": 1,
+          "position": 502,
+          "mode": 0
+        },
+        {
+          "id": 2,
+          "position": 629,
+          "mode": 0
+        },
+        {
+          "id": 3,
+          "position": 406,
+          "mode": 0
+        },
+        {
+          "id": 4,
+          "position": 500,
+          "mode": 0
+        },
+        {
+          "id": 5,
+          "position": 377,
+          "mode": 0
+        },
+        {
+          "id": 6,
+          "position": 875,
+          "mode": 0
+        },
+        {
+          "id": 7,
+          "position": 729,
+          "mode": 0
+        },
+        {
+          "id": 8,
+          "position": 13,
+          "mode": 0
+        },
+        {
+          "id": 9,
+          "position": 749,
+          "mode": 0
+        },
+        {
+          "id": 10,
+          "position": 38,
+          "mode": 0
+        }
+      ]
+    },
+    {
+      "delay": 1000,
+      "servos": [
+        {
+          "id": 1,
+          "position": 501,
+          "mode": 0
+        },
+        {
+          "id": 2,
+          "position": 629,
+          "mode": 0
+        },
+        {
+          "id": 3,
+          "position": 405,
+          "mode": 0
+        },
+        {
+          "id": 4,
+          "position": 500,
+          "mode": 0
+        },
+        {
+          "id": 5,
+          "position": 376,
+          "mode": 0
+        },
+        {
+          "id": 6,
+          "position": 881,
+          "mode": 0
+        },
+        {
+          "id": 7,
+          "position": 795,
+          "mode": 0
+        },
+        {
+          "id": 8,
+          "position": 235,
+          "mode": 0
+        },
+        {
+          "id": 9,
+          "position": 809,
+          "mode": 0
+        },
+        {
+          "id": 10,
+          "position": 257,
+          "mode": 0
+        }
+      ]
+    },
+    {
+      "delay": 1000,
+      "servos": [
+        {
+          "id": 1,
+          "position": 501,
+          "mode": 0
+        },
+        {
+          "id": 2,
+          "position": 629,
+          "mode": 0
+        },
+        {
+          "id": 3,
+          "position": 406,
+          "mode": 0
+        },
+        {
+          "id": 4,
+          "position": 500,
+          "mode": 0
+        },
+        {
+          "id": 5,
+          "position": 377,
+          "mode": 0
+        },
+        {
+          "id": 6,
+          "position": 875,
+          "mode": 0
+        },
+        {
+          "id": 7,
+          "position": 728,
+          "mode": 0
+        },
+        {
+          "id": 8,
+          "position": 13,
+          "mode": 0
+        },
+        {
+          "id": 9,
+          "position": 749,
+          "mode": 0
+        },
+        {
+          "id": 10,
+          "position": 37,
+          "mode": 0
+        }
+      ]
+    },
+    {
+      "delay": 1000,
+      "servos": [
+        {
+          "id": 1,
+          "position": 502,
+          "mode": 0
+        },
+        {
+          "id": 2,
+          "position": 629,
+          "mode": 0
+        },
+        {
+          "id": 3,
+          "position": 405,
+          "mode": 0
+        },
+        {
+          "id": 4,
+          "position": 500,
+          "mode": 0
+        },
+        {
+          "id": 5,
+          "position": 378,
+          "mode": 0
+        },
+        {
+          "id": 6,
+          "position": 881,
+          "mode": 0
+        },
+        {
+          "id": 7,
+          "position": 795,
+          "mode": 0
+        },
+        {
+          "id": 8,
+          "position": 234,
+          "mode": 0
+        },
+        {
+          "id": 9,
+          "position": 812,
+          "mode": 0
+        },
+        {
+          "id": 10,
+          "position": 257,
+          "mode": 0
+        }
+      ]
+    },
+    {
+      "delay": 1000,
+      "servos": [
+        {
+          "id": 1,
+          "position": 693,
+          "mode": 0
+        },
+        {
+          "id": 2,
+          "position": 950,
+          "mode": 0
+        },
+        {
+          "id": 3,
+          "position": 403,
+          "mode": 0
+        },
+        {
+          "id": 4,
+          "position": 360,
+          "mode": 0
+        },
+        {
+          "id": 5,
+          "position": 47,
+          "mode": 0
+        },
+        {
+          "id": 6,
+          "position": 876,
+          "mode": 0
+        },
+        {
+          "id": 7,
+          "position": 795,
+          "mode": 0
+        },
+        {
+          "id": 8,
+          "position": 465,
+          "mode": 0
+        },
+        {
+          "id": 9,
+          "position": 813,
+          "mode": 0
+        },
+        {
+          "id": 10,
+          "position": 443,
+          "mode": 0
+        }
+      ]
+    },
+    {
+      "delay": 1000,
+      "servos": [
+        {
+          "id": 1,
+          "position": 694,
+          "mode": 0
+        },
+        {
+          "id": 2,
+          "position": 950,
+          "mode": 0
+        },
+        {
+          "id": 3,
+          "position": 398,
+          "mode": 0
+        },
+        {
+          "id": 4,
+          "position": 360,
+          "mode": 0
+        },
+        {
+          "id": 5,
+          "position": 47,
+          "mode": 0
+        },
+        {
+          "id": 6,
+          "position": 876,
+          "mode": 0
+        },
+        {
+          "id": 7,
+          "position": 439,
+          "mode": 0
+        },
+        {
+          "id": 8,
+          "position": 547,
+          "mode": 0
+        },
+        {
+          "id": 9,
+          "position": 442,
+          "mode": 0
+        },
+        {
+          "id": 10,
+          "position": 566,
+          "mode": 0
+        }
+      ]
+    },
+    {
+      "delay": 1000,
+      "servos": [
+        {
+          "id": 1,
+          "position": 607,
+          "mode": 0
+        },
+        {
+          "id": 2,
+          "position": 873,
+          "mode": 0
+        },
+        {
+          "id": 3,
+          "position": 399,
+          "mode": 0
+        },
+        {
+          "id": 4,
+          "position": 360,
+          "mode": 0
+        },
+        {
+          "id": 5,
+          "position": 121,
+          "mode": 0
+        },
+        {
+          "id": 6,
+          "position": 876,
+          "mode": 0
+        },
+        {
+          "id": 7,
+          "position": 439,
+          "mode": 0
+        },
+        {
+          "id": 8,
+          "position": 547,
+          "mode": 0
+        },
+        {
+          "id": 9,
+          "position": 442,
+          "mode": 0
+        },
+        {
+          "id": 10,
+          "position": 566,
+          "mode": 0
+        }
+      ]
+    },
+    {
+      "delay": 1000,
+      "servos": [
+        {
+          "id": 1,
+          "position": 502,
+          "mode": 0
+        },
+        {
+          "id": 2,
+          "position": 873,
+          "mode": 0
+        },
+        {
+          "id": 3,
+          "position": 516,
+          "mode": 0
+        },
+        {
+          "id": 4,
+          "position": 526,
+          "mode": 0
+        },
+        {
+          "id": 5,
+          "position": 122,
+          "mode": 0
+        },
+        {
+          "id": 6,
+          "position": 505,
+          "mode": 0
+        },
+        {
+          "id": 7,
+          "position": 439,
+          "mode": 0
+        },
+        {
+          "id": 8,
+          "position": 547,
+          "mode": 0
+        },
+        {
+          "id": 9,
+          "position": 442,
+          "mode": 0
+        },
+        {
+          "id": 10,
+          "position": 566,
+          "mode": 0
+        }
+      ]
+    },
+    {
+      "delay": 1000,
+      "servos": [
+        {
+          "id": 1,
+          "position": 501,
+          "mode": 0
+        },
+        {
+          "id": 2,
+          "position": 498,
+          "mode": 0
+        },
+        {
+          "id": 3,
+          "position": 502,
+          "mode": 0
+        },
+        {
+          "id": 4,
+          "position": 501,
+          "mode": 0
+        },
+        {
+          "id": 5,
+          "position": 500,
+          "mode": 0
+        },
+        {
+          "id": 6,
+          "position": 502,
+          "mode": 0
+        },
+        {
+          "id": 7,
+          "position": 129,
+          "mode": 0
+        },
+        {
+          "id": 8,
+          "position": 502,
+          "mode": 0
+        },
+        {
+          "id": 9,
+          "position": 129,
+          "mode": 0
+        },
+        {
+          "id": 10,
+          "position": 501,
+          "mode": 0
+        }
+      ]
+    },
+    {
+      "delay": 1000,
+      "servos": [
+        {
+          "id": 1,
+          "position": 502,
+          "mode": 0
+        },
+        {
+          "id": 2,
+          "position": 497,
+          "mode": 0
+        },
+        {
+          "id": 3,
+          "position": 502,
+          "mode": 0
+        },
+        {
+          "id": 4,
+          "position": 502,
+          "mode": 0
+        },
+        {
+          "id": 5,
+          "position": 500,
+          "mode": 0
+        },
+        {
+          "id": 6,
+          "position": 502,
+          "mode": 0
+        },
+        {
+          "id": 7,
+          "position": 128,
+          "mode": 0
+        },
+        {
+          "id": 8,
+          "position": 502,
+          "mode": 0
+        },
+        {
+          "id": 9,
+          "position": 128,
+          "mode": 0
+        },
+        {
+          "id": 10,
+          "position": 502,
+          "mode": 0
+        }
+      ]
+    }
+  ]
+}

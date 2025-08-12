@@ -1,0 +1,39 @@
+{
+  "metadata": {
+    "export_time": "20231023_153045",
+    "total_actions": 2,
+    "controller": "LX225BusServo"
+  },
+  "actions": [
+    {
+      "delay": 1000,
+      "servos": [
+        {
+          "id": 1,
+          "position": 500,
+          "mode": 0
+        },
+        {
+          "id": 2,
+          "position": 300,
+          "mode": 0
+        }
+      ]
+    },
+    {
+      "delay": 1500,
+      "servos": [
+        {
+          "id": 1,
+          "position": 800,
+          "mode": 0
+        },
+        {
+          "id": 3,
+          "position": 150,
+          "mode": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,10 @@
-OpenServoRobot  
+####OpenServoRobot  
 
-by 洋洋柚
+##by 洋洋柚
 
 
 
-## 项目简介
+### 项目简介
 此项目基于Python和micropython环境，提供前端flask/microdot来实现用户对总线舵机的调试与编程
 mpy为嵌入式驱动环境，兼容esp32s3、esp32c3、esp32、esp8266/8285等主流可运行micropython的MCU。
 在py分支中，提供完整的功能，通常在windows平台运行，用户也可将这个分支迁移到linux平台使用。
@@ -16,7 +16,7 @@ v0.1版本问题：目前虽然仅支持LX225BusServo总线舵机硬件，但在
 
 
 
-## 关于py分支
+### 关于py分支
 py分支是基于python环境的可移植版本，主要用于windows平台，用户也可以在linux平台下使用。
 在这个分支中，我们使用python的标准库和模块，但在舵机的驱动程序保持与mpy分支相同的接口以提高通用和兼容性。
 在支持完整的python平台的前提下，由于拥有更大的算力资源与内存，因此包含了全部的调试功能。
@@ -31,7 +31,7 @@ py分支是基于python环境的可移植版本，主要用于windows平台，�
 
 
 
-## 关于mpy分支
+### 关于mpy分支
 mpy分支是基于micropython环境的移植版本，主要用于移植到esp32s3、esp32c3、esp32、esp8266/8285等主流MCU。
 在这个分支中，我们使用micropython的标准库和模块，但在舵机的驱动程序保持与py分支相同的接口以提高通用和兼容性。
 
@@ -48,8 +48,8 @@ host:port//load_and_run_actions/xxx.json
 
 
 
-## json动作文件格式
-示例```
+### json动作文件格式
+```
 {
   "metadata": {
     "export_time": "20241023_153045",

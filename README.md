@@ -1,4 +1,5 @@
-OpenServoRobotv0.1
+OpenServoRobot  
+
 by 洋洋柚
 
 
@@ -48,7 +49,7 @@ host:port//load_and_run_actions/xxx.json
 
 
 ## json动作文件格式
-```
+示例```
 {
   "metadata": {
     "export_time": "20241023_153045",
@@ -88,7 +89,7 @@ host:port//load_and_run_actions/xxx.json
     }
   ]
 }
-```示例
+```
 根对象：整个JSON数据是一个对象，包含两个主要的键：metadata 和 actions。
 
 metadata对象：这个对象提供了导出信息的基本元数据。

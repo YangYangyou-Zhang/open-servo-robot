@@ -16,6 +16,11 @@ Control LX-225 bus servos from Windows, Linux or a phone. Teach poses, combine p
 | 从其他程序调用<br>Integrate a client | [HTTP 接口与调用示例 / API and examples](docs/API.md) |
 | 查看实测范围<br>Check test coverage | [测试结果与复测步骤 / Results and reproduction](docs/TESTING.md) |
 
+## 板卡快速连接 / Board quick start
+
+使用[默认配置](src/mpy/board_config.py)时，连接热点 **`OpenServo`**，输入密码 **`12345678`**，再打开 [http://192.168.4.1/](http://192.168.4.1/)。此密码公开，接入实物舵机前请按[板卡指南](docs/board.md)更换。<br>
+With the [default settings](src/mpy/board_config.py), join **`OpenServo`** with password **`12345678`** and open [http://192.168.4.1/](http://192.168.4.1/). This password is public. [Change it](docs/board.md) before connecting physical servos.
+
 ## 桌面快速试用 / Desktop quick start
 
 先按[桌面指南](docs/desktop.md)安装依赖。在 [src/desktop/](src/desktop/) 中运行对应命令。只复制这个文件夹也能启动，两个脚本都自动打开浏览器。<br>

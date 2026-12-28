@@ -2,8 +2,11 @@
 
 [项目首页 / Home](../README.md) · [板卡入口 / Board entry point](../src/mpy/main.py) · [构建脚本 / Build script](../tools/build.py) · [接线与安全 / Wiring and safety](hardware.md)
 
-已部署的 ESP32-C3 默认运行模拟器。连接 `OpenServo` 热点，打开 [http://192.168.4.1/](http://192.168.4.1/)，即可[录制和回放动作](actions.md)。默认密码在串口启动日志中，文末也提供了读取命令。<br>
-The deployed ESP32-C3 starts in simulation by default. Join `OpenServo`, open [http://192.168.4.1/](http://192.168.4.1/) and follow the [teaching guide](actions.md). Find the default password in the boot log or use the command at the end of this page.
+按默认配置部署后，ESP32-C3 启动模拟器。用手机连接 **`OpenServo`** 热点，输入 **`12345678`**，打开 [http://192.168.4.1/](http://192.168.4.1/)，即可[录制和回放动作](actions.md)。<br>
+The ESP32-C3 starts in simulation with the default settings. Join **`OpenServo`** on your phone with password **`12345678`**, open [http://192.168.4.1/](http://192.168.4.1/) and follow the [teaching guide](actions.md).
+
+**默认密码公开。** 热点内的其他用户也能启动动作。接入实物前，请在部署目录的 `board_config.py` 中将 `AP_PASSWORD` 改为自己的密码。<br>
+**The default password is public.** Other users on the hotspot can start motion. Before connecting real servos, set a private `AP_PASSWORD` in the deployment copy of `board_config.py`.
 
 ## 1. 选择部署方式 / Choose a deployment format
 
@@ -35,7 +38,7 @@ Edit `board_config.py` in the deployment folder. The first build copies the [tem
 | `UART_PORT` / `UART_TX` / `UART_RX` | `1` / `7` / `8` | 仅为本次 C3 参考接线。请查板卡原理图，避开 Flash、启动绑带和已占用引脚。<br>Bench C3 reference only. Check the schematic for flash, strapping and reserved pins. |
 | `BAUDRATE` / `HTTP_PORT` | `115200` / `80` | 分别是舵机总线波特率和网页端口。<br>Servo bus baud rate and web port. |
 | `STA_SSID` / `STA_PASSWORD` | 空<br>Empty | 可填写可信的 2.4 GHz 网络。若约 10 秒内未连接，会回退到热点。连接成功时从串口查看 IP。<br>Optionally set a trusted 2.4 GHz network. The board falls back to its AP after about 10 seconds without a connection. Check serial output for the assigned IP. |
-| `AP_SSID` / `AP_PASSWORD` | `OpenServo` / 空<br>`OpenServo` / empty | 留空时随机生成密码并保存在板上 `.ap-key`，每次启动热点时打印。自定义密码建议用 8–63 个可打印 ASCII 字符。<br>An empty password generates a random key stored in `.ap-key` on the board and printed at AP startup. Use 8–63 printable ASCII characters for a custom password. |
+| `AP_SSID` / `AP_PASSWORD` | `OpenServo` / `12345678` | 固定密码优先于板上的 `.ap-key`。自定义密码建议用 8–63 个可打印 ASCII 字符。设为 `''` 时，板卡会读取 `.ap-key`，文件不存在时才生成并保存随机密码。<br>A fixed password takes priority over `.ap-key`. Use 8–63 printable ASCII characters for a custom password. Set `AP_PASSWORD` to `''` to reuse `.ap-key` or generate and save a random password if the file is missing. |
 | `SYNC_IDS` | `()` | 默认关闭。例如 `(1, 2)` 要求每帧的位置组恰好为 1、2。<br>Off by default. With `(1, 2)`, every frame must address exactly IDs 1 and 2 in position mode. |
 | `MAX_FILE_BYTES` | `262144` | 默认最大 256 KiB，另需预留临时文件空间。<br>Default limit of 256 KiB. Allow extra space for the temporary file. |
 
@@ -67,8 +70,13 @@ python -m mpremote connect COM3 fs cp board_config.py main.py readout.py index.h
 python -m mpremote connect COM3 fs cp board_config.py main.py readout.py index.html action_core.py controller.py LX225BusServo_mi.py microdot.py sim_uart.py store.py LICENSE Microdot-LICENSE.txt : + reset
 ```
 
-热点启动后，从串口启动日志查看密码。使用默认随机密码时，也可在空闲状态下运行下列命令查看并复位。`mpremote` 会中断正在运行的程序。若复位后 Wi-Fi 显示已连接但页面超时，请重新连接板卡热点。<br>
-Read the AP password in the serial boot log. With the default random key, the command below displays it and resets the idle board. `mpremote` interrupts the running program. If Wi-Fi appears connected after reset but the page times out, rejoin the board AP.
+## 4. 更新旧板卡的热点密码 / Update the password on an existing board
+
+若沿用旧配置，重新构建会保留旧密码。要切换到新默认值，只需在现有部署配置中将 `AP_PASSWORD` 改为 `'12345678'`，保留其他设置，重新上传 `board_config.py` 并重启板卡。无需删除 `.ap-key`。手机若记住了旧密码，请忘记该热点后重新连接。<br>
+Rebuilding preserves an existing configuration. To use the new default, set `AP_PASSWORD` to `'12345678'` in your deployment copy, keep the other settings, upload `board_config.py` and restart the board. You can leave `.ap-key` in place. If your phone saved the old password, forget the network and reconnect.
+
+仅当 `AP_PASSWORD = ''` 时，下列命令读到的才是当前随机密码。请在板卡空闲时运行，`mpremote` 会中断程序并复位板卡。<br>
+The command below shows the active random password only when `AP_PASSWORD = ''`. Run it while the board is idle because `mpremote` interrupts the program and resets the board.
 
 ```sh
 python -m mpremote connect COM3 fs cat :.ap-key + reset

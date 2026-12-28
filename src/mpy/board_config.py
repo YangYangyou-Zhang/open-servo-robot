@@ -8,6 +8,6 @@ SYNC_IDS = ()  # only on a private bus, with ALL position servos listed
 STA_SSID = ''
 STA_PASSWORD = ''
 AP_SSID = 'OpenServo'
-AP_PASSWORD = ''  # empty generates a random password persisted in .ap-key
+AP_PASSWORD = '12345678'  # Public demo password. Set to '' to generate or reuse .ap-key.
 HTTP_PORT = 80
 MAX_FILE_BYTES = 262144

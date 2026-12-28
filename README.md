@@ -18,8 +18,11 @@ Control LX-225 bus servos from Windows, Linux or a phone. Teach poses, combine p
 
 ## 板卡快速连接 / Board quick start
 
-使用[默认配置](src/mpy/board_config.py)时，连接热点 **`OpenServo`**，输入密码 **`12345678`**，再打开 [http://192.168.4.1/](http://192.168.4.1/)。此密码公开，接入实物舵机前请按[板卡指南](docs/board.md)更换。<br>
-With the [default settings](src/mpy/board_config.py), join **`OpenServo`** with password **`12345678`** and open [http://192.168.4.1/](http://192.168.4.1/). This password is public. [Change it](docs/board.md) before connecting physical servos.
+使用[默认配置](src/mpy/board_config.py)时，连接热点 **`OpenServo`**，输入密码 **`12345678`**，再打开 [http://192.168.4.1/](http://192.168.4.1/)。<br>
+With the [default settings](src/mpy/board_config.py), join **`OpenServo`** with password **`12345678`** and open [http://192.168.4.1/](http://192.168.4.1/).
+
+**接入真实舵机后，建议在首次给舵机通电前自行更换默认热点密码。** 默认密码公开，其他人连入热点后也能启动动作。更换方法见[板卡指南第 4 节](docs/board.md)。<br>
+**Once you connect physical servos, we recommend changing the default hotspot password before powering them on.** The password is public, and anyone who joins the hotspot can start a motion sequence. See [section 4 of the board guide](docs/board.md).
 
 ## 桌面快速试用 / Desktop quick start
 

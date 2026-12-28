@@ -15,5 +15,5 @@
   **ID recovery.** Broadcast ID 254 affects the entire bus. Physically disconnect every other servo, check the confirmation and enter “确认恢复”. A scan cannot rule out several servos sharing one ID.
 - **同步启动。** 默认逐台发送。仅对独占且已核对全部 ID 的总线启用同步。位置目标用 `0x07` 预载并经 `0x08` 回读目标和时间，全部一致后才广播 `0x0B`。取消或回读失败时不启动。预载可能残留，请勿由其他主控发送启动。速度指令单独下发。<br>
   **Synchronized start.** Commands normally go out one ID at a time. Enable sync only on an exclusive bus with every ID accounted for. Position targets load via `0x07`. The controller compares each target and duration via `0x08` before broadcasting `0x0B`. Cancellation or failed readback prevents launch. A pending target can remain, so keep other controllers off the bus. Motor commands are sent separately.
-- **网络。** 服务没有用户账户或控制权限隔离，同一网络内的客户端可以启动动作。仅在可信局域网或加密热点使用，禁止公网端口映射。<br>
-  **Network.** The service has no user accounts or per-client access control. A reachable client can start motion. Use only a trusted LAN or encrypted AP and keep the service off the public internet.
+- **网络。** 使用板卡热点控制真实舵机时，建议在舵机通电前按[板卡指南第 4 节](board.md)更换默认热点密码。控制页面没有独立登录验证，任何能访问它的人都能启动动作。仅在可信局域网或加密热点使用，禁止公网端口映射。<br>
+  **Network.** When controlling physical servos over the board’s hotspot, we recommend changing the default password before powering the servos. See [section 4 of the board guide](board.md). The console has no separate login, so anyone who can reach it can start a motion sequence. Use only a trusted LAN or encrypted hotspot and keep the service off the public internet.

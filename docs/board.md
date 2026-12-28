@@ -5,8 +5,8 @@
 按默认配置部署后，ESP32-C3 启动模拟器。用手机连接 **`OpenServo`** 热点，输入 **`12345678`**，打开 [http://192.168.4.1/](http://192.168.4.1/)，即可[录制和回放动作](actions.md)。<br>
 The ESP32-C3 starts in simulation with the default settings. Join **`OpenServo`** on your phone with password **`12345678`**, open [http://192.168.4.1/](http://192.168.4.1/) and follow the [teaching guide](actions.md).
 
-**默认密码公开。** 热点内的其他用户也能启动动作。接入实物前，请在部署目录的 `board_config.py` 中将 `AP_PASSWORD` 改为自己的密码。<br>
-**The default password is public.** Other users on the hotspot can start motion. Before connecting real servos, set a private `AP_PASSWORD` in the deployment copy of `board_config.py`.
+**接入真实舵机后，建议自行更换默认热点密码。** `12345678` 便于试用模拟器，但任何连入热点的人都能启动动作。建议在给舵机通电前按第 4 节设置专用密码。<br>
+**We recommend changing the default hotspot password when using physical servos.** `12345678` makes it easy to try the simulator, but anyone on the hotspot can start a motion sequence. Follow section 4 to set a private password before powering the servos.
 
 ## 1. 选择部署方式 / Choose a deployment format
 
@@ -70,10 +70,17 @@ python -m mpremote connect COM3 fs cp board_config.py main.py readout.py index.h
 python -m mpremote connect COM3 fs cp board_config.py main.py readout.py index.html action_core.py controller.py LX225BusServo_mi.py microdot.py sim_uart.py store.py LICENSE Microdot-LICENSE.txt : + reset
 ```
 
-## 4. 更新旧板卡的热点密码 / Update the password on an existing board
+## 4. 更换热点密码 / Change the hotspot password
 
-若沿用旧配置，重新构建会保留旧密码。要切换到新默认值，只需在现有部署配置中将 `AP_PASSWORD` 改为 `'12345678'`，保留其他设置，重新上传 `board_config.py` 并重启板卡。无需删除 `.ap-key`。手机若记住了旧密码，请忘记该热点后重新连接。<br>
-Rebuilding preserves an existing configuration. To use the new default, set `AP_PASSWORD` to `'12345678'` in your deployment copy, keep the other settings, upload `board_config.py` and restart the board. You can leave `.ap-key` in place. If your phone saved the old password, forget the network and reconnect.
+1. 保持舵机断电。打开部署目录中的 `board_config.py`，将 `AP_PASSWORD` 改为自己的密码，建议使用 8–63 个可打印 ASCII 字符。保留其他设置。<br>
+   Keep servo power disconnected. Edit `AP_PASSWORD` in the deployment copy of `board_config.py`. Use a private password of 8–63 printable ASCII characters and keep the other settings intact.
+2. 将修改后的 `board_config.py` 上传到板卡根目录，重启板卡。固定密码优先于 `.ap-key`，无需删除该文件。<br>
+   Upload the edited `board_config.py` to the board’s root directory and restart the board. A fixed password takes priority over `.ap-key`, so you can leave that file in place.
+3. 用新密码重新连接热点，确认可以打开控制页面。若手机仍使用旧密码，请先忘记该网络再连接。<br>
+   Rejoin the hotspot with the new password and check that the control page opens. If your phone still uses the old password, forget the network and reconnect.
+
+重新构建会保留已有的部署配置。旧板卡如需恢复模拟试用的默认密码，可按以上步骤将 `AP_PASSWORD` 设为 `'12345678'`。<br>
+Rebuilding preserves existing deployment settings. To restore the default password for simulator use on an older board, follow the steps above with `AP_PASSWORD` set to `'12345678'`.
 
 仅当 `AP_PASSWORD = ''` 时，下列命令读到的才是当前随机密码。请在板卡空闲时运行，`mpremote` 会中断程序并复位板卡。<br>
 The command below shows the active random password only when `AP_PASSWORD = ''`. Run it while the board is idle because `mpremote` interrupts the program and resets the board.

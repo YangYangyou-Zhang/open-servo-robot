@@ -1,0 +1,14 @@
+{
+  "metadata": {"controller": "LX225BusServo", "total_actions": 3},
+  "actions": [
+    {"delay": 500, "hold_ms": 200, "servos": [
+      {"id": 1, "mode": 0, "position": 550},
+      {"id": 2, "mode": 1, "speed": -100}
+    ]},
+    {"delay": 500, "hold_ms": 200, "servos": [
+      {"id": 1, "mode": 0, "position": 500},
+      {"id": 2, "mode": 1, "speed": 100}
+    ]},
+    {"delay": 200, "hold_ms": 0, "servos": [{"id": 2, "mode": 1, "speed": 0}]}
+  ]
+}

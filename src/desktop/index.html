@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9e6f2">
+<title>舵机控制台 · v0.2</title>
+<style>
+:root{color-scheme:light;--ink:#1d2e4b;--sub:#526483;--line:#d9e2f1;--blue:#355ab7;--sky:#e7efff;--rose:#ac284e;--pink:#ffe8ef;--green:#136556;--mint:#dbf6ed;--gold:#814609;--sand:#fff0d5;--gap:14px;--pad:16px;--top:env(safe-area-inset-top,0px);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e4eafa;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 47% 12%,#fff9,transparent 55%),linear-gradient(125deg,#ffffff38,#ffffff63),linear-gradient(120deg,#FBC7DD,#89C2FF)}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1{font-size:18px;letter-spacing:.025em}h2{font-size:17px}h3{font-size:15px}strong,b,h1,h2,h3{font-weight:700}small,.hint{font-size:12px;color:var(--sub)}.hint{line-height:1.65;overflow-wrap:anywhere}.sub{color:var(--sub)}.bad{color:var(--rose)}.good{color:var(--green)}.wrap{overflow-wrap:anywhere}.grow{flex:1}.end{margin-left:auto}.row,.flow,.heading,.actions{display:flex;align-items:center;gap:8px}.flow,.heading,.actions{flex-wrap:wrap}.heading{justify-content:space-between;gap:8px 12px}.actions{gap:6px}.stack,.column{display:grid;align-content:start;gap:var(--gap)}.stack{gap:10px}.tight{gap:5px}.clip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ico{height:18px;width:18px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none;pointer-events:none}.symbols{width:0;height:0;position:absolute;overflow:hidden}
+button,input,select{font:inherit;color:inherit;outline-offset:3px;accent-color:var(--blue);-webkit-tap-highlight-color:transparent}button,select,input[type=checkbox],input[type=range]{cursor:pointer}button{min-height:40px;padding:7px 14px;display:inline-flex;justify-content:center;align-items:center;gap:6px;border:1px solid transparent;border-radius:99px;background:var(--sky);color:#284eaa;font-weight:600;white-space:nowrap;touch-action:manipulation;transition:background .14s,box-shadow .14s,transform .14s}button.primary{background:linear-gradient(115deg,#4968cb,#3057b4);color:white;box-shadow:0 4px 9px #335db426}button.soft{background:#ffffffcf;border-color:var(--line);color:#334968}button.quiet{background:transparent;padding-inline:8px}button.danger{background:var(--pink);color:var(--rose)}button.stop{background:#b62447;color:white;box-shadow:0 4px 10px #a3164129;min-height:43px;padding:8px 17px;font-size:15px;letter-spacing:.05em;flex:none}button.icon{padding:8px;width:39px;flex:none}button.sm,.sm button{min-height:34px;padding:5px 10px;font-size:13px;gap:4px}.sm .ico,button.sm .ico{width:16px;height:16px}button:disabled,input:disabled,select:disabled{opacity:.5;cursor:default;box-shadow:none}button:active:not(:disabled){transform:translateY(1px)}:focus-visible{outline:3px solid #547be7;outline-offset:2px}
+@media(hover:hover){button:hover:not(:disabled){box-shadow:0 2px 8px #2d458528;filter:brightness(.96)}.frame:hover{border-color:#99b4ec}}
+input:not([type=range],[type=checkbox],[type=file]),select{height:40px;border:1px solid #cdd8ea;background:#ffffffec;border-radius:12px;padding:5px 10px;max-width:100%;font-size:16px}input[type=number]{text-align:center;width:5em;appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}input[type=number].short{width:3.6em;padding-inline:4px}input[type=number].baud{width:6.2em}input:invalid:not(:placeholder-shown){border-color:#be5270}input[type=checkbox]{width:18px;height:18px;flex:none;margin:0}.check{display:inline-flex;gap:7px;align-items:center;cursor:pointer;font-weight:600}.check:has(input:disabled){cursor:default}.field{display:grid;gap:5px;color:var(--sub);font-size:13px;font-weight:600}.field input,.field select{width:100%;color:var(--ink);font-weight:500}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=range]{appearance:none;width:100%;height:32px;background:transparent;margin:0;touch-action:pan-y}input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:10px;background:linear-gradient(to right,#6b8ee4 var(--fill),#dce6f6 var(--fill))}input[type=range]::-moz-range-track{height:7px;border-radius:10px;background:linear-gradient(to right,#6b8ee4 var(--fill),#dce6f6 var(--fill))}input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-7.5px;border-radius:50%;border:3px solid white;background:#3e65c7;box-shadow:0 1px 5px #16376966}input[type=range]::-moz-range-thumb{width:16px;height:16px;border:3px solid white;border-radius:50%;background:#3e65c7;box-shadow:0 1px 5px #16376966}
+.shell{width:min(1240px,calc(100% - 24px));margin:auto}.bar{position:sticky;top:0;background:linear-gradient(100deg,#fff3f9f0,#f1f6ffef);backdrop-filter:blur(18px);z-index:10;border-bottom:1px solid #fffe;padding-top:var(--top);box-shadow:0 2px 12px #1a35640a}.brand{gap:8px;flex:none}.logo{width:36px;height:36px;flex:none}.version{font-size:12px;font-weight:600;color:var(--sub);display:none}.barline{gap:8px;min-height:66px}.tag,.badge{font-size:12px;font-weight:650;line-height:1.45;border-radius:99px;padding:5px 10px;color:#3f5575;background:#e9eef7;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.tag:before{content:"";width:7px;height:7px;border-radius:100%;background:currentColor;flex:none}.real{background:var(--mint);color:var(--green)}.sim,.warn{background:var(--sand);color:var(--gold)}.error{background:var(--pink);color:var(--rose)}.accent{background:var(--sky);color:var(--blue)}.live{padding-bottom:9px;font-size:13px}.live progress{flex:1}.busy{font-size:13px;color:var(--blue);padding-bottom:8px}.spin{width:15px;height:15px;border-radius:100%;border:2px solid #bfd0ee;border-top-color:currentColor;animation:spin .8s linear infinite;flex:none}@keyframes spin{to{transform:rotate(360deg)}}
+main.shell{padding-top:var(--gap);display:grid;gap:var(--gap)}.panel{background:#ffffffce;border:1px solid #fffe;box-shadow:0 8px 28px #2233640c,inset 0 1px 1px #fff9;border-radius:22px;padding:var(--pad);display:grid;gap:14px;align-content:start}.title-icon{display:grid;place-items:center;flex:none;color:var(--blue);background:#e4edff;border-radius:12px;width:34px;height:34px}.title-icon .ico{width:20px;height:20px}.title-icon.blush{background:#ffe6ef;color:#ae365e}.title-icon.lilac{background:#ede8ff;color:#684eb4}.notice{border-radius:14px;padding:10px 14px;font-size:13px;overflow-wrap:anywhere}.notice.error{border:1px solid #ffb9cf}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#ffffffa8;padding:4px;border-radius:99px;border:1px solid #fff}.tabs button{background:transparent;color:var(--sub);padding-inline:6px}.tabs button[aria-pressed=true]{color:var(--blue);background:#fff;box-shadow:0 3px 9px #31508821}.layout{display:grid;gap:var(--gap)}.column{display:contents}
+body:not([data-view=servos]) :is(#link,#bus),body:not([data-view=actions]) #sequence,body:not([data-view=files]) #library,body[data-view=files] #recorder,body[data-view=actions] #recorder:not(.ready){display:none}.connection{display:flex;align-items:center;gap:10px}.connection .field{min-width:0}.connection select{width:100%}#pyControls{display:flex;align-items:end;flex-wrap:wrap;gap:10px}#portField{flex:1 0 100%}#connect{flex:1}#statusText{overflow-wrap:anywhere}.scan{gap:6px}.scan .short{flex:0 1 56px}.batch{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}.batch .check{font-size:13px}.scroll{max-height:60vh;overflow:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#acbfdf transparent;padding:3px;margin:-3px}.units{display:grid;gap:10px}.unit,.entry,.frame{border-radius:17px;border:1px solid var(--line);background:#ffffffdb}.unit{padding:12px;display:grid;gap:9px}.unit.chosen{border-color:#95b0eb;background:linear-gradient(115deg,#f4f8ff,#fff)}.unit.failed{border-color:#e7a4b8}.unit .mode{padding:4px 6px;height:35px;font-size:14px;font-weight:600}.unit-id{font-size:16px;font-weight:750}.stats{font-size:13px;gap:7px 13px;color:var(--sub)}.stats .ico{width:16px;height:16px}.stats b{color:var(--ink)}.stats span{display:inline-flex;gap:4px;align-items:center}.track{display:flex;align-items:center;gap:9px;color:var(--sub);font-size:12px}.track span{flex:none}.steps{display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr 1fr;gap:5px}.steps input[type=number]{width:100%;padding-inline:2px;font-weight:700}.steps button{padding:5px 3px}.jog{flex:1;min-height:46px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.jog.held{background:var(--rose);color:white;box-shadow:0 0 0 4px #ffccda}.empty{border-radius:16px;border:1px dashed #c5d4ea;background:#f8faffab;padding:22px 12px;text-align:center;display:grid;gap:5px;justify-items:center}.empty>svg{color:#6484c8;margin-bottom:4px}.empty .ico{width:31px;height:31px;stroke-width:1.45}.empty p{font-size:13px;color:var(--sub)}.empty button{margin-top:7px}.record{background:linear-gradient(125deg,#fff3f9ef,#f8faffec)}.record-btn{background:#af345c;color:white}.record-btn .ico{width:16px;height:16px}.record-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.record-actions button:first-child{grid-column:1/-1}.playback{padding:12px;border-radius:16px;background:linear-gradient(110deg,#e5edff,#f0effe);display:grid;gap:10px}.playback button{flex:1}.playback .play{flex:2}.playback .check{font-size:13px}.repeat{gap:5px;font-size:13px}progress{appearance:none;width:100%;height:7px;background:#d5def2;border-radius:99px;overflow:hidden;border:none;display:block}progress::-webkit-progress-bar{background:#d5def2}progress::-webkit-progress-value{background:linear-gradient(95deg,#416ad1,#866aca);border-radius:99px}progress::-moz-progress-bar{background:#4568c8;border-radius:99px}
+.frames{display:grid;gap:7px;max-height:45vh}.frame{display:flex;align-items:center;gap:5px;padding-right:9px;border-radius:14px}.frame.selected{border-color:#7d9fe7;background:#edf3ff;box-shadow:inset 3px 0 #4d74ce}.frame.current .ordinal{background:var(--green);color:white}.frame .pick{border:none;background:none;text-align:left;color:var(--ink);white-space:normal;padding:11px;gap:10px;flex:1;justify-content:start;border-radius:13px;box-shadow:none}.pick .hint{display:block;font-weight:400}.ordinal{display:grid;place-items:center;border-radius:11px;min-width:32px;height:32px;padding-inline:5px;background:#e9eef9;color:var(--sub);font-size:13px;flex:none}.selected .ordinal{background:#4468c5;color:white}.frame-tools{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.frame-tools button{font-size:13px;padding:6px 3px;gap:4px}.frame-tools .ico{display:none}.file-name{width:100%}.rule{border-top:1px solid var(--line);padding-top:13px}.entry{padding:11px 12px;display:grid;gap:9px}.entry .actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.entry .actions button{padding-inline:2px}.entry .ico{flex:none;color:var(--blue)}#files{max-height:52vh}.toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:10px 12px 10px 17px;border-radius:17px;background:#213759;color:white;max-width:min(92vw,640px);width:max-content;box-shadow:0 5px 25px #29477940;font-size:14px}.toast.error{background:#952748;color:#fff}.toast span{max-height:25vh;overflow:auto;overflow-wrap:anywhere}.toast button{color:inherit;flex:none}.toast:has(button:focus){outline:2px solid white}
+dialog{width:min(510px,calc(100% - 24px));max-height:90vh;max-height:90dvh;padding:0;border:1px solid white;border-radius:23px;background:#f7faff;color:var(--ink);box-shadow:0 24px 80px #10275340;overscroll-behavior:contain}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#192b4d66;backdrop-filter:blur(3px)}body:has(dialog[open]){overflow:hidden}.dialog-bar,.dialog-foot{flex:none;padding:13px var(--pad);background:white}.dialog-bar{border-bottom:1px solid var(--line)}.dialog-foot{border-top:1px solid var(--line)}#dialogContent{overflow-y:auto;padding:var(--pad)}#dialogContent input[type=text]{width:100%}#dialogError{max-height:15vh;overflow:auto}.editor-line{display:grid;grid-template-columns:minmax(50px,.7fr) minmax(74px,1fr) minmax(70px,1fr) 36px;align-items:end;gap:6px}.editor-line input[type=number],.editor-line select{padding-inline:4px;width:100%}.editor-line button{width:36px;padding:4px}.editor-line .field{font-weight:500}
+@media(max-width:380px){:root{--pad:12px;--gap:10px}.shell{width:calc(100% - 16px)}.logo{width:30px;height:30px}.brand{gap:5px}h1{font-size:16px}.barline{gap:5px}.tag{font-size:11px;padding:5px 7px;gap:4px}button.stop{padding-inline:12px}.unit{padding:10px}.unit .mode{font-size:13px}.actions button{padding-inline:9px}.scan button{padding-inline:9px}.editor-line{gap:4px}.title-icon{width:30px;height:30px}.record-actions button{padding-inline:6px}}
+@media(min-width:430px){.version{display:inline}.frame-tools .ico{display:inline-block;width:16px}.record-actions{grid-template-columns:1.2fr 1fr 1fr}.record-actions button:first-child{grid-column:auto}.unit{padding:14px}.entry .actions button{padding-inline:7px}}
+@media(min-width:600px){:root{--pad:19px;--gap:17px}.shell{width:min(1240px,calc(100% - 44px))}h1{font-size:21px}.logo{width:41px;height:41px}.barline{min-height:72px;gap:15px}#portField{flex:1 1 160px}#connect{flex:none}.barline .tag{font-size:13px;padding:6px 13px}.barline .stop{padding-inline:24px}.record-actions button{padding-inline:9px}.frame-tools .ico{display:inline-block}.tag{font-size:13px}.hint,small{font-size:13px}}
+@media(min-width:920px){:root{--gap:20px;--pad:20px}.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.column{display:grid}.tabs,.mobile{display:none!important}body[data-view] :is(#bus,#recorder,#sequence,#library){display:grid!important}body[data-view] #link{display:flex;align-items:center;gap:18px;justify-content:space-between;padding-block:15px}#pyControls{flex:1;max-width:635px;flex-wrap:nowrap;align-items:center}#pyControls .field{display:flex;align-items:center;gap:9px;white-space:nowrap}#portField .row{flex:1}#portField select{flex:1}#pyControls .baud{width:6.3em}.connection{flex:1}.panel{gap:15px}.entry{display:flex;align-items:center;justify-content:space-between}.entry .actions{flex:none}.entry .actions button{padding-inline:9px}input:not([type=range],[type=checkbox],[type=file]),select{font-size:14px}#servos{max-height:min(68vh,750px)}#frames{max-height:420px}.shell{width:min(1240px,calc(100% - 56px))}.live{max-width:570px;margin-left:auto}.live button{min-width:76px}.frame-tools button{min-height:36px}.steps button{font-size:15px}.empty{padding:29px 14px}}
+@media(min-width:1100px){:root{--pad:23px}.panel{border-radius:24px}.layout{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr)}.playback{padding:15px}.unit{padding:15px 17px}.entry .actions{display:flex}.entry .actions button{padding-inline:11px}.steps{gap:7px}.steps input[type=number]{font-size:16px}.frame .pick{padding:12px 14px}.frame-tools button{font-size:14px}.editor-line{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-view="servos">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5" fill="currentColor"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M8 3v5m8-5v5M5 8h14v4a7 7 0 0 1-14 0zM12 19v3"/></symbol>
+  <symbol id="i-servo" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M2 9v6m20-6v6M12 12l5-5"/><circle cx="12" cy="12" r="3.5"/></symbol>
+  <symbol id="i-frames" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 8h18M3 16h18M8 3v5m8-5v5M8 16v5m8-5v5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a1 1 0 0 1 1-1h6l3 3h7a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6m-5 5a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M3 12h18"/><path d="M8 8h8m-8 8h8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10-1m-5 9v2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+  <symbol id="i-temp" viewBox="0 0 24 24"><path d="M9 13V6a3 3 0 0 1 6 0v7a5 5 0 1 1-6 0zM12 10v7m6-10h2m-2 4h1"/><circle cx="12" cy="17" r="1"/></symbol>
+  <symbol id="i-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 5a1.5 1.5 0 0 1 2-1l12 7a1.2 1.2 0 0 1 0 2L8 20a1.5 1.5 0 0 1-2-1z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16 12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1zM14 6l4 4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13m-9 5v5m4-5v5"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8m-8 4h5"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 3v6h7V3M7 21v-7h10v7"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 12V4a1.6 1.6 0 0 1 3.2 0v7-3a1.6 1.6 0 0 1 3.2 0v3-2a1.6 1.6 0 0 1 3.2 0v3a1.5 1.5 0 0 1 3 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-5-2l-6-7a2 2 0 0 1 3-2l3.4 3z"/></symbol>
+</svg>
+<header class="bar">
+  <div class="shell">
+    <div class="row barline">
+      <div class="row brand">
+        <svg class="logo" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <defs><linearGradient id="brandPaint" x2="1" y2="1"><stop stop-color="#FBC7DD"/><stop offset="1" stop-color="#89C2FF"/></linearGradient></defs>
+          <rect x="1" y="1" width="42" height="42" rx="14" fill="url(#brandPaint)" stroke="white" stroke-width="1.8"/>
+          <g stroke="#243d73" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M10 34h21m-18 0 1-4a3 3 0 0 1 3-2h6a3 3 0 0 1 3 2l1 4" fill="#fff"/><path d="m17 28-5-11 5-3 6 14M16 13l11-5 2 5-11 6" fill="white"/><circle cx="15" cy="16" r="4.7" fill="#ffdeee"/><path d="m28 11 4 6m-4 6 1-5 6-2 3 4"/></g>
+        </svg>
+        <h1>舵机控制台</h1><span class="version">v0.2</span>
+      </div>
+      <span id="connectionTag" class="tag end" role="status">正在连接</span>
+      <button id="stop" class="stop" title="停止全部运动（Esc）"><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg>停止</button>
+    </div>
+    <div class="row live" id="live" hidden><strong id="liveLabel"></strong><progress id="liveProgress" max="1" value="0" aria-label="整体播放进度"></progress><button class="sm" id="livePause">暂停</button></div>
+    <div class="row busy" id="busy" role="status" hidden><span class="spin"></span><span id="busyText" class="wrap"></span></div>
+  </div>
+</header>
+<main class="shell">
+  <div class="notice error" role="alert" id="fault" hidden></div>
+  <nav class="tabs" aria-label="工作区">
+    <button data-view="servos" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-servo"/></svg>舵机</button>
+    <button data-view="actions" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-frames"/></svg>动作</button>
+    <button data-view="files" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>文件</button>
+  </nav>
+  <section class="panel" id="link" aria-labelledby="linkTitle">
+    <div class="connection">
+      <span class="title-icon"><svg class="ico" aria-hidden="true"><use href="#i-plug"/></svg></span>
+      <div class="grow"><h2 id="linkTitle">设备连接</h2><p class="hint" id="statusText">正在读取控制服务状态…</p></div>
+      <button class="icon soft" id="refreshStatus" title="刷新连接状态" aria-label="刷新连接状态"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+    </div>
+    <div id="pyControls" hidden>
+      <div class="field" id="portField"><label for="port">串口</label><div class="row"><select id="port" class="grow"><option value="">请选择串口</option></select><button id="refreshPorts" class="icon soft" aria-label="刷新串口列表" title="刷新串口列表"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg></button></div></div>
+      <label class="field">波特率<input id="baudrate" type="number" min="1" value="115200" class="baud" inputmode="numeric" autocomplete="off"></label>
+      <button id="connect" class="primary" disabled>连接</button>
+    </div>
+  </section>
+  <div class="layout">
+    <div class="column">
+      <section class="panel" id="bus" aria-labelledby="busTitle">
+        <div class="heading"><div class="row"><span class="title-icon"><svg class="ico" aria-hidden="true"><use href="#i-servo"/></svg></span><h2 id="busTitle">舵机控制</h2><span class="badge accent" id="servoCount">0 台</span></div><button class="sm soft" id="read" disabled><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>刷新读数</button></div>
+        <div class="flow scan">
+          <label for="scanStart">ID</label><input class="short" id="scanStart" type="number" min="0" max="253" value="1" inputmode="numeric" aria-label="起始 ID"><span class="sub">至</span><input class="short" id="scanEnd" type="number" min="0" max="253" value="31" inputmode="numeric" aria-label="结束 ID">
+          <button class="primary" id="scan" disabled><svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg>扫描</button><button id="recover" class="quiet sm end" disabled>单机恢复 ID</button>
+        </div>
+        <div class="flow batch" id="batch" hidden>
+          <label class="check"><input type="checkbox" id="all"><span id="selection">全选</span></label>
+          <div class="actions sm"><button id="lock" disabled><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>锁定</button><button id="unlock" class="soft" disabled><svg class="ico" aria-hidden="true"><use href="#i-unlock"/></svg>解锁</button></div>
+          <label class="row tight hint">移动时间<input id="moveDelay" type="number" min="1" max="30000" value="500" inputmode="numeric" aria-label="手动移动时间，毫秒">毫秒</label>
+        </div>
+        <div id="servoNote" class="notice warn" hidden></div>
+        <div class="units scroll" id="servos"></div>
+        <p id="controlHint" class="hint" hidden>拖动或输入目标后点「移动」。微调键立即移动。解锁前请托稳机械臂。</p>
+      </section>
+      <section class="panel record" id="recorder" aria-labelledby="recordTitle">
+        <div class="heading"><div class="row"><span class="title-icon blush"><svg class="ico" aria-hidden="true"><use href="#i-record"/></svg></span><h2 id="recordTitle">录制姿态</h2></div><span id="recordTarget" class="hint">未选择舵机</span></div>
+        <div class="pair">
+          <label class="field">动作时间（毫秒）<input type="number" id="delay" value="500" min="0" max="30000" inputmode="numeric"></label>
+          <label class="field">到位停留（毫秒）<input type="number" id="hold" value="0" min="0" max="60000" inputmode="numeric"></label>
+        </div>
+        <div class="record-actions"><button id="capture" class="record-btn" disabled><svg class="ico" aria-hidden="true"><use href="#i-record"/></svg>录到末尾</button><button id="insert" class="soft" disabled>插到帧前</button><button id="overwrite" class="soft" disabled>覆盖选中帧</button></div>
+        <p class="hint" id="captureHint">采集选中舵机的实时位置，速度模式采用设定值。录制只更新本地草稿。</p>
+        <button id="toActions" class="mobile soft" hidden>查看动作草稿</button>
+      </section>
+    </div>
+    <div class="column">
+      <section class="panel" id="sequence" aria-labelledby="sequenceTitle">
+        <div class="heading"><div class="row"><span class="title-icon lilac"><svg class="ico" aria-hidden="true"><use href="#i-frames"/></svg></span><h2 id="sequenceTitle">动作编排</h2><span id="frameCount" class="badge">0 帧</span></div><button class="soft sm" id="newFrame"><svg class="ico" aria-hidden="true"><use href="#i-add"/></svg>新建帧</button></div>
+        <div class="playback">
+          <div class="heading"><div class="row"><strong id="playState">待机</strong><span id="playInfo" class="hint"></span></div><label class="row repeat">播放<input id="repeat" class="short" type="number" min="1" max="99" value="1" inputmode="numeric">次</label></div>
+          <progress id="progress" value="0" max="1" aria-label="播放进度"></progress>
+          <div class="row"><button class="primary play" id="playDraft" disabled><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>播放草稿</button><button class="soft" id="pause" disabled>暂停</button></div>
+          <div class="flow"><span id="playSource" class="hint grow wrap">次数也适用于文件播放</span><label id="syncField" class="check" hidden><input type="checkbox" id="sync" autocomplete="off">同步执行</label></div>
+        </div>
+        <div class="heading"><h3 id="draftTitle" class="wrap">本地草稿</h3><span id="draftInfo" class="hint"></span></div>
+        <div id="frames" class="frames scroll"></div>
+        <div id="pager" class="heading" hidden><button class="soft sm" id="prevPage">上一页</button><span class="hint" id="pageLabel"></span><button class="soft sm" id="nextPage">下一页</button></div>
+        <div id="frameTools" class="frame-tools" hidden>
+          <button id="edit"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>编辑</button><button id="up" class="soft"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg>上移</button><button id="down" class="soft"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>下移</button><button id="copy" class="soft"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>复制</button><button id="remove" class="danger"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>删除</button>
+        </div>
+        <div class="stack rule">
+          <div class="row"><input type="text" class="file-name grow" id="draftName" placeholder="草稿名称" value="我的动作" aria-label="草稿文件名" autocomplete="off" spellcheck="false"><button class="primary" id="save" disabled><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg>保存到设备</button></div>
+          <div class="flow actions sm"><button id="import" class="soft"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>导入 JSON</button><button id="export" class="soft" disabled><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>导出 JSON</button><button class="quiet end" id="clear" disabled>清空草稿</button></div>
+          <p id="localNote" class="hint">在浏览器中编辑，保存后可在设备文件中播放。</p>
+        </div>
+      </section>
+      <section class="panel" id="library" aria-labelledby="libraryTitle">
+        <div class="heading"><div class="row"><span class="title-icon"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></span><h2 id="libraryTitle">设备文件</h2><span class="badge" id="fileCount">—</span></div><button class="sm soft" id="refreshFiles" disabled><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>刷新列表</button></div>
+        <div class="flow"><p id="storage" class="hint grow">等待控制服务</p><button id="upload" disabled><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>上传 JSON</button></div>
+        <div id="files" class="stack scroll"></div>
+        <p class="hint" id="fileHint">打开文件可在浏览器中编辑。上传文件不会替换当前草稿。</p>
+        <button class="mobile soft" id="toDraft">返回动作编排</button>
+      </section>
+    </div>
+  </div>
+</main>
+<input type="file" accept=".json,application/json" id="jsonFile" hidden>
+<div class="toast row" id="toast" role="status" hidden><span id="toastText"></span><button class="quiet icon" id="dismiss" aria-label="关闭提示"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="dialog-bar heading"><h2 id="dialogTitle"></h2><button class="stop" id="dialogStop"><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg>停止</button></div>
+  <div id="dialogContent" class="stack"></div>
+  <div class="dialog-foot stack"><p class="bad wrap" id="dialogError" role="alert" hidden></p><div class="row"><button id="cancel" class="soft grow">取消</button><button id="confirm" class="primary grow">确定</button></div></div>
+</dialog>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const list = selector => document.querySelectorAll(selector);
+const svgNS = 'http://www.w3.org/2000/svg';
+const utf8 = new TextEncoder();
+const LOCAL_LIMIT = 16 * 1024 * 1024;
+const PAGE_SIZE = 40;
+const DRAFT_KEY = 'open-servo-robot.v0.2.draft';
+const labels = {idle:'待机',playing:'播放中',paused:'已暂停',jog:'点动中',error:'运行出错',done:'已完成',stopped:'已停止'};
+let statusData = null, online = false, serviceError = '', targetKey = '', pendingSetup = true, refreshAfterPlay = false;
+let ports = [], files = null, filesError = '', units = [], selected = new Set(), scanned = false;
+let frames = [], index = -1, dirty = false, page = 0, playingSource = '', playingFrames = null;
+let job = null, jog = null, ending = null, stopping = false, pollTimer, revision = 0, toastTimer, dialogResolve;
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function icon(name) {
+  const svg = document.createElementNS(svgNS,'svg'), use = document.createElementNS(svgNS,'use');
+  svg.setAttribute('class','ico'); svg.setAttribute('aria-hidden','true');
+  use.setAttribute('href','#i-' + name); svg.append(use); return svg;
+}
+function caption(node, name, text) {
+  node.replaceChildren();
+  if (name) node.append(icon(name));
+  if (text) node.append(text);
+}
+function btn(text, glyph, cls, fn, title) {
+  const node = el('button',cls); node.type = 'button'; caption(node,glyph,text);
+  if (title) { node.title = title; node.setAttribute('aria-label',title); }
+  if (fn) node.addEventListener('click',fn);
+  return node;
+}
+function field(label, input) {
+  const box = el('label','field',label); box.append(input); return box;
+}
+function numeric(value, min, max, label) {
+  const input = el('input'); input.type = 'number'; input.min = min; input.max = max; input.step = 1;
+  input.inputMode = min < 0 ? 'text' : 'numeric'; input.value = value ?? ''; input.autocomplete = 'off';
+  input.setAttribute('aria-label',label); return input;
+}
+function empty(box, glyph, title, detail) {
+  const block = el('div','empty'); block.append(icon(glyph), el('h3','',title), el('p','wrap',detail));
+  box.replaceChildren(block); return block;
+}
+function fail(message) { throw new Error(message); }
+function integer(value, min, max, label) {
+  if (!Number.isInteger(value) || value < min || value > max) fail(label + '需为 ' + min + ' 至 ' + max + ' 的整数');
+  return value;
+}
+function numberOf(input, label) { return integer(input.valueAsNumber, Number(input.min), Number(input.max), label); }
+function report(text, error = false) {
+  clearTimeout(toastTimer); $('toastText').textContent = text;
+  $('toast').classList.toggle('error',error); $('toast').hidden = false;
+  if (!error) toastTimer = setTimeout(() => { $('toast').hidden = true; }, 3300);
+}
+$('dismiss').onclick = () => { $('toast').hidden = true; };
+function view(name) {
+  if (jog) endJog();
+  document.body.dataset.view = name;
+  list('.tabs button').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.view === name)));
+  updateControls();
+  if (matchMedia('(max-width:919px)').matches) window.scrollTo(0,0);
+}
+list('.tabs button').forEach(b => b.onclick = () => view(b.dataset.view));
+$('toActions').onclick = $('toDraft').onclick = () => view('actions');
+function ask(title, nodes, yes, validate = () => true, danger = false) {
+  if ($('modal').open) fail('请先完成当前操作');
+  $('dialogTitle').textContent = title; $('dialogContent').replaceChildren(...nodes);
+  $('confirm').textContent = yes; $('confirm').className = (danger ? 'danger' : 'primary') + ' grow';
+  $('dialogError').hidden = true; $('toast').hidden = true;
+  return new Promise(resolve => {
+    dialogResolve = resolve;
+    $('confirm').onclick = () => {
+      try { closeDialog(validate()); }
+      catch (error) { $('dialogError').textContent = error.message; $('dialogError').hidden = false; }
+    };
+    $('modal').showModal(); $('dialogContent').scrollTop = 0;
+    ($('dialogContent').querySelector('input,select') || $('cancel')).focus({preventScroll:true});
+  });
+}
+function closeDialog(value = null) {
+  if (!$('modal').open) return;
+  $('modal').close(); $('confirm').onclick = null; $('dialogContent').replaceChildren();
+  const resolve = dialogResolve; dialogResolve = null; resolve(value);
+}
+function confirmChange(title, text, yes) { return ask(title,[el('p','wrap',text)],yes,undefined,true); }
+$('cancel').onclick = () => closeDialog();
+$('modal').oncancel = e => { e.preventDefault(); closeDialog(); };
+
+// 除分块外，请求和错误均按 JSON 处理。停止和点动结束始终独立发出。
+async function api(path, body, {task, timeout = 12000, keepalive = false, blob = false} = {}) {
+  if (task?.cancelled) fail('操作已取消');
+  const controller = new AbortController();
+  if (task) task.controller = controller;
+  const timer = setTimeout(() => controller.abort(),timeout);
+  const options = {method:body === undefined ? 'GET' : 'POST', cache:'no-store', signal:controller.signal, keepalive};
+  if (body !== undefined) {
+    const binary = body instanceof Uint8Array;
+    options.headers = {'Content-Type':binary ? 'application/octet-stream' : 'application/json'};
+    options.body = binary ? body : JSON.stringify(body);
+  }
+  try {
+    const response = await fetch('/api/' + path,options);
+    if (!response.ok) {
+      let message;
+      try { message = (await response.json()).error; } catch {}
+      fail(message || '请求失败（' + response.status + '）');
+    }
+    if (blob) return await response.blob();
+    const text = await response.text();
+    if (!text.trim()) return {};
+    try { return JSON.parse(text); } catch { fail('控制服务返回的数据格式有误'); }
+  } catch (error) {
+    if (controller.signal.aborted) fail(task?.cancelled ? '操作已取消' : '请求超时，请检查连接和设备状态');
+    if (error instanceof TypeError) fail('无法访问控制服务，请检查网络和服务地址');
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    if (task?.controller === controller) task.controller = null;
+  }
+}
+function busy() { return !!(job || jog || ending || stopping); }
+function connected() { return online && statusData?.connected === true; }
+function running() { return online && (statusData?.preparing || ['playing','paused','jog'].includes(statusData?.state)); }
+function busyLabel(text) { $('busyText').textContent = text; $('busy').hidden = !text; }
+function invalidatePoll() { ++revision; clearTimeout(pollTimer); }
+async function run(label, work) {
+  if (busy()) return;
+  invalidatePoll();
+  const task = {
+    cancelled:false, controlId:statusData?.control_id,
+    call(path, body, opts) {
+      if (body && !(body instanceof Uint8Array)) body = {...body,control_id:this.controlId};
+      return api(path,body,{...opts,task});
+    },
+    check() { if (this.cancelled) fail('操作已取消'); },
+    progress(text) { if (!this.cancelled) busyLabel(text); }
+  };
+  job = task; $('toast').hidden = true; busyLabel(label); updateControls();
+  try { await work(task); }
+  catch (error) { if (!task.cancelled) report(error.message || '操作未完成',true); }
+  finally {
+    if (task === job) {
+      job = null; busyLabel(''); updateControls(); schedulePoll(120);
+    }
+  }
+}
+function bind(id, label, work) { $(id).onclick = () => run(label,work); }
+function gate(node, key) { node.dataset.gate = key; return node; }
+function updateControls() {
+  const idle = !busy(), free = idle && online && !running(), control = free && connected();
+  const hasFrame = index >= 0 && index < frames.length;
+  const available = units.filter(u => !u.failed), count = selected.size;
+  const canCapture = control && count > 0 && available.every(u => !selected.has(u.id) || u.mode === 0 || u.mode === 1);
+  const allowed = {
+    idle, free, control, local:idle && !running(), read:control && units.length > 0,
+    select:control && available.length > 0, batch:control && count > 0, capture:canCapture,
+    replace:canCapture && hasFrame, draft:idle && frames.length > 0, save:free && frames.length > 0,
+    play:control && frames.length > 0, pause:idle && online && ['playing','paused'].includes(statusData?.state),
+    connect:free && statusData?.platform === 'py' && !!$('port').value,
+    up:idle && !running() && index > 0, down:idle && !running() && hasFrame && index < frames.length-1,
+    prev:idle && page > 0, next:idle && (page+1)*PAGE_SIZE < frames.length
+  };
+  list('[data-gate]').forEach(node => {
+    const disable = node !== jog?.button && (!allowed[node.dataset.gate] || node.dataset.blocked === '1');
+    if (node.disabled !== disable) node.disabled = disable;
+  });
+  $('all').checked = count > 0 && count === available.length; $('all').indeterminate = count > 0 && count < available.length;
+  $('selection').textContent = '全选 ' + count + '/' + available.length;
+  $('recordTarget').textContent = (count ? '已选 ' + count + ' 台' : '未选择舵机') + (hasFrame ? ' · 第 ' + (index+1) + ' 帧' : '');
+  $('recorder').classList.toggle('ready',count > 0);
+  $('toActions').hidden = !hasFrame || document.body.dataset.view === 'actions';
+  $('captureHint').textContent = count && available.some(u => selected.has(u.id) && u.mode === null) ? '所选舵机有未知模式，请先指定模式或取消选择。' : '录制时实时读取位置，速度模式采用设定值。只写入本地草稿。';
+  $('connect').textContent = $('port').value === 'SIM' ? '连接模拟器' : connected() ? '重新连接' : '连接串口';
+}
+for (const [key, ids] of Object.entries({
+  idle:'refreshStatus', free:'port baudrate refreshPorts refreshFiles upload',
+  control:'scanStart scanEnd scan recover moveDelay', connect:'connect', read:'read', select:'all', batch:'lock unlock',
+  capture:'capture', replace:'insert overwrite', local:'delay hold newFrame edit copy remove import clear draftName repeat sync',
+  play:'playDraft', pause:'pause livePause', save:'save', draft:'export', up:'up', down:'down', prev:'prevPage', next:'nextPage'
+})) ids.split(' ').forEach(id => gate($(id),key));
+$('port').onchange = updateControls;
+function progressState() {
+  const s = online ? statusData : {}, state = jog ? 'jog' : s.state;
+  const paused = state === 'paused', active = paused || state === 'playing';
+  const total = Math.max(0,s.total || 0), repeat = Math.max(1,s.repeat || 1);
+  const frame = Math.max(0,Math.min(s.frame || 0,total)), cycle = Math.max(1,Math.min(s.cycle || 1,repeat));
+  const amount = state === 'done' ? 1 : total ? ((cycle-1)*total + frame)/(repeat*total) : 0;
+  const label = !online ? '状态未知' : s.preparing ? `已校验 ${s.checked || 0} 帧` : labels[state] || '待机';
+  const detail = total && !s.preparing && (active || state === 'done') ? (active ? '' : '上次 ') + frame + '/' + total + ' 帧 · ' + cycle + '/' + repeat + ' 次' : '';
+  $('playState').textContent = label; $('playInfo').textContent = detail; $('progress').value = detail ? amount : 0;
+  $('live').hidden = !(active || state === 'jog'); $('livePause').hidden = !active;
+  $('liveLabel').textContent = label + (state === 'jog' && jog ? ' · ID ' + jog.id + ' · 松手停止' : detail ? ' · ' + detail : '');
+  $('liveProgress').hidden = !active; $('liveProgress').value = amount;
+  for (const button of [$('pause'),$('livePause')]) {
+    const text = paused ? '继续' : '暂停';
+    if (button.dataset.label !== text) { caption(button,paused ? 'play' : 'pause',text); button.dataset.label = text; }
+  }
+  $('playSource').textContent = active ? playingSource || '设备正在执行动作' : '次数也适用于文件播放';
+  if (!active) { playingSource = ''; playingFrames = null; }
+  list('#frames [data-frame]').forEach(row => row.classList.toggle('current',active && playingFrames === frames && +row.dataset.frame === frame-1));
+}
+function paintStatus() {
+  const s = statusData || {}, tag = $('connectionTag');
+  tag.className = 'tag';
+  if (!online) { tag.textContent = serviceError ? '服务离线' : '正在连接'; if (serviceError) tag.classList.add('error'); }
+  else if (!s.connected) tag.textContent = '设备未连接';
+  else { tag.textContent = s.simulated ? '模拟 · 已连接' : '真机 · 已连接'; tag.classList.add(s.simulated ? 'sim' : 'real'); }
+  $('pyControls').hidden = s.platform !== 'py';
+  const platform = s.platform === 'mpy' ? '板载端' : '桌面端';
+  $('statusText').textContent = !online ? (serviceError ? '仍可在本地编辑、导入和导出动作' : '正在读取控制服务状态…') :
+    [platform,s.connected ? (s.simulated ? '模拟器，不驱动真机' : s.port || '实际总线') : '暂无设备',s.connected && s.baudrate ? s.baudrate + ' 波特' : ''].filter(Boolean).join(' · ');
+  const fault = serviceError || s.error || (s.state === 'error' ? '运行出错，请检查舵机状态' : '');
+  $('fault').textContent = fault; $('fault').hidden = !fault;
+  $('syncField').hidden = !(online && s.sync === true);
+  if ($('syncField').hidden) $('sync').checked = false;
+  $('storage').textContent = online ? ['单文件上限 ' + sizeText(s.max_bytes),Number.isFinite(s.storage_free) ? '存储可用 ' + sizeText(s.storage_free) : ''].filter(Boolean).join(' · ') : '控制服务未连接';
+  progressState(); updateControls();
+}
+function identity(s) { return JSON.stringify([s.platform,s.connected,s.simulated,s.port,s.baudrate]); }
+function acceptStatus(s) {
+  if (!s || !['py','mpy'].includes(s.platform) || typeof s.connected !== 'boolean' || typeof s.simulated !== 'boolean' || !Object.hasOwn(labels,s.state)) fail('设备状态格式有误');
+  const key = identity(s), changed = key !== targetKey || !online;
+  if (!online || s.platform !== statusData?.platform) pendingSetup = true;
+  statusData = s; online = true; serviceError = ''; targetKey = key;
+  if (s.state === 'playing' || s.state === 'paused') refreshAfterPlay = true;
+  if (changed) {
+    refreshAfterPlay = false;
+    units = []; selected.clear(); scanned = false; servoNotice(''); playingSource = ''; playingFrames = null;
+    $('sync').checked = false;
+    if (s.platform === 'py') { $('baudrate').value = s.baudrate || 115200; renderPorts(s.simulated && s.connected ? 'SIM' : s.port || ''); }
+    renderServos();
+  }
+  paintStatus();
+}
+function offline(message) {
+  const changed = online || !serviceError;
+  online = false; serviceError = message; pendingSetup = true;
+  if (changed) { units = []; selected.clear(); scanned = false; servoNotice(''); renderServos(); renderFiles(); }
+  paintStatus();
+}
+async function readStatus(task) {
+  try { acceptStatus(await task.call('status',undefined,{timeout:5000})); }
+  catch (error) { if (!task.cancelled) offline(error.message); throw error; }
+}
+async function checkTarget(task) {
+  const expected = targetKey; await readStatus(task);
+  if (expected !== targetKey || !connected()) fail('连接已变化，请核对设备后重试');
+  if (running()) fail('设备正在运行，请先停止');
+}
+function renderPorts(wanted = $('port').value) {
+  const options = [...new Set(ports.filter(p => p && p !== 'SIM'))];
+  if (connected() && !statusData.simulated && statusData.port && !options.includes(statusData.port)) options.unshift(statusData.port);
+  $('port').replaceChildren(new Option(options.length ? '请选择串口' : '未找到串口',''),...options.map(p => new Option(p,p)),new Option('模拟器（不驱动真机）','SIM'));
+  $('port').value = wanted === 'SIM' || options.includes(wanted) ? wanted : '';
+}
+async function refreshPorts(task) {
+  if (statusData.platform !== 'py') return;
+  const data = await task.call('ports');
+  if (!Array.isArray(data.ports)) fail('串口列表格式有误');
+  ports = data.ports.filter(p => typeof p === 'string'); renderPorts();
+}
+function schedulePoll(delay) {
+  clearTimeout(pollTimer);
+  if (location.protocol !== 'file:' && !document.hidden) pollTimer = setTimeout(poll,delay);
+}
+async function poll() {
+  if (busy() || document.hidden) return;
+  const ticket = ++revision;
+  try {
+    const s = await api('status',undefined,{timeout:4500});
+    if (ticket !== revision || busy()) return;
+    acceptStatus(s);
+    if (pendingSetup && !running()) {
+      pendingSetup = false;
+      await run('正在读取设备信息…',async task => {
+        try { await refreshPorts(task); } catch (error) { if (!task.cancelled) report(error.message,true); }
+        await refreshFiles(task);
+      });
+    } else if (refreshAfterPlay && !running()) {
+      refreshAfterPlay = false;
+      if (units.length && connected() && s.state !== 'error') {
+        await run('正在更新回放后的模式和位置…',task => refreshUnits(task));
+      }
+    }
+  } catch (error) { if (ticket === revision) offline(error.message); }
+  finally { if (ticket === revision) schedulePoll(!online ? 4000 : running() ? 450 : 2300); }
+}
+bind('refreshStatus','正在刷新状态…',async task => { await readStatus(task); report('已刷新连接状态'); });
+bind('refreshPorts','正在刷新串口…',refreshPorts);
+bind('connect','正在连接…',async task => {
+  const port = $('port').value, baudrate = integer($('baudrate').valueAsNumber,1,Number.MAX_SAFE_INTEGER,'波特率');
+  if (!port || statusData.platform !== 'py') fail('请选择串口');
+  await task.call('connect',{port,baudrate});
+  units = []; selected.clear(); scanned = false; servoNotice(''); renderServos();
+  await readStatus(task);
+  if (!connected()) fail('未能连接设备，请检查串口');
+  report(statusData.simulated ? '已连接模拟器，不会驱动真机' : '已连接真机，扫描后可控制舵机');
+});
+// 读数与编辑值分开保存。刷新、切换页签、移动滑块都不会下发位置。
+function servoNotice(message) { $('servoNote').hidden = !message; $('servoNote').textContent = message; }
+function failedText(ids) { return ids.length ? '未响应的 ID 为 ' + ids.slice(0,24).join('、') + (ids.length > 24 ? ' 等 ' + ids.length + ' 台' : '') : ''; }
+function makeUnit(s, previous) {
+  const id = integer(s.id,0,253,'舵机 ID'), mode = s.mode === 0 || s.mode === 1 ? s.mode : null;
+  const same = previous && !previous.failed && previous.mode === mode;
+  const observed = Number.isInteger(s.position) && s.position >= 0 && s.position <= 1000 ? s.position : '';
+  return {id,mode,position:s.position,speed:s.speed,vin:s.vin,temp:s.temp,locked:s.locked,
+    goal:same && previous.edited ? previous.goal : observed, edited:!!(same && previous.edited),
+    speedGoal:same ? previous.speedGoal : 0};
+}
+function servoResult(data, ids) {
+  if (!Array.isArray(data?.servos)) fail('舵机读数格式有误');
+  const old = new Map(units.map(u => [u.id,u]));
+  const failed = new Set(data.failed || []), found = new Map();
+  for (const raw of data.servos) {
+    if (!raw || failed.has(raw.id) || (ids && !ids.includes(raw.id))) continue;
+    const u = makeUnit(raw,ids ? old.get(raw.id) : null); found.set(u.id,u);
+  }
+  if (!ids) {
+    units = [...found.values()]; selected = new Set(found.keys()); scanned = true;
+  } else {
+    for (const id of ids) {
+      if (!found.has(id)) { failed.add(id); selected.delete(id); }
+      old.set(id,found.get(id) || {id,failed:true,mode:null});
+    }
+    units = [...old.values()];
+  }
+  units.sort((a,b) => a.id-b.id);
+  servoNotice(failedText([...failed])); renderServos();
+  return failed.size;
+}
+async function refreshUnits(task, ids = units.map(u => u.id)) {
+  if (!ids.length) return;
+  return servoResult(await task.call('read',{ids},{timeout:Math.max(12000,ids.length*800)}),ids);
+}
+bind('scan','正在扫描舵机…',async task => {
+  const start = numberOf($('scanStart'),'起始 ID'), end = numberOf($('scanEnd'),'结束 ID');
+  if (start > end) fail('起始 ID 不能大于结束 ID');
+  const data = await task.call('scan',{start,end},{timeout:Math.max(20000,(end-start+1)*800)});
+  servoResult(data); $('servos').scrollTop = 0;
+  report(units.length ? '已发现并选中 ' + units.length + ' 台舵机' : '当前范围内没有发现舵机');
+});
+bind('read','正在读取舵机…',async task => { if (!await refreshUnits(task)) report('已刷新舵机读数'); });
+$('all').onchange = () => {
+  selected = new Set($('all').checked ? units.filter(u => !u.failed).map(u => u.id) : []);
+  list('#servos [data-choice]').forEach(box => { box.checked = selected.has(+box.dataset.choice); box.closest('.unit').classList.toggle('chosen',box.checked); });
+  updateControls();
+};
+function toggleLocks(ids, lock) {
+  if (!ids.length) return;
+  run(lock ? '正在锁定…' : '正在解锁…',async task => {
+    const data = await task.call('lock',{ids,lock});
+    const failed = new Set(data.failed || []);
+    for (const u of units) if (ids.includes(u.id)) u.locked = failed.has(u.id) ? null : lock;
+    servoNotice(failedText([...failed])); renderServos();
+    report('已' + (lock ? '锁定 ' : '解锁 ') + data.count + ' 台' + (failed.size ? '，失败 ' + failed.size + ' 台' : ''),failed.size > 0);
+  });
+}
+$('lock').onclick = () => toggleLocks([...selected],true);
+$('unlock').onclick = () => toggleLocks([...selected],false);
+function modeSelect(mode, label) {
+  const input = el('select','mode'); input.setAttribute('aria-label',label);
+  if (mode === null) { const option = new Option('模式未知',''); option.disabled = true; input.add(option); }
+  input.add(new Option('位置模式','0')); input.add(new Option('速度模式','1')); input.value = mode === null ? '' : String(mode);
+  return input;
+}
+function setMode(u, node) {
+  const mode = Number(node.value);
+  node.value = u.mode === null ? '' : String(u.mode);
+  if (u.mode === mode || ![0,1].includes(mode)) return;
+  run('正在切换模式…',async task => {
+    await task.call('mode',{id:u.id,mode});
+    u.mode = mode; u.speedGoal = 0; u.goal = ''; u.edited = false; u.speed = u.position = null;
+    renderServos(); await refreshUnits(task,[u.id]);
+  });
+}
+function renameId(id) {
+  const recovery = id === 254;
+  run('正在设置舵机 ID…',async task => {
+    const next = numeric(recovery ? 1 : id,0,253,'新 ID');
+    const nodes = [field('新 ID（0 至 253）',next)];
+    const agree = el('input'), phrase = el('input'); agree.type = 'checkbox'; phrase.type = 'text'; phrase.autocomplete = 'off';
+    if (recovery) {
+      nodes.unshift(el('p','notice error','广播会同时改写总线上所有舵机的 ID。请断开其他舵机，只为待恢复的这一台供电。扫描结果不能证明总线只有一台。'));
+      const check = el('label','check'); check.append(agree,'我已确认总线上只有一台舵机');
+      nodes.push(check,field('输入“确认恢复”以继续',phrase));
+    } else nodes.unshift(el('p','wrap','将更改舵机 ' + id + ' 的地址。请确认新 ID 没有被占用，草稿中的 ID 会保持原值。'));
+    const new_id = await ask(recovery ? '单机恢复 ID' : '更改舵机 ID',nodes,recovery ? '广播恢复' : '确认更改',() => {
+      const value = numberOf(next,'新 ID');
+      if (!recovery && (value === id || units.some(u => u.id === value && !u.failed))) fail('新 ID 重复或已被占用');
+      if (recovery && (!agree.checked || phrase.value.trim() !== '确认恢复')) fail('请确认仅连接一台舵机，并完整输入“确认恢复”');
+      return value;
+    },true);
+    if (new_id === null) return;
+    await checkTarget(task);
+    await task.call('rename_id',{id,new_id,confirm:true});
+    const wasSelected = recovery || selected.has(id);
+    if (recovery) { units = []; selected.clear(); }
+    else { units = units.filter(u => u.id !== id && u.id !== new_id); selected.delete(id); }
+    if (wasSelected) selected.add(new_id);
+    units.push({id:new_id,failed:true,mode:null}); scanned = true;
+    try {
+      if (await refreshUnits(task,[new_id])) fail('改写已返回，但新 ID 未响应，请重新扫描');
+      report('已确认舵机 ID ' + new_id + '，草稿中的 ID 保持不变');
+    } catch (error) { selected.delete(new_id); renderServos(); throw error; }
+  });
+}
+$('recover').onclick = () => renameId(254);
+function reading(value, suffix, transform = String) { return Number.isFinite(value) ? transform(value) + suffix : '—'; }
+function stat(glyph, text) { const span = el('span'); if (glyph) span.append(icon(glyph)); span.append(text); return span; }
+function track(input, min, max, label, change) {
+  const row = el('div','track'), slider = gate(el('input'),'control');
+  slider.type = 'range'; slider.min = min; slider.max = max; slider.step = 1; slider.setAttribute('aria-label',label);
+  function sync() {
+    const v = input.valueAsNumber, valid = Number.isInteger(v) && v >= min && v <= max;
+    slider.value = valid ? v : (max+min)/2;
+    slider.style.setProperty('--fill',valid ? 100*(v-min)/(max-min)+'%' : '0%');
+    slider.setAttribute('aria-valuetext',valid ? String(v) : '暂未设定');
+  }
+  input.oninput = () => { sync(); change(); };
+  slider.oninput = () => { input.value = slider.value; sync(); change(); };
+  row.append(el('span','',min),slider,el('span','',max)); sync(); return row;
+}
+function positionControls(card, u) {
+  const input = gate(numeric(u.goal,0,1000,'舵机 ' + u.id + ' 目标位置'),'control'); input.placeholder = '目标';
+  const steps = el('div','steps'), foot = el('div','row');
+  const mark = el('span','hint grow');
+  function preview() { mark.textContent = u.edited ? '目标位置尚未发送' : Number.isInteger(u.lastSent) ? '已发送目标 ' + u.lastSent : '目标位置 · 0 至 1000'; }
+  function send(delta) {
+    run('正在移动舵机 ' + u.id + '…',async task => {
+      const base = numberOf(input,'目标位置'), position = integer(base+delta,0,1000,'目标位置');
+      const delay = numberOf($('moveDelay'),'移动时间');
+      await task.call('position',{id:u.id,position,delay});
+      input.value = position; input.oninput(); u.edited = false; u.lastSent = position; preview();
+    });
+  }
+  for (const step of [-10,-1,0,1,10]) {
+    if (step === 0) steps.append(input);
+    else steps.append(gate(btn((step > 0 ? '+' : '') + step,'','',() => send(step),'舵机 ' + u.id + ' 微调 ' + step),'control'));
+  }
+  input.onkeydown = e => { if (e.key === 'Enter' && !e.repeat && !e.isComposing) { e.preventDefault(); send(0); } };
+  const range = track(input,0,1000,'舵机 ' + u.id + ' 目标位置滑块',() => { u.goal = input.value; u.edited = true; preview(); });
+  preview(); foot.append(mark,gate(btn('移动','play','sm primary',() => send(0)),'control'));
+  card.append(range,steps,foot);
+}
+function speedControls(card,u) {
+  const input = gate(numeric(u.speedGoal,-1000,1000,'舵机 ' + u.id + ' 设定速度'),'control');
+  const row = el('div','flow'), hold = gate(btn('按住点动','hand','jog primary'),'control');
+  const zero = gate(btn('归零','','soft sm',() => { input.value = 0; input.oninput(); }),'control');
+  const range = track(input,-1000,1000,'舵机 ' + u.id + ' 设定速度滑块',() => { u.speedGoal = input.value; });
+  const label = el('label','row tight','速度'); label.append(input); row.append(label,zero,hold);
+  hold.onpointerdown = e => {
+    if (e.button !== 0 || !e.isPrimary) return;
+    e.preventDefault();
+    try { hold.setPointerCapture(e.pointerId); } catch { report('无法捕获按压，请重试',true); return; }
+    startJog(u.id,input,hold,e.pointerId,null);
+  };
+  hold.onlostpointercapture = e => { if (jog?.pointer === e.pointerId) endJog(); };
+  hold.onkeydown = e => {
+    if (![' ','Enter'].includes(e.key)) return;
+    e.preventDefault(); if (!e.repeat) startJog(u.id,input,hold,null,e.key);
+  };
+  hold.onblur = () => { if (jog?.button === hold) endJog(); };
+  hold.oncontextmenu = e => e.preventDefault();
+  card.append(range,row,el('p','hint','正负值控制方向。设定速度不会启动电机，按住运行，松手即停。'));
+}
+function unitCard(u) {
+  const card = el('article','unit'), top = el('div','flow'), label = el('label','check unit-id');
+  const check = gate(el('input'),'control'); check.type = 'checkbox'; check.dataset.choice = u.id;
+  check.checked = selected.has(u.id); card.classList.toggle('chosen',check.checked);
+  check.onchange = () => {
+    if (check.checked) selected.add(u.id); else selected.delete(u.id);
+    card.classList.toggle('chosen',check.checked); updateControls();
+  };
+  label.append(check,'ID ' + u.id); top.append(label); card.append(top);
+  if (u.failed) {
+    check.dataset.blocked = '1'; card.classList.add('failed');
+    top.append(el('span','badge error','未响应'),gate(btn('重读','refresh','sm soft end',() => run('正在读取…',task => refreshUnits(task,[u.id]))),'control'));
+    return card;
+  }
+  const mode = gate(modeSelect(u.mode,'舵机 ' + u.id + ' 模式'),'control'); mode.onchange = () => setMode(u,mode);
+  top.append(mode,gate(btn('改 ID','edit','quiet sm end',() => renameId(u.id)),'control'));
+  const stats = el('div','stats flow');
+  stats.append(stat('bolt',reading(u.vin,' V',v => (v/1000).toFixed(2))),stat('temp',reading(u.temp,' ℃')),
+    stat('',(u.mode === 1 ? '回读速度设定 ' : '实测位置 ') + reading(u.mode === 1 ? u.speed : u.position,'')));
+  const locks = el('div','actions sm');
+  const known = typeof u.locked === 'boolean' || u.locked === 1 || u.locked === 0;
+  locks.append(el('span','badge ' + (known && u.locked ? 'real' : ''),known ? (u.locked ? '已锁定' : '已解锁') : '锁定状态未知'));
+  for (const lock of [true,false]) {
+    if (!known || !!u.locked !== lock) locks.append(gate(btn(lock ? '锁定' : '解锁',lock ? 'lock' : 'unlock','soft',() => toggleLocks([u.id],lock)),'control'));
+  }
+  card.append(stats,locks);
+  if (u.mode === 0) positionControls(card,u);
+  else if (u.mode === 1) speedControls(card,u);
+  else card.append(el('p','hint','模式未知，请刷新读数或选择模式后再操作。'));
+  return card;
+}
+function renderServos() {
+  const box = $('servos'), oldScroll = box.scrollTop;
+  $('servoCount').textContent = units.filter(u => !u.failed).length + ' 台';
+  $('batch').hidden = $('controlHint').hidden = !units.length;
+  if (units.length) box.replaceChildren(...units.map(unitCard));
+  else if (!online) empty(box,'plug',serviceError ? '控制服务未连接' : '正在读取状态',serviceError ? '可在动作页编辑本地草稿。' : '连接后可扫描舵机。');
+  else if (!connected()) empty(box,'plug','尚未连接设备',statusData.platform === 'py' ? '请选择串口或模拟器，然后连接。' : '请检查板载总线和设备连接。');
+  else empty(box,'scan',scanned ? '未发现舵机' : '等待扫描',scanned ? '请检查扫描范围、舵机供电及接线。' : (statusData.simulated ? '模拟环境已就绪，扫描可查看模拟舵机。' : '真机已连接，选择 ID 范围后开始扫描。'));
+  box.scrollTop = oldScroll; updateControls();
+}
+
+// 每次按压使用独立令牌。结束包的序号始终大于已经发出的心跳。
+let jogSeq = 0;
+function startJog(id,input,button,pointer,key) {
+  if (busy() || !connected() || running() || document.hidden) return;
+  let speed;
+  try { speed = numberOf(input,'速度'); if (!speed) fail('请先设定非零速度'); }
+  catch (error) { report(error.message,true); return; }
+  invalidatePoll(); $('toast').hidden = true;
+  const token = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+  const session = {id,speed,button,pointer,key,token,control_id:statusData.control_id}; jog = session;
+  button.classList.add('held'); caption(button,'hand','松手停止');
+  progressState(); updateControls();
+  let lastBeat = performance.now();
+  function beat() {
+    if (jog !== session) return;
+    const now = performance.now();
+    if (document.hidden || now - lastBeat >= 900) { endJog(); return; }
+    lastBeat = now;
+    api('jog',{id,speed,token,seq:++jogSeq,control_id:session.control_id},{timeout:800}).catch(error => {
+      if (jog !== session) return;
+      endJog(); report('点动已中断，' + error.message,true);
+    });
+  }
+  beat(); session.timer = setInterval(beat,250);
+}
+function endJog() {
+  const session = jog;
+  if (!session) return ending;
+  jog = null; clearInterval(session.timer);
+  if (!stopping) busyLabel('正在结束点动…');
+  session.button.classList.remove('held'); caption(session.button,'hand','按住点动');
+  const token = session.token;
+  ending = api('jog_end',{token,seq:++jogSeq},{keepalive:true,timeout:3000}).catch(async error => {
+    if (stopping) return;
+    try { await api('stop',{},{keepalive:true,timeout:4000}); report('点动结束未确认，已执行全局停止',true); }
+    catch { report('无法确认停止，请检查设备。' + error.message,true); }
+  }).finally(() => {
+    ending = null; progressState(); updateControls();
+    if (!stopping) { busyLabel(''); schedulePoll(0); }
+  });
+  progressState(); updateControls(); return ending;
+}
+async function stopAll() {
+  if (stopping) return;
+  stopping = true; invalidatePoll(); closeDialog();
+  if (job) { job.cancelled = true; job.controller?.abort(); job = null; }
+  endJog(); busyLabel('正在全局停止…'); updateControls();
+  try {
+    const result = await api('stop',{},{keepalive:true,timeout:5000});
+    if (statusData) { statusData.state = 'stopped'; statusData.control_id = result.control_id; }
+    report('已发送全局停止，等待设备状态更新');
+  } catch (error) { report('无法确认停止，请立即检查设备。' + error.message,true); }
+  finally { stopping = false; busyLabel(''); progressState(); updateControls(); schedulePoll(0); }
+}
+$('stop').onclick = $('dialogStop').onclick = stopAll;
+for (const type of ['pointerup','pointercancel']) window.addEventListener(type,e => { if (jog?.pointer === e.pointerId) endJog(); },true);
+window.addEventListener('pointermove',e => { if (jog?.pointer === e.pointerId && !(e.buttons & 1)) endJog(); },true);
+window.addEventListener('keyup',e => { if (jog?.key === e.key) endJog(); },true);
+window.addEventListener('keydown',e => { if (e.key === 'Escape' && !e.repeat && (!$('modal').open || jog || running())) { e.preventDefault(); stopAll(); } });
+window.addEventListener('blur',endJog);
+window.addEventListener('pagehide',() => { invalidatePoll(); endJog(); });
+document.addEventListener('visibilitychange',() => {
+  if (document.hidden) { invalidatePoll(); endJog(); }
+  else if (!busy()) schedulePoll(0);
+});
+// 对实时录制、编辑和导入的动作使用同一套校验，旧位置帧允许省略模式和停留时间。
+function normalizeAction(raw, n = 1) {
+  const frame = '第 ' + n + ' 帧';
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.servos) || !raw.servos.length) fail(frame + ' 需要至少一台舵机');
+  const delay = integer(raw.delay,0,30000,frame + ' 动作时间');
+  const hold_ms = integer(raw.hold_ms === undefined ? 0 : raw.hold_ms,0,60000,frame + ' 停留时间');
+  const ids = new Set();
+  const servos = raw.servos.map((s,i) => {
+    if (!s || typeof s !== 'object') fail(frame + ' 的第 ' + (i+1) + ' 项舵机数据有误');
+    const id = integer(s.id,0,253,frame + ' 舵机 ID');
+    if (ids.has(id)) fail(frame + ' 的舵机 ID ' + id + ' 重复');
+    ids.add(id);
+    const prefix = frame + ' 舵机 ' + id;
+    const mode = integer(s.mode === undefined ? 0 : s.mode,0,1,prefix + ' 模式');
+    if (mode === 1) {
+      if ('position' in s) fail(prefix + ' 的速度模式不能包含位置');
+      const speed = integer(s.speed,-1000,1000,prefix + ' 速度');
+      if (speed && !delay) fail(prefix + ' 非零速度需要运行时间');
+      return {id,mode,speed};
+    }
+    return {id,mode,position:integer(s.position,0,1000,prefix + ' 位置')};
+  });
+  const action = {delay,hold_ms,servos};
+  if (utf8.encode(JSON.stringify(action)).length > 4096) fail(frame + ' 超过 4096 字节，请减少单帧舵机数');
+  return action;
+}
+function normalizeSequence(data) {
+  const actions = Array.isArray(data) ? data : data?.actions;
+  if (!Array.isArray(actions) || !actions.length) fail('动作文件需要包含非空的动作数组');
+  return actions.map((action,i) => normalizeAction(action,i+1));
+}
+function encodeActions(actions) {
+  const now = new Date(), two = n => String(n).padStart(2,'0');
+  const export_time = `${now.getFullYear()}${two(now.getMonth()+1)}${two(now.getDate())}_${two(now.getHours())}${two(now.getMinutes())}${two(now.getSeconds())}`;
+  const metadata = {controller:'LX225BusServo',total_actions:actions.length,export_time};
+  return utf8.encode(JSON.stringify({metadata,actions}));
+}
+function sizeText(bytes) {
+  if (!Number.isFinite(bytes)) return '未知';
+  return bytes >= 1048576 ? (bytes/1048576).toFixed(2) + ' MB' : bytes >= 1024 ? (bytes/1024).toFixed(1) + ' KB' : bytes + ' 字节';
+}
+function limitBytes() { return Number.isSafeInteger(statusData?.max_bytes) && statusData.max_bytes > 0 ? statusData.max_bytes : LOCAL_LIMIT; }
+function checkSize(bytes) {
+  if (!bytes) fail('文件为空');
+  if (bytes > limitBytes()) fail('文件大小为 ' + sizeText(bytes) + '，超过上限 ' + sizeText(limitBytes()));
+}
+async function parseFile(blob) {
+  checkSize(blob.size);
+  let data;
+  try { data = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await blob.arrayBuffer())); }
+  catch { fail('无法解析文件，请选择 UTF-8 编码的有效 JSON'); }
+  const actions = normalizeSequence(data); checkSize(encodeActions(actions).byteLength); return actions;
+}
+function filename(input) {
+  const stem = input.trim().replace(/\.json$/i,'').trim();
+  if (!/^[一-鿿A-Za-z0-9 _+()（）—，、-]+$/.test(stem) || /^(con|aux|prn|nul|com\d|lpt\d)$/i.test(stem) || utf8.encode(stem+'.json').length > 96) fail('请使用中文、字母、数字、空格或常用连接符，文件名含扩展名限 96 字节');
+  return stem + '.json';
+}
+function remember() {
+  try {
+    if (frames.length) localStorage.setItem(DRAFT_KEY,JSON.stringify({name:$('draftName').value,actions:frames,index,dirty}));
+    else localStorage.removeItem(DRAFT_KEY);
+    $('localNote').textContent = frames.length ? '草稿保留在本浏览器。' + (dirty ? '尚未保存到设备。' : '刷新页面不会自动执行动作。') : '在浏览器中编辑，保存后可在设备文件中播放。';
+    $('localNote').classList.remove('bad');
+  } catch {
+    $('localNote').textContent = '浏览器无法缓存当前草稿，离开前请导出或保存。'; $('localNote').classList.add('bad');
+  }
+}
+function restoreDraft() {
+  try {
+    const value = localStorage.getItem(DRAFT_KEY);
+    if (value) {
+      const data = JSON.parse(value); frames = normalizeSequence(data);
+      $('draftName').value = typeof data.name === 'string' ? data.name : '我的动作';
+      index = Number.isInteger(data.index) && frames[data.index] ? data.index : 0; dirty = !!data.dirty;
+      page = Math.floor(index/PAGE_SIZE); $('localNote').textContent = '已恢复本地草稿。未向设备发送动作。';
+    }
+  } catch { $('localNote').textContent = '无法恢复本地缓存，可导入已有的 JSON 文件。'; }
+}
+function draftInfo() {
+  $('frameCount').textContent = frames.length + ' 帧';
+  $('draftTitle').textContent = '本地草稿' + (dirty && frames.length ? ' · 未保存' : '');
+  $('draftInfo').textContent = frames.length ? '已选第 ' + (index+1) + ' 帧' : '';
+  $('clear').hidden = !frames.length;
+}
+function selectFrame(i) {
+  index = i;
+  list('#frames [data-frame]').forEach(row => {
+    const active = +row.dataset.frame === i;
+    row.classList.toggle('selected',active); row.querySelector('.pick').setAttribute('aria-pressed',String(active));
+  });
+  draftInfo(); updateControls();
+}
+function renderFrames(reveal = false) {
+  const box = $('frames'); draftInfo(); $('frameTools').hidden = !frames.length;
+  const pages = Math.ceil(frames.length/PAGE_SIZE);
+  $('pager').hidden = pages <= 1; $('pageLabel').textContent = (page+1) + ' / ' + pages + ' 页';
+  if (!frames.length) {
+    empty(box,'frames','草稿中还没有动作','录制姿态、新建一帧，或导入动作文件。');
+  } else {
+    const rows = document.createDocumentFragment();
+    for (let i = page*PAGE_SIZE; i < Math.min((page+1)*PAGE_SIZE,frames.length); ++i) {
+      const action = frames[i], row = el('div','frame'); row.dataset.frame = i;
+      const pick = gate(btn('','','pick',() => selectFrame(i)),'idle');
+      const info = el('span','grow');
+      info.append(el('span','',action.servos.length + ' 台 · ' + action.delay + ' 毫秒'),el('span','hint','停留 ' + action.hold_ms + ' 毫秒'));
+      const summary = action.servos.slice(0,3).map(s => 'ID ' + s.id + (s.mode === 1 ? ' 速度 ' + s.speed : ' 位置 ' + s.position)).join('，');
+      info.append(el('span','hint clip',summary + (action.servos.length > 3 ? '…' : '')));
+      pick.append(el('span','ordinal',String(i+1).padStart(2,'0')),info);
+      row.classList.toggle('selected',i === index); pick.setAttribute('aria-pressed',String(i === index));
+      const preview = gate(btn('试播','play','sm soft',() => { selectFrame(i); play('single',i); },'试播第 ' + (i+1) + ' 帧'),'control');
+      row.append(pick,preview); rows.append(row);
+    }
+    box.replaceChildren(rows);
+    if (reveal) {
+      const active = box.querySelector('.selected');
+      if (active) {
+        const rect = active.getBoundingClientRect(), bounds = box.getBoundingClientRect();
+        if (rect.bottom > bounds.bottom) box.scrollTop += rect.bottom-bounds.bottom+4;
+        if (rect.top < bounds.top) box.scrollTop -= bounds.top-rect.top+4;
+      }
+    }
+  }
+  progressState(); updateControls();
+}
+function changed(i, modified = true) {
+  index = Math.min(i,frames.length-1); page = Math.max(0,Math.floor(index/PAGE_SIZE)); dirty = modified && !!frames.length;
+  renderFrames(true); remember();
+}
+$('draftName').oninput = () => { dirty = !!frames.length; draftInfo(); remember(); };
+for (const [key, step] of [['prevPage',-1],['nextPage',1]]) $(key).onclick = () => {
+  page += step; index = page * PAGE_SIZE; renderFrames(); $('frames').scrollTop = 0;
+};
+function capture(kind) {
+  run('正在采集实时姿态…',async task => {
+    const delay = numberOf($('delay'),'动作时间'), hold_ms = numberOf($('hold'),'停留时间');
+    const servos = units.filter(u => selected.has(u.id)).map(u => {
+      if (u.failed || u.mode === null) fail('请先确认舵机 ' + u.id + ' 的模式');
+      if (u.mode === 0) return {id:u.id,mode:0};
+      const value = u.speedGoal === '' ? NaN : Number(u.speedGoal);
+      return {id:u.id,mode:1,speed:integer(value,-1000,1000,'舵机 ' + u.id + ' 速度')};
+    });
+    if (!servos.length) fail('请先选择舵机');
+    const at = kind === 'append' ? frames.length : index;
+    if (kind === 'overwrite' && !await confirmChange('覆盖第 ' + (at+1) + ' 帧','将用实时姿态和当前录制时间替换这一帧。','确认覆盖')) return;
+    const data = await task.call('capture',{delay,hold_ms,servos});
+    const action = normalizeAction(data.action,at+1);
+    if (action.servos.length !== servos.length || !servos.every(s => action.servos.some(v => v.id === s.id && v.mode === s.mode))) fail('未完整采集选中舵机，草稿保持不变');
+    for (const item of action.servos) {
+      const unit = units.find(u => u.id === item.id);
+      if (item.mode === 0 && unit) {
+        unit.position = item.position;
+        if (!unit.edited) unit.goal = item.position;
+      }
+    }
+    renderServos();
+    frames.splice(at,kind === 'overwrite' ? 1 : 0,action); changed(at);
+    report('已录制到本地草稿第 ' + (at+1) + ' 帧');
+  });
+}
+$('capture').onclick = () => capture('append'); $('insert').onclick = () => capture('insert'); $('overwrite').onclick = () => capture('overwrite');
+function editFrame(create) {
+  run(create ? '正在新建帧' : '正在编辑帧',async task => {
+    const at = create ? frames.length : index, action = create ? null : frames[at];
+    const delay = numeric(action?.delay ?? $('delay').value,0,30000,'动作时间');
+    const hold = numeric(action?.hold_ms ?? $('hold').value,0,60000,'停留时间');
+    const timing = el('div','pair'); timing.append(field('动作时间（毫秒）',delay),field('到位停留（毫秒）',hold));
+    const rows = el('div','stack'), add = btn('添加舵机','add','soft',() => addRow());
+    function addRow(s) {
+      const used = new Set([...rows.querySelectorAll('[data-id]')].map(input => input.valueAsNumber));
+      let nextId = 1; while (used.has(nextId) && nextId <= 253) nextId++;
+      if (nextId > 253) nextId = 0;
+      if (!s && used.has(nextId)) { $('dialogError').textContent = '没有空闲 ID'; $('dialogError').hidden = false; return; }
+      const row = el('div','editor-line'), id = numeric(s?.id ?? nextId,0,253,'舵机 ID'); id.dataset.id = '';
+      const mode = modeSelect(s?.mode ?? 0,'帧内模式');
+      const value = el('div');
+      function updateValue(initial) {
+        const speed = mode.value === '1', label = speed ? '速度' : '位置';
+        const input = numeric(initial ?? (speed ? 0 : 500),speed ? -1000 : 0,1000,label);
+        value.replaceChildren(field(label,input));
+      }
+      updateValue(s?.mode === 1 ? s.speed : s?.position); mode.onchange = () => updateValue();
+      const remove = btn('','close','danger icon',() => row.remove(),'移除此舵机');
+      row.append(field('ID',id),field('模式',mode),value,remove); rows.append(row);
+      if (!s && $('modal').open) { id.focus(); id.select(); }
+    }
+    if (action) action.servos.forEach(addRow); else addRow();
+    const data = await ask(create ? '新建动作帧' : '编辑第 ' + (at+1) + ' 帧',[timing,el('p','hint','位置范围 0 至 1000，速度范围 −1000 至 1000。编辑不会驱动舵机。'),rows,add],create ? '添加到末尾' : '应用修改',() => {
+      const servos = [...rows.children].map(row => {
+        const [id, value] = row.querySelectorAll('input'); const mode = Number(row.querySelector('select').value);
+        return {id:id.valueAsNumber,mode,[mode === 1 ? 'speed' : 'position']:value.valueAsNumber};
+      });
+      return normalizeAction({delay:delay.valueAsNumber,hold_ms:hold.valueAsNumber,servos},at+1);
+    });
+    if (!data) return;
+    task.check(); frames[at] = data; changed(at);
+  });
+}
+$('newFrame').onclick = () => editFrame(true); $('edit').onclick = () => editFrame(false);
+for (const [key,step] of [['up',-1],['down',1]]) $(key).onclick = () => {
+  const target = index + step; if (!frames[target]) return;
+  [frames[index],frames[target]] = [frames[target],frames[index]]; changed(target);
+};
+$('copy').onclick = () => { frames.splice(index+1,0,normalizeAction(frames[index])); changed(index+1); };
+bind('remove','正在删除动作帧',async () => {
+  if (await confirmChange('删除第 ' + (index+1) + ' 帧','将从本地草稿移除这一帧。','删除')) { frames.splice(index,1); changed(index); }
+});
+bind('clear','正在清空草稿',async () => {
+  if (await confirmChange('清空本地草稿','当前草稿共有 ' + frames.length + ' 帧。清空后，设备中的文件仍会保留。','清空')) {
+    frames = []; $('draftName').value = '我的动作'; changed(-1);
+  }
+});
+// 文件名只在进入查询字符串时编码。JSON 字段保留原始中文文件名。
+async function refreshFiles(task) {
+  try {
+    const data = await task.call('files',undefined,{timeout:90000});
+    if (!Array.isArray(data?.files) || !data.files.every(f => typeof f === 'string')) fail('设备文件列表格式有误');
+    files = [...new Set(data.files)]; filesError = '';
+  } catch (error) {
+    if (!task.cancelled) { files = null; filesError = error.message; }
+    throw error;
+  } finally { if (!task.cancelled) renderFiles(); }
+}
+function renderFiles() {
+  const box = $('files'); $('fileCount').textContent = online && files ? files.length + ' 个' : '—';
+  if (!online) empty(box,'folder','设备文件暂不可用','连接控制服务后即可管理设备文件。');
+  else if (!files) empty(box,'folder',filesError ? '文件列表获取失败' : '等待读取文件',filesError || '可点击刷新列表重新获取。');
+  else if (!files.length) empty(box,'folder','设备中还没有动作文件','保存本地草稿或上传 JSON 文件。');
+  else {
+    const fragment = document.createDocumentFragment();
+    for (const name of files) {
+      const row = el('div','entry'), title = el('div','row grow');
+      title.append(icon('file'),el('strong','wrap',name));
+      const actions = el('div','actions sm');
+      for (const [label,style,handler] of [['打开','soft',openFile],['播放','',n => play('file',n)],['下载','soft',downloadFile],['改名','soft',renameFile],['删除','danger',deleteFile]]) {
+        actions.append(gate(btn(label,'',style,() => handler(name),label + ' ' + name),label === '播放' ? 'control' : 'free'));
+      }
+      row.append(title,actions); fragment.append(row);
+    }
+    box.replaceChildren(fragment);
+  }
+  updateControls();
+}
+bind('refreshFiles','正在读取文件列表…',refreshFiles);
+function downloadPath(name) { return 'download?name=' + encodeURIComponent(name); }
+function saveBlob(blob, name) {
+  const url = URL.createObjectURL(blob), link = el('a'); link.href = url; link.download = name; link.hidden = true;
+  document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url),30000);
+}
+function downloadFile(name) {
+  run('正在下载文件…',async task => {
+    const blob = await task.call(downloadPath(name),undefined,{blob:true,timeout:60000});
+    task.check(); saveBlob(blob,name);
+  });
+}
+async function replaceDraft(task, name, actions, fromDevice) {
+  if (frames.length && !await confirmChange('替换本地草稿','将用“' + name + '”的 ' + actions.length + ' 帧替换当前 ' + frames.length + ' 帧。未导出或保存的修改将丢失。','替换草稿')) return;
+  task.check(); frames = actions; $('draftName').value = name.replace(/\.json$/i,'');
+  changed(0,!fromDevice); view('actions'); $('frames').scrollTop = 0;
+  report('已载入 ' + actions.length + ' 帧，未执行动作');
+}
+function openFile(name) {
+  run('正在打开设备文件…',async task => {
+    const blob = await task.call(downloadPath(name),undefined,{blob:true,timeout:60000});
+    const actions = await parseFile(blob); task.check(); await replaceDraft(task,name,actions,true);
+  });
+}
+function renameFile(name) {
+  run('正在重命名文件',async task => {
+    const input = el('input'); input.type = 'text'; input.autocomplete = 'off'; input.value = name.replace(/\.json$/i,'');
+    const new_name = await ask('重命名设备文件',[el('p','hint wrap','当前文件为“' + name + '”'),field('新名称（自动补全 .json）',input)],'重命名',() => {
+      const value = filename(input.value);
+      if (files.includes(value)) fail(value === name ? '请修改文件名' : '已有同名文件');
+      return value;
+    });
+    if (!new_name) return;
+    await task.call('rename',{name,new_name});
+    if (!dirty && $('draftName').value.replace(/\.json$/i,'') === name.replace(/\.json$/i,'')) { $('draftName').value = new_name.replace(/\.json$/i,''); remember(); }
+    await refreshFiles(task); report('文件已重命名');
+  });
+}
+function deleteFile(name) {
+  run('正在删除设备文件',async task => {
+    if (!await confirmChange('删除设备文件','将永久删除设备上的“' + name + '”。本地草稿会保留。','确认删除')) return;
+    await task.call('delete',{name});
+    if (frames.length && $('draftName').value.replace(/\.json$/i,'') === name.replace(/\.json$/i,'')) { dirty = true; draftInfo(); remember(); }
+    await refreshFiles(task); report('已删除设备文件');
+  });
+}
+// 临时草稿每次整段播放都重新上传。偏移量和大小均为 UTF-8 字节数。
+async function validatedRequest(task, path, data) {
+  let timer, done = false;
+  async function update() {
+    if (task.cancelled || done) return;
+    try {
+      const s = await api('status',undefined,{timeout:2500});
+      if (!done && !task.cancelled && s.preparing) task.progress('已校验 ' + s.checked + ' 帧，点击停止可取消');
+    } catch {} // The original request determines the result.
+    if (!done && !task.cancelled) timer = setTimeout(update,900);
+  }
+  timer = setTimeout(update,1000);
+  try { return await task.call(path,data,{timeout:120000}); }
+  finally { done = true; clearTimeout(timer); }
+}
+async function uploadSequence(task, name, actions) {
+  const bytes = encodeActions(actions); checkSize(bytes.byteLength);
+  if (name) {
+    await refreshFiles(task);
+    if (files.includes(name) && !await confirmChange('覆盖同名文件','设备已有“' + name + '”，覆盖后无法还原旧文件。','确认覆盖')) return false;
+  }
+  task.progress('正在准备上传 ' + sizeText(bytes.byteLength) + '…');
+  const {token} = await task.call('begin',{name,size:bytes.byteLength});
+  if (typeof token !== 'string' || !token) fail('控制服务未返回上传令牌');
+  for (let offset = 0; offset < bytes.byteLength; offset += 4096) {
+    const chunk = bytes.subarray(offset,offset+4096);
+    await task.call('chunk?token=' + encodeURIComponent(token) + '&offset=' + offset,chunk,{timeout:30000});
+    task.progress('正在上传 ' + (name || '临时草稿') + ' · ' + Math.floor(100*(offset+chunk.byteLength)/bytes.byteLength) + '%');
+  }
+  task.progress('正在校验并挂载文件…');
+  await validatedRequest(task,'finish',{token}); task.check(); return token;
+}
+bind('save','正在保存草稿…',async task => {
+  const name = filename($('draftName').value);
+  if (!await uploadSequence(task,name,frames)) return;
+  $('draftName').value = name.slice(0,-5); dirty = false; remember(); draftInfo();
+  await refreshFiles(task); report('已保存到设备 · ' + name);
+});
+bind('export','正在导出草稿…',() => {
+  const name = filename($('draftName').value);
+  saveBlob(new Blob([encodeActions(frames)],{type:'application/json;charset=utf-8'}),name);
+});
+function chooseFile(upload) {
+  const input = $('jsonFile'); input.value = '';
+  input.onchange = () => {
+    const file = input.files[0]; if (!file) return;
+    run('正在校验文件…',async task => {
+      if (!/\.json$/i.test(file.name)) fail('请选择扩展名为 .json 的动作文件');
+      const actions = await parseFile(file); task.check();
+      if (!upload) { await replaceDraft(task,file.name,actions,false); return; }
+      if (!online || running()) fail('设备文件暂不可写，请稍后重试');
+      const name = filename(file.name);
+      if (await uploadSequence(task,name,actions)) { await refreshFiles(task); report('已上传 ' + name + '，本地草稿未更改'); }
+    });
+  };
+  input.click();
+}
+$('import').onclick = () => chooseFile(false); $('upload').onclick = () => chooseFile(true);
+
+function play(kind, value) {
+  run('正在准备播放…',async task => {
+    const single = kind === 'single', file = kind === 'file';
+    let sync = statusData.sync === true && $('sync').checked;
+    let repeat = single ? 1 : numberOf($('repeat'),'播放次数');
+    if (file) {
+      const times = numeric(repeat,1,99,'播放次数'), checkbox = el('input'); checkbox.type = 'checkbox'; checkbox.checked = sync;
+      const label = el('label','check'); label.append(checkbox,'同步执行'); label.hidden = statusData.sync !== true;
+      const device = statusData.simulated ? '模拟器' : '真机';
+      const result = await ask('播放设备文件',[el('p','wrap','即将在' + device + '播放“' + value + '”。'),field('播放次数（1 至 99）',times),label],'开始播放',() => ({repeat:numberOf(times,'播放次数'),sync:checkbox.checked}));
+      if (!result) return;
+      repeat = result.repeat; sync = result.sync; $('repeat').value = repeat; $('sync').checked = sync;
+    }
+    await checkTarget(task);
+    const body = single ? {action:frames[value]} : file ? {name:value,repeat} : {repeat};
+    if (sync && statusData.sync === true) body.sync = true;
+    if (kind === 'draft') body.token = await uploadSequence(task,'',frames);
+    task.check(); task.progress('正在启动播放…');
+    await validatedRequest(task,'play',body);
+    refreshAfterPlay = true;
+    playingSource = single ? '试播第 ' + (value+1) + ' 帧' : file ? '设备文件 · ' + value : '本地草稿';
+    playingFrames = kind === 'draft' ? frames : null;
+    await readStatus(task);
+  });
+}
+$('playDraft').onclick = () => play('draft');
+$('pause').onclick = $('livePause').onclick = () => {
+  const resume = statusData?.state === 'paused';
+  run(resume ? '正在继续…' : '正在暂停…',async task => {
+    await task.call(resume ? 'resume' : 'pause',{}); await readStatus(task);
+  });
+};
+restoreDraft(); renderFrames(); renderServos(); renderFiles(); paintStatus();
+if (location.protocol === 'file:') offline('正在本地编辑。设备控制和文件管理需通过控制服务打开此页面。');
+else poll();
+})();
+</script>
+</body>
+</html>

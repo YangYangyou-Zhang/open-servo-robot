@@ -1,114 +1,64 @@
-## OpenServoRobot  
+# OpenServoRobot
 
-#### by 洋洋柚
+by 洋洋柚
 
+用 Windows、Linux 电脑或手机控制 LX-225 总线舵机，逐帧录制姿态、编排位置和速度、保存并回放动作。Python 桌面端与 MicroPython 板卡端共用一套离线网页。<br>
+Control LX-225 bus servos from Windows, Linux or a phone. Teach poses, combine position and speed commands, then save and replay sequences. The Python desktop app and MicroPython board share one offline web interface.
 
+## 使用导航 / Start here
 
-### 项目简介
-此项目基于Python和micropython环境，提供前端flask/microdot来实现用户对总线舵机的调试与编程
-mpy为嵌入式驱动环境，兼容esp32s3、esp32c3、esp32、esp8266/8285等主流可运行micropython的MCU。
-在py分支中，提供完整的功能，通常在windows平台运行，用户也可将这个分支迁移到linux平台使用。
+| 要做什么<br>Task | 从哪里开始<br>Guide |
+| --- | --- |
+| 在 Windows 或 Linux 上运行<br>Run on Windows or Linux | [桌面安装、启动与串口选择 / Desktop setup and ports](docs/desktop.md) |
+| 用手机连接 ESP32-C3<br>Connect to an ESP32-C3 | [源码部署、字节码构建与热点密码 / Board setup, bytecode and Wi-Fi](docs/board.md) |
+| 录制和编辑动作<br>Teach and edit motions | [逐帧示教、回放与 JSON 格式 / Teaching and file format](docs/actions.md) |
+| 连接真实舵机<br>Connect hardware | [供电、接线与停止保护 / Wiring and safety](docs/hardware.md) |
+| 从其他程序调用<br>Integrate a client | [HTTP 接口与调用示例 / API and examples](docs/API.md) |
+| 查看实测范围<br>Check test coverage | [测试结果与复测步骤 / Results and reproduction](docs/TESTING.md) |
 
+## 桌面快速试用 / Desktop quick start
 
+先按[桌面指南](docs/desktop.md)安装依赖。在 [src/desktop/](src/desktop/) 中运行对应命令。只复制这个文件夹也能启动，两个脚本都自动打开浏览器。<br>
+[Install the desktop dependencies](docs/desktop.md), then run the command for your system inside [src/desktop/](src/desktop/). You can also use a standalone copy of that folder. Both launchers open the browser.
 
-### 版本分支
-v0.1版本
+| 系统<br>System | 启动脚本<br>Launcher | 连接模拟器<br>Start in simulation |
+| --- | --- | --- |
+| Windows | [start.cmd](src/desktop/start.cmd) | `.\start.cmd --simulate` |
+| Linux | [start.sh](src/desktop/start.sh) | `./start.sh --simulate` |
+
+打开[控制台](http://127.0.0.1:5000/)，确认显示“模拟 · 已连接”。在“动作”中导入[位置示例](examples/position.json)或[混合示例](examples/mixed.json)，点击“播放草稿”。<br>
+Open the [console](http://127.0.0.1:5000/) and check that the simulator is connected. In Actions, import the [position example](examples/position.json) or [mixed example](examples/mixed.json), then press Play draft.
+
+<img src="docs/images/desktop.png" width="600" alt="桌面模拟器中的位置和速度动作 / Position and speed commands in the desktop simulator">
+
+**实物接线前请先阅读[安全说明](docs/hardware.md)。** 运动测试使用模拟总线。<br>
+**Read the [safety guide](docs/hardware.md) before wiring servos.** Motion tests used a simulated bus.
+
+## 开发导航 / Source map
+
+| 目录<br>Directory | 主要内容<br>Contents |
+| --- | --- |
+| [src/desktop/](src/desktop/) | Windows 和 Linux 启动脚本、[桌面服务](src/desktop/desktop.py)、[依赖清单](src/desktop/requirements.txt)、共用模块和网页副本。<br>Windows and Linux launchers, [desktop server](src/desktop/desktop.py), [dependencies](src/desktop/requirements.txt) and local copies of the modules and UI. |
+| [src/mpy/](src/mpy/) | [板卡入口](src/mpy/main.py)、[配置](src/mpy/board_config.py)、共用模块和网页副本、Microdot 及许可。<br>[Board entry point](src/mpy/main.py), [settings](src/mpy/board_config.py), local modules and UI, Microdot and licenses. |
+| [src/shared/](src/shared/) | 共用模块原件，包括[驱动](src/shared/LX225BusServo_mi.py)、[播放器](src/shared/action_core.py)、[控制器](src/shared/controller.py)和[存储](src/shared/store.py)。<br>Original modules for the [driver](src/shared/LX225BusServo_mi.py), [player](src/shared/action_core.py), [controller](src/shared/controller.py) and [storage](src/shared/store.py). |
+| [src/web/](src/web/) | [离线网页原件 / Original offline UI](src/web/index.html) |
+| [examples/](examples/) | [示例动作 / Examples](examples/) · [六份原始动作 / Legacy sequences](examples/legacy/) |
+| [tools/](tools/) | [同步副本、检查一致性与构建 / Sync, verify and build](tools/build.py) |
+| [tests/](tests/) | [单元测试 / Unit tests](tests/) · [网页与设备联调 / Integration tests](tests/integration/) |
+| [vendor/](vendor/) | [Microdot 核心与许可 / Microdot and license](vendor/microdot/) |
+
+两端运行时读取各自目录中的文件。要修改共用功能，请编辑 `src/shared/` 或 `src/web/` 中的原件，再从仓库根目录执行以下命令。`--sync` 会覆盖两端的共用副本，保留平台入口、启动脚本和板卡配置。`--check` 只检查差异。<br>
+Each platform runs from its own files. Edit shared code in `src/shared/` or the UI in `src/web/`, then run these commands from the repository root. `--sync` replaces the distributed copies and leaves platform entry points, launchers and board settings intact. `--check` only reports differences.
+
+```sh
+python tools/build.py --sync
+python tools/build.py --check
 ```
-2025_8_12在v0.1版本下，主要为了建造一个完整的项目框架和制定各种库的通讯标准和文件格式标准，
-v0.1版本问题：目前虽然仅支持LX225BusServo总线舵机硬件，但在后续版本中会逐步优化项目。
-舵机的每个动作延时不可调，需要手动编辑json的delay参数来实现不同动作组之间的快慢。
-```
 
+[构建脚本](tools/build.py)从外层原件生成 `build/py/` 和 `build/mpy/`。在仓库内运行桌面端时，用户动作保存在根目录 `actions/`。Git 忽略构建目录和用户动作。<br>
+The [build script](tools/build.py) uses the originals to create `build/py/` and `build/mpy/`. Running the desktop app in the repository saves recordings in the top-level `actions/` folder. Git ignores builds and user recordings.
 
+## 许可 / License
 
-### 关于py分支
-py分支是基于python环境的可移植版本，主要用于windows平台，用户也可以在linux平台下使用。
-在这个分支中，我们使用python的标准库和模块，但在舵机的驱动程序保持与mpy分支相同的接口以提高通用和兼容性。
-在支持完整的python平台的前提下，由于拥有更大的算力资源与内存，因此包含了全部的调试功能。
-
-1.在这个分支模式下，由于设备可能连接多个串口设备，因此在配置程序并没有设定好串口和通讯相关功能，需要在使用时在（打开串口）页面设置串口和通讯波特率，随后点击（确认连接）按钮，连接后点击扫描舵机以加载可用的舵机。
-2.调试舵机时，可以让舵机保持锁定然后通过修改舵机角度值来设置舵机的不同位置，然后点击按钮（保存当前位置）保存当前动作到动作列表；
-也可以将舵机解锁，随后手动掰机器人的相关部位，在位置合适后进行锁定，并且读取舵机的位置信息，随后点击按钮（保存当前位置）保存当前动作到动作列表。
-3.允许用户修改舵机的值后把不同动作保存到动作序列中还允许用户直接加载和导出保存json动作文件。
-4.在"读取信息.py"内包含舵机ID重命名方法```bus_servo.rename_servo(0xfe, 0x01)```如果不知道舵机ID，通常接一个舵机并且把广播地址(例如0xfe)设置为你需要的舵机ID（例如0x01），然后运行这个方法，即可设置位置ID舵机的ID（舵机救砖）。
-
-当前此版本主要为了测试动作是否可以运行以及保存多个json动作后，允许用户使用手机或者电脑的浏览器来启动这些动作。
-
-
-
-### 关于mpy分支
-mpy分支是基于micropython环境的移植版本，主要用于移植到esp32s3、esp32c3、esp32、esp8266/8285等主流MCU。
-在这个分支中，我们使用micropython的标准库和模块，但在舵机的驱动程序保持与py分支相同的接口以提高通用和兼容性。
-
-1.在这个分支模式下，在配置程序预先设定好串口和通讯相关功能，不需要在使用时设置串口和通讯波特率。
-2.当前此版本主要为了测试动作是否可以运行以及保存多个json动作后，允许用户使用手机或者电脑的浏览器来启动这些动作。
-3.浏览器操作（电脑和手机浏览器同时也可以把json动作文件上传到板卡存储单元内），同时也可以通过任何形式请求
-```
-host:port//load_and_run_actions/xxx.json
-```
-来执行储存在板卡内的json动作文件。
-4.在"读取信息_esp32_mpy.py"内包含舵机ID重命名方法```bus_servo.rename_servo(0xfe, 0x01)```如果不知道舵机ID，通常接一个舵机并且把广播地址(例如0xfe)设置为你需要的舵机ID（例如0x01），然后运行这个方法，即可设置位置ID舵机的ID（舵机救砖）。
-
-考虑到mpy分支并不需要调教动作，因此为了节约嵌入式芯片资源当前版本的功能并未实现动作的手动编辑动作，仅可以通过json动作文件来实现动作的导入和导出。
-
-
-
-### json动作文件格式
-```
-{
-  "metadata": {
-    "export_time": "20241023_153045",
-    "total_actions": 2,
-    "controller": "LX225BusServo"
-  },
-  "actions": [
-    {
-      "delay": 1000,
-      "servos": [
-        {
-          "id": 1,
-          "position": 500,
-          "mode": 0
-        },
-        {
-          "id": 2,
-          "position": 300,
-          "mode": 0
-        }
-      ]
-    },
-    {
-      "delay": 1500,
-      "servos": [
-        {
-          "id": 1,
-          "position": 800,
-          "mode": 0
-        },
-        {
-          "id": 3,
-          "position": 150,
-          "mode": 0
-        }
-      ]
-    }
-  ]
-}
-```
-根对象：整个JSON数据是一个对象，包含两个主要的键：metadata 和 actions。
-
-metadata对象：这个对象提供了导出信息的基本元数据。
-
-export_time：字符串类型，表示文件导出的时间，格式为 YYYYMMDD_HHMMSS。
-total_actions：整数类型，表示动作序列中的总动作数量。
-controller：字符串类型，指定控制器的型号。
-actions数组：这个数组包含多个动作对象，每个对象代表一个具体的动作。
-
-每个动作对象包含两个键：delay 和 servos。
-delay：整数类型，表示执行该动作前的延迟时间，单位为毫秒。
-servos：数组类型，包含一个或多个舵机对象，每个对象代表一个要控制的舵机。
-servos数组中的舵机对象：每个舵机对象包含三个键：id、position 和 mode。
-
-id：整数类型，每个舵机的唯一标识符。
-position：整数类型，舵机所要移动到的目标位置。
-mode：整数类型，舵机的工作模式。
+[GNU GPL v3](LICENSE) 允许商用、修改和再分发。分发时须遵守 GPLv3 的许可和对应源码要求，并保留 [Microdot 的 MIT 声明](vendor/microdot/LICENSE)。<br>
+[GNU GPL v3](LICENSE) allows commercial use, modification and redistribution. When distributing, follow GPLv3 licensing and corresponding-source requirements and keep the [Microdot MIT notice](vendor/microdot/LICENSE).

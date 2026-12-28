@@ -1,0 +1,16 @@
+# Keep sources and web assets identical across Git checkouts.
+/.gitattributes text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+examples/*.json text eol=lf
+*.cmd text eol=crlf
+*.sh text eol=lf
+*.png binary
+
+# Preserve the byte format of the licensed files shipped to the board.
+/LICENSE text eol=crlf
+src/desktop/LICENSE text eol=crlf
+src/mpy/LICENSE text eol=crlf
+vendor/microdot/LICENSE text eol=lf

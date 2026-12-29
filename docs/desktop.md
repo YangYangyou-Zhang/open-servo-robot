@@ -46,6 +46,9 @@ Use `--simulate` to connect to the simulator at startup. Without arguments, sele
 **持续移动和录制保护。** “持续下发间隔”（默认 85 ms）和“数值输入停顿”（默认 350 ms）在舵机面板中直接修改。录制要求所有选中舵机已锁定；点击“锁定”会先刷新实时角度并更新目标，在重新上力前后写入实测目标。“全部移动”可以从已解锁的位置舵机开始，按界面设定目标先下发位置和运动时间，再自动上力锁定，完成后即可录制。若舵机不可响应或角度读取失败，将取消该次锁定或移动并提示 ID。<br>
 **Continuous movement and capture protection.** “持续下发间隔” (send interval, default 85 ms) and “数值输入停顿” (numeric input wait, default 350 ms) are editable in the servo panel. Recording requires every selected servo to be locked. Pressing Lock first refreshes live angles, updates goals and writes the measured targets before and after enabling torque. Move all can start from released position servos: it sends the configured targets and move duration first, then enables torque automatically and locks them for recording. A failed read cancels the lock or move and reports the affected IDs.
 
+**界面语言。** 顶部“中 / EN”按钮在中文和 English 之间切换，默认中文。选择保存在当前浏览器的 `localStorage`，刷新或重新打开后保持；中文与英文内容、动态状态、提示和常见服务端错误都会同步切换。切换不会清空草稿、选中舵机、正在编辑的动作或设备文件；普通动作文件名和用户输入的名称保持原样。直接以文件方式离线打开网页也可切换。<br>
+**Interface language.** The “中 / EN” buttons in the header switch between Chinese and English, defaulting to Chinese. The choice is stored in the current browser's `localStorage` and survives reloads. Static labels, live state, notifications and common server errors switch together. Changing language does not clear the draft, selected servos, frames being edited or device files; action filenames and user-entered names remain unchanged. The switch also works when the page is opened directly from disk.
+
 ## 试播示例 / Try a sequence
 
 1. 核对顶部显示“模拟 · 已连接”。输入 ID 范围 1 到 2，点“扫描”。完整模拟器提供 1 到 10 号舵机，初始位置 500。默认扫描 1 到 31，支持 0 到 253。<br>

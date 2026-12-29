@@ -9,7 +9,7 @@ SRC = ROOT / 'src'
 SHARED = ('LX225BusServo_mi.py', 'action_core.py', 'controller.py', 'store.py', 'sim_uart.py', 'readout.py')
 ENTRIES = {
     'desktop': ('desktop.py', 'requirements.txt', 'start.cmd', 'start.sh'),
-    'mpy': ('main.py', 'board_config.py'),
+    'mpy': ('main.py', 'portal.py', 'board_config.py'),
 }
 
 

@@ -4,9 +4,10 @@ import gc
 import os
 import time
 import board_config as cfg
-from microdot import Microdot, Request, send_file, urldecode
+from microdot import Microdot, Request, Response, send_file, urldecode
 from controller import Controller, WaitReply, FileReply, Preparing, error_reply
 from LX225BusServo_mi import LX225BusServo
+from portal import dns_server, portal_url
 
 
 def network_up():
@@ -20,7 +21,7 @@ def network_up():
             for _ in range(40):
                 if sta.isconnected():
                     ap.active(False)
-                    return sta.ifconfig()[0]
+                    return sta.ifconfig()[0], False
                 time.sleep_ms(250)
         except OSError:
             pass
@@ -44,7 +45,7 @@ def network_up():
         ap.active(False)
         raise
     print('AP', cfg.AP_SSID, 'password', key)
-    return ap.ifconfig()[0]
+    return ap.ifconfig()[0], True
 
 
 def make_bus():
@@ -63,7 +64,7 @@ def make_controller():
                       cfg.BAUDRATE, cfg.SIMULATE, '.', cfg.SYNC_IDS, cfg.MAX_FILE_BYTES)
 
 
-def make_app(api):
+def make_app(api, portal=None):
     app = Microdot()
     Request.max_content_length = Request.max_body_length = 16384
 
@@ -75,8 +76,14 @@ def make_app(api):
     async def handle(request, path):
         if request.method == 'HEAD' or request.headers.get('Sec-Fetch-Site') == 'cross-site':
             return {'error': '请在本机控制页面操作'}, 403
-        result, status = api.dispatch(urldecode(path.replace('+', '%2B')), request.method,
+        decoded = urldecode(path.replace('+', '%2B'))
+        result, status = api.dispatch(decoded, request.method,
                                       request.args, request.body, request.content_type or '')
+        if (portal and request.method == 'GET' and status == 404
+                and isinstance(result, dict) and not decoded.startswith('api/')):
+            response = Response.redirect(portal, 302)
+            response.headers['Cache-Control'] = 'no-store'
+            return response
         if isinstance(result, FileReply):
             return send_file(result.path, content_type='application/json', max_age=0)
         if isinstance(result, Preparing):
@@ -118,19 +125,26 @@ async def drive(api):
             await asyncio.sleep_ms(2 if player.state == 'playing' else 10)
 
 
-async def serve(api, port):
-    app = make_app(api)
+async def serve(api, port, portal=None):
+    origin = portal_url(portal, port) if portal else None
+    app = make_app(api, origin)
     worker = asyncio.create_task(drive(api))
+    resolver = asyncio.create_task(dns_server(portal)) if portal else None
     gc.collect()
     print('Free heap', gc.mem_free(), 'bus', 'SIM' if api.simulated else api.port)
+    if origin:
+        print('Captive portal', origin)
     try:
         await app.start_server(host='0.0.0.0', port=port)
     finally:
         worker.cancel()
+        if resolver:
+            resolver.cancel()
         api.player.stop()
 
 
 if __name__ == '__main__':
-    address = network_up()
+    address, ap_mode = network_up()
+    portal = address if ap_mode and getattr(cfg, 'CAPTIVE_PORTAL', True) else None
     print('OpenServoRobot http://%s:%d/' % (address, cfg.HTTP_PORT))
-    asyncio.run(serve(make_controller(), cfg.HTTP_PORT))
+    asyncio.run(serve(make_controller(), cfg.HTTP_PORT, portal))

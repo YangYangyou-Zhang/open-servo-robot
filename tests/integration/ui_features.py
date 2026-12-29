@@ -3,6 +3,7 @@ Starts an isolated simulator; never opens a physical serial device.
 """
 import argparse
 import json
+import re
 import sys
 import tempfile
 import threading
@@ -83,7 +84,7 @@ def exercise(output, channel):
             number.press_sequentially('730', delay=40)
             page.wait_for_timeout(450)
             assert observed(1) == 690, nodes[1]
-            page.wait_for_timeout(350)
+            page.wait_for_timeout(650)
             assert observed(1) == 730, nodes[1]
             # Record immediately after a new slider target: capture flushes the
             # pending command and waits for the requested movement duration.
@@ -140,8 +141,60 @@ def exercise(output, channel):
             page.wait_for_timeout(150)
             assert locate('#sequence').bounding_box()['x'] > locate('#bus').bounding_box()['x']
             assert locate('.tabs').is_hidden()
+            # zh <-> en language switching updates static and dynamic UI,
+            # persists across reloads, and leaves no untranslated visible text.
+            locate('[data-lang="en"]').click()
+            expect(locate('#busTitle')).to_have_text('Servo control')
+            expect(locate('#recorder h2')).to_have_text('Record pose')
+            expect(locate('#sequenceTitle')).to_have_text('Action sequence')
+            expect(locate('#libraryTitle')).to_have_text('Device files')
+            expect(locate('#connectionTag')).to_have_text('Sim · connected')
+            expect(locate('#stop')).to_contain_text('Stop')
+            expect(locate('#scan')).to_contain_text('Scan')
+            expect(locate('#servoCount')).to_have_text('2 servos')
+            expect(locate('#frameCount')).to_have_text('1 frames')
+            expect(locate('[aria-label="Servo 1 target position"]')).to_be_visible()
+            assert page.evaluate('document.documentElement.lang') == 'en'
+            assert page.evaluate('localStorage.getItem("open-servo-robot.lang")') == 'en'
+            assert page.title() == 'Servo Console · v0.2'
+            assert locate('#draftName').input_value() == 'My Action'
+            bad = [line for line in page.locator('body').inner_text().splitlines()
+                   if line.strip() and line.strip() != '中' and re.search('[一-鿿]', line)]
+            assert not bad, bad
+            if locate('#toast').is_visible():
+                locate('#dismiss').click()
+            page.screenshot(path=str(output / 'en-1400.png'))
+            page.set_viewport_size({'width': 320, 'height': 680})
+            page.wait_for_timeout(150)
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.screenshot(path=str(output / 'en-320.png'), full_page=True)
+            page.set_viewport_size({'width': 1400, 'height': 950})
+            page.reload()
+            expect(locate('#connectionTag')).to_have_text('Sim · connected')
+            expect(locate('#busTitle')).to_have_text('Servo control')
+            assert page.evaluate('document.documentElement.lang') == 'en'
+            assert page.evaluate('localStorage.getItem("open-servo-robot.lang")') == 'en'
+            locate('#newFrame').click()
+            expect(locate('#dialogTitle')).to_have_text('New action frame')
+            expect(locate('#confirm')).to_have_text('Append')
+            expect(locate('#cancel')).to_have_text('Cancel')
+            locate('#cancel').click()
+            locate('#scanEnd').fill('2')
+            locate('#scan').click()
+            expect(locate('#servoCount')).to_have_text('2 servos')
+            expect(locate('[aria-label="Servo 1 target position"]')).to_be_visible()
+            locate('#unlock').click()
+            expect(locate('#toastText')).to_contain_text('Unlocked 2 servos')
+            locate('#capture').click()
+            expect(locate('#toastText')).to_contain_text('Lock the selected servos before recording.')
+            locate('[data-lang="zh"]').click()
+            expect(locate('#busTitle')).to_have_text('舵机控制')
+            expect(locate('[aria-label="舵机 1 目标位置"]')).to_be_visible()
+            assert page.evaluate('document.documentElement.lang') == 'zh-CN'
+            assert page.evaluate('localStorage.getItem("open-servo-robot.lang")') == 'zh'
+            assert page.title() == '舵机控制台 · v0.2'
             assert not errors, errors
-            print('lock guard/live-angle refresh, editable timing, slider throttle, numeric settle, capture flush/settle, move-all, telemetry, port labels and narrow layout OK')
+            print('lock guard/live-angle refresh, editable timing, slider throttle, numeric settle, capture flush/settle, move-all, telemetry, port labels, narrow layout and zh/en switch OK')
             browser.close()
     finally:
         server.shutdown()

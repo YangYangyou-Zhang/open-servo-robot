@@ -4,8 +4,8 @@
 
 ## 动作示例 / Examples
 
-首次体验建议用模拟器。进入“动作”区域，选择“导入 JSON”，打开[单舵机位置示例](../examples/position.json)或[位置与速度混合示例](../examples/mixed.json)，再点“播放草稿”。窄屏下顶部“舵机”“动作”“文件”用于快速跳转，所有卡片仍按单列保留。单列中的“舵机”“动作”“文件”是快速定位按钮，动作编排和设备文件不会被隐藏。[原始动作](../examples/legacy/)保留六个可导入的旧版文件。<br>
-Start in simulation. Go to Actions, choose Import JSON, open the [position example](../examples/position.json) or the [mixed example](../examples/mixed.json) and press Play draft. On narrow screens the top Servo, Actions and Files buttons jump to sections while every card remains visible in one column. They do not hide the Actions or Files panels. The [legacy examples](../examples/legacy/) contain six original sequences.
+首次体验建议用模拟器。进入“动作”区域，选择“导入 JSON”，打开[单舵机位置示例](../examples/position.json)或[位置与速度混合示例](../examples/mixed.json)，再点“播放草稿”。窄屏下顶部“舵机”“动作”“文件”用于快速跳转，所有卡片仍按单列保留。单列中的“舵机”“动作”“文件”是快速定位按钮，动作编排和设备文件不会被隐藏。[原始动作](../examples/legacy/)保留六个可导入的旧版文件。页面顶部的“中 / EN”可随时切换中文和 English，选择保存在当前浏览器，不影响草稿、动作文件或设备状态。<br>
+Start in simulation. Go to Actions, choose Import JSON, open the [position example](../examples/position.json) or the [mixed example](../examples/mixed.json) and press Play draft. On narrow screens the top Servo, Actions and Files buttons jump to sections while every card remains visible in one column. They do not hide the Actions or Files panels. The [legacy examples](../examples/legacy/) contain six original sequences. Use the “中 / EN” switch in the header to change between Chinese and English at any time; the choice is stored in the current browser and does not change drafts, action files or device state.
 
 ## 手机示教 / Teaching from a phone
 

@@ -9,5 +9,6 @@ STA_SSID = ''
 STA_PASSWORD = ''
 AP_SSID = 'OpenServo'
 AP_PASSWORD = '12345678'  # Public demo password. Set to '' to generate or reuse .ap-key.
+CAPTIVE_PORTAL = True  # Redirect AP DNS and unknown HTTP paths to the control page.
 HTTP_PORT = 80
 MAX_FILE_BYTES = 262144

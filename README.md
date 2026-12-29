@@ -2,8 +2,8 @@
 
 by 洋洋柚
 
-用 Windows、Linux 电脑或手机控制 LX-225 总线舵机，逐帧录制姿态、编排位置和速度、保存并回放动作。Python 桌面端与 MicroPython 板卡端共用一套离线网页。<br>
-Control LX-225 bus servos from Windows, Linux or a phone. Teach poses, combine position and speed commands, then save and replay sequences. The Python desktop app and MicroPython board share one offline web interface.
+用 Windows、Linux 电脑或手机控制 LX-225 总线舵机，逐帧录制姿态、编排位置和速度、保存并回放动作。Python 桌面端与 MicroPython 板卡端共用一套离线网页，界面可在中文和 English 之间切换。<br>
+Control LX-225 bus servos from Windows, Linux or a phone. Teach poses, combine position and speed commands, then save and replay sequences. The Python desktop app and MicroPython board share one offline web interface with a Chinese / English language switch.
 
 ## 使用导航 / Start here
 
@@ -18,8 +18,8 @@ Control LX-225 bus servos from Windows, Linux or a phone. Teach poses, combine p
 
 ## 板卡快速连接 / Board quick start
 
-使用[默认配置](src/mpy/board_config.py)时，连接热点 **`OpenServo`**，输入密码 **`12345678`**，再打开 [http://192.168.4.1/](http://192.168.4.1/)。<br>
-With the [default settings](src/mpy/board_config.py), join **`OpenServo`** with password **`12345678`** and open [http://192.168.4.1/](http://192.168.4.1/).
+使用[默认配置](src/mpy/board_config.py)时，连接热点 **`OpenServo`**，输入密码 **`12345678`**。板卡热点默认启用强制门户：DNS 指向板卡，未匹配的 HTTP 地址自动跳转到控制页；若手机没有自动弹出，请手动打开 [http://192.168.4.1/](http://192.168.4.1/)。可用 `CAPTIVE_PORTAL = False` 关闭，详见[板卡指南](docs/board.md)。<br>
+With the [default settings](src/mpy/board_config.py), join **`OpenServo`** with password **`12345678`**. The hotspot enables a captive portal by default: DNS points to the board and unmatched HTTP requests redirect to the control page. If your phone does not open it automatically, visit [http://192.168.4.1/](http://192.168.4.1/). Set `CAPTIVE_PORTAL = False` to disable it; see the [board guide](docs/board.md).
 
 **接入真实舵机后，建议在首次给舵机通电前自行更换默认热点密码。** 默认密码公开，其他人连入热点后也能启动动作。更换方法见[板卡指南第 4 节](docs/board.md)。<br>
 **Once you connect physical servos, we recommend changing the default hotspot password before powering them on.** The password is public, and anyone who joins the hotspot can start a motion sequence. See [section 4 of the board guide](docs/board.md).

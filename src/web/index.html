@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f9e6f2">
+<link rel="icon" href="data:,">
 <title>舵机控制台 · v0.2</title>
 <style>
 :root{color-scheme:light;--ink:#1d2e4b;--sub:#526483;--line:#d9e2f1;--blue:#355ab7;--sky:#e7efff;--rose:#ac284e;--pink:#ffe8ef;--green:#136556;--mint:#dbf6ed;--gold:#814609;--sand:#fff0d5;--gap:14px;--pad:16px;--top:env(safe-area-inset-top,0px);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -16,12 +17,14 @@ button,input,select{font:inherit;color:inherit;outline-offset:3px;accent-color:v
 @media(hover:hover){button:hover:not(:disabled){box-shadow:0 2px 8px #2d458528;filter:brightness(.96)}.frame:hover{border-color:#99b4ec}}
 input:not([type=range],[type=checkbox],[type=file]),select{height:40px;border:1px solid #cdd8ea;background:#ffffffec;border-radius:12px;padding:5px 10px;max-width:100%;font-size:16px}input[type=number]{text-align:center;width:5em;appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}input[type=number].short{width:3.6em;padding-inline:4px}input[type=number].baud{width:6.2em}input:invalid:not(:placeholder-shown){border-color:#be5270}input[type=checkbox]{width:18px;height:18px;flex:none;margin:0}.check{display:inline-flex;gap:7px;align-items:center;cursor:pointer;font-weight:600}.check:has(input:disabled){cursor:default}.field{display:grid;gap:5px;color:var(--sub);font-size:13px;font-weight:600}.field input,.field select{width:100%;color:var(--ink);font-weight:500}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 input[type=range]{appearance:none;width:100%;height:32px;background:transparent;margin:0;touch-action:pan-y}input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:10px;background:linear-gradient(to right,#6b8ee4 var(--fill),#dce6f6 var(--fill))}input[type=range]::-moz-range-track{height:7px;border-radius:10px;background:linear-gradient(to right,#6b8ee4 var(--fill),#dce6f6 var(--fill))}input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-7.5px;border-radius:50%;border:3px solid white;background:#3e65c7;box-shadow:0 1px 5px #16376966}input[type=range]::-moz-range-thumb{width:16px;height:16px;border:3px solid white;border-radius:50%;background:#3e65c7;box-shadow:0 1px 5px #16376966}
-.shell{width:min(1240px,calc(100% - 24px));margin:auto}.bar{position:sticky;top:0;background:linear-gradient(100deg,#fff3f9f0,#f1f6ffef);backdrop-filter:blur(18px);z-index:10;border-bottom:1px solid #fffe;padding-top:var(--top);box-shadow:0 2px 12px #1a35640a}.brand{gap:8px;flex:none}.logo{width:36px;height:36px;flex:none}.version{font-size:12px;font-weight:600;color:var(--sub);display:none}.barline{gap:8px;min-height:66px}.tag,.badge{font-size:12px;font-weight:650;line-height:1.45;border-radius:99px;padding:5px 10px;color:#3f5575;background:#e9eef7;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.tag:before{content:"";width:7px;height:7px;border-radius:100%;background:currentColor;flex:none}.real{background:var(--mint);color:var(--green)}.sim,.warn{background:var(--sand);color:var(--gold)}.error{background:var(--pink);color:var(--rose)}.accent{background:var(--sky);color:var(--blue)}.live{padding-bottom:9px;font-size:13px}.live progress{flex:1}.busy{font-size:13px;color:var(--blue);padding-bottom:8px}.spin{width:15px;height:15px;border-radius:100%;border:2px solid #bfd0ee;border-top-color:currentColor;animation:spin .8s linear infinite;flex:none}@keyframes spin{to{transform:rotate(360deg)}}
+.shell{width:min(1240px,calc(100% - 24px));margin:auto}.bar{position:sticky;top:0;background:linear-gradient(100deg,#fff3f9f0,#f1f6ffef);backdrop-filter:blur(18px);z-index:10;border-bottom:1px solid #fffe;padding-top:var(--top);box-shadow:0 2px 12px #1a35640a}.brand{gap:8px;flex:none}.logo{width:36px;height:36px;flex:none}.version{font-size:12px;font-weight:600;color:var(--sub);display:none}.barline{gap:8px;min-height:66px}.lang-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;background:#ffffffb8;border:1px solid var(--line);border-radius:99px;flex:none}.lang-switch button{min-height:30px;height:30px;padding:2px 8px;font-size:12px;background:transparent;color:var(--sub);box-shadow:none;border-radius:99px}.lang-switch button[aria-pressed=true]{background:linear-gradient(115deg,#4968cb,#3057b4);color:#fff;box-shadow:0 2px 6px #335db42e}.tag,.badge{font-size:12px;font-weight:650;line-height:1.45;border-radius:99px;padding:5px 10px;color:#3f5575;background:#e9eef7;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.tag:before{content:"";width:7px;height:7px;border-radius:100%;background:currentColor;flex:none}.real{background:var(--mint);color:var(--green)}.sim,.warn{background:var(--sand);color:var(--gold)}.error{background:var(--pink);color:var(--rose)}.accent{background:var(--sky);color:var(--blue)}.live{padding-bottom:9px;font-size:13px}.live progress{flex:1}.busy{font-size:13px;color:var(--blue);padding-bottom:8px}.spin{width:15px;height:15px;border-radius:100%;border:2px solid #bfd0ee;border-top-color:currentColor;animation:spin .8s linear infinite;flex:none}@keyframes spin{to{transform:rotate(360deg)}}
 main.shell{padding-top:var(--gap);display:grid;gap:var(--gap)}.panel{background:#ffffffce;border:1px solid #fffe;box-shadow:0 8px 28px #2233640c,inset 0 1px 1px #fff9;border-radius:22px;padding:var(--pad);display:grid;gap:14px;align-content:start}.title-icon{display:grid;place-items:center;flex:none;color:var(--blue);background:#e4edff;border-radius:12px;width:34px;height:34px}.title-icon .ico{width:20px;height:20px}.title-icon.blush{background:#ffe6ef;color:#ae365e}.title-icon.lilac{background:#ede8ff;color:#684eb4}.notice{border-radius:14px;padding:10px 14px;font-size:13px;overflow-wrap:anywhere}.notice.error{border:1px solid #ffb9cf}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#ffffffa8;padding:4px;border-radius:99px;border:1px solid #fff}.tabs button{background:transparent;color:var(--sub);padding-inline:6px}.tabs button[aria-pressed=true]{color:var(--blue);background:#fff;box-shadow:0 3px 9px #31508821}.layout{display:grid;gap:var(--gap)}.column{display:contents}
 .live-options{gap:6px 12px;padding:1px 0}.live-options input{width:4.4em;padding-inline:4px}.panel{scroll-margin-top:112px}.connection{display:flex;align-items:center;gap:10px}.connection .field{min-width:0}.connection select{width:100%}#pyControls{display:flex;align-items:end;flex-wrap:wrap;gap:10px}#portField{flex:1 0 100%}#connect{flex:1}#statusText{overflow-wrap:anywhere}.scan{gap:6px}.scan .short{flex:0 1 56px}.batch{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}.batch .check{font-size:13px}.scroll{max-height:60vh;overflow:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#acbfdf transparent;padding:3px;margin:-3px}.units{display:grid;gap:10px}.unit,.entry,.frame{border-radius:17px;border:1px solid var(--line);background:#ffffffdb}.unit{padding:12px;display:grid;gap:9px}.unit.chosen{border-color:#95b0eb;background:linear-gradient(115deg,#f4f8ff,#fff)}.unit.failed{border-color:#e7a4b8}.unit .mode{padding:4px 6px;height:35px;font-size:14px;font-weight:600}.unit-id{font-size:16px;font-weight:750}.stats{font-size:13px;gap:7px 13px;color:var(--sub)}.stats .ico{width:16px;height:16px}.stats b{color:var(--ink)}.stats span{display:inline-flex;gap:4px;align-items:center}.track{display:flex;align-items:center;gap:9px;color:var(--sub);font-size:12px}.track span{flex:none}.steps{display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr 1fr;gap:5px}.steps input[type=number]{width:100%;padding-inline:2px;font-weight:700}.steps button{padding:5px 3px}.jog{flex:1;min-height:46px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.jog.held{background:var(--rose);color:white;box-shadow:0 0 0 4px #ffccda}.empty{border-radius:16px;border:1px dashed #c5d4ea;background:#f8faffab;padding:22px 12px;text-align:center;display:grid;gap:5px;justify-items:center}.empty>svg{color:#6484c8;margin-bottom:4px}.empty .ico{width:31px;height:31px;stroke-width:1.45}.empty p{font-size:13px;color:var(--sub)}.empty button{margin-top:7px}.record{background:linear-gradient(125deg,#fff3f9ef,#f8faffec)}.record-btn{background:#af345c;color:white}.record-btn .ico{width:16px;height:16px}.record-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.record-actions button:first-child{grid-column:1/-1}.playback{padding:12px;border-radius:16px;background:linear-gradient(110deg,#e5edff,#f0effe);display:grid;gap:10px}.playback button{flex:1}.playback .play{flex:2}.playback .check{font-size:13px}.repeat{gap:5px;font-size:13px}progress{appearance:none;width:100%;height:7px;background:#d5def2;border-radius:99px;overflow:hidden;border:none;display:block}progress::-webkit-progress-bar{background:#d5def2}progress::-webkit-progress-value{background:linear-gradient(95deg,#416ad1,#866aca);border-radius:99px}progress::-moz-progress-bar{background:#4568c8;border-radius:99px}
 .frames{display:grid;gap:7px;max-height:45vh}.frame{display:flex;align-items:center;gap:5px;padding-right:9px;border-radius:14px}.frame.selected{border-color:#7d9fe7;background:#edf3ff;box-shadow:inset 3px 0 #4d74ce}.frame.current .ordinal{background:var(--green);color:white}.frame .pick{border:none;background:none;text-align:left;color:var(--ink);white-space:normal;padding:11px;gap:10px;flex:1;justify-content:start;border-radius:13px;box-shadow:none}.pick .hint{display:block;font-weight:400}.ordinal{display:grid;place-items:center;border-radius:11px;min-width:32px;height:32px;padding-inline:5px;background:#e9eef9;color:var(--sub);font-size:13px;flex:none}.selected .ordinal{background:#4468c5;color:white}.frame-tools{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.frame-tools button{font-size:13px;padding:6px 3px;gap:4px}.frame-tools .ico{display:none}.file-name{width:100%}.rule{border-top:1px solid var(--line);padding-top:13px}.entry{padding:11px 12px;display:grid;gap:9px}.entry .actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.entry .actions button{padding-inline:2px}.entry .ico{flex:none;color:var(--blue)}#files{max-height:52vh}.toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:10px 12px 10px 17px;border-radius:17px;background:#213759;color:white;max-width:min(92vw,640px);width:max-content;box-shadow:0 5px 25px #29477940;font-size:14px}.toast.error{background:#952748;color:#fff}.toast span{max-height:25vh;overflow:auto;overflow-wrap:anywhere}.toast button{color:inherit;flex:none}.toast:has(button:focus){outline:2px solid white}
 dialog{width:min(510px,calc(100% - 24px));max-height:90vh;max-height:90dvh;padding:0;border:1px solid white;border-radius:23px;background:#f7faff;color:var(--ink);box-shadow:0 24px 80px #10275340;overscroll-behavior:contain}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#192b4d66;backdrop-filter:blur(3px)}body:has(dialog[open]){overflow:hidden}.dialog-bar,.dialog-foot{flex:none;padding:13px var(--pad);background:white}.dialog-bar{border-bottom:1px solid var(--line)}.dialog-foot{border-top:1px solid var(--line)}#dialogContent{overflow-y:auto;padding:var(--pad)}#dialogContent input[type=text]{width:100%}#dialogError{max-height:15vh;overflow:auto}.editor-line{display:grid;grid-template-columns:minmax(50px,.7fr) minmax(74px,1fr) minmax(70px,1fr) 36px;align-items:end;gap:6px}.editor-line input[type=number],.editor-line select{padding-inline:4px;width:100%}.editor-line button{width:36px;padding:4px}.editor-line .field{font-weight:500}
-@media(max-width:380px){:root{--pad:12px;--gap:10px}.shell{width:calc(100% - 16px)}.logo{width:30px;height:30px}.brand{gap:5px}h1{font-size:16px}.barline{gap:5px}.tag{font-size:11px;padding:5px 7px;gap:4px}button.stop{padding-inline:12px}.unit{padding:10px}.unit .mode{font-size:13px}.actions button{padding-inline:9px}.scan button{padding-inline:9px}.editor-line{gap:4px}.title-icon{width:30px;height:30px}.record-actions button{padding-inline:6px}}
+@media(max-width:349px){.brand h1{display:none}}
+@media(max-width:380px){:root{--pad:12px;--gap:10px}.shell{width:calc(100% - 16px)}.logo{width:30px;height:30px}.brand{gap:5px}h1{font-size:16px}.barline{gap:5px}.lang-switch{padding:2px}.lang-switch button{padding:2px 6px}.tag{font-size:11px;padding:5px 7px;gap:4px}button.stop{padding-inline:12px}.unit{padding:10px}.unit .mode{font-size:13px}.actions button{padding-inline:9px}.scan button{padding-inline:9px}.editor-line{gap:4px}.title-icon{width:30px;height:30px}.record-actions button{padding-inline:6px}}
+@media(max-width:599px){.frame-tools,.entry .actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:430px){.version{display:inline}.frame-tools .ico{display:inline-block;width:16px}.record-actions{grid-template-columns:1.2fr 1fr 1fr}.record-actions button:first-child{grid-column:auto}.unit{padding:14px}.entry .actions button{padding-inline:7px}}
 @media(min-width:600px){:root{--pad:19px;--gap:17px}.shell{width:min(1240px,calc(100% - 44px))}h1{font-size:21px}.logo{width:41px;height:41px}.barline{min-height:72px;gap:15px}#portField{flex:1 1 160px}#connect{flex:none}.barline .tag{font-size:13px;padding:6px 13px}.barline .stop{padding-inline:24px}.record-actions button{padding-inline:9px}.frame-tools .ico{display:inline-block}.tag{font-size:13px}.hint,small{font-size:13px}}
 @media(min-width:920px){:root{--gap:20px;--pad:20px}.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.column{display:grid}.tabs,.mobile{display:none!important}body[data-view] #link{display:flex;align-items:center;gap:18px;justify-content:space-between;padding-block:15px}#pyControls{flex:1;max-width:635px;flex-wrap:nowrap;align-items:center}#pyControls .field{display:flex;align-items:center;gap:9px;white-space:nowrap}#portField .row{flex:1}#portField select{flex:1}#pyControls .baud{width:6.3em}.connection{flex:1}.panel{gap:15px}.entry{display:flex;align-items:center;justify-content:space-between}.entry .actions{flex:none}.entry .actions button{padding-inline:9px}input:not([type=range],[type=checkbox],[type=file]),select{font-size:14px}#servos{max-height:min(68vh,750px)}#frames{max-height:420px}.shell{width:min(1240px,calc(100% - 56px))}.live{max-width:570px;margin-left:auto}.live button{min-width:76px}.frame-tools button{min-height:36px}.steps button{font-size:15px}.empty{padding:29px 14px}}
@@ -67,103 +70,107 @@ dialog{width:min(510px,calc(100% - 24px));max-height:90vh;max-height:90dvh;paddi
           <rect x="1" y="1" width="42" height="42" rx="14" fill="url(#brandPaint)" stroke="white" stroke-width="1.8"/>
           <g stroke="#243d73" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M10 34h21m-18 0 1-4a3 3 0 0 1 3-2h6a3 3 0 0 1 3 2l1 4" fill="#fff"/><path d="m17 28-5-11 5-3 6 14M16 13l11-5 2 5-11 6" fill="white"/><circle cx="15" cy="16" r="4.7" fill="#ffdeee"/><path d="m28 11 4 6m-4 6 1-5 6-2 3 4"/></g>
         </svg>
-        <h1>舵机控制台</h1><span class="version">v0.2</span>
+        <h1 data-i18n="舵机控制台">舵机控制台</h1><span class="version">v0.2</span>
       </div>
-      <span id="connectionTag" class="tag end" role="status">正在连接</span>
-      <button id="stop" class="stop" title="停止全部运动（Esc）"><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg>停止</button>
+      <div class="lang-switch end" role="group" aria-label="界面语言" data-i18n-aria-label="界面语言">
+        <button type="button" data-lang="zh" aria-pressed="true" title="切换到中文" data-i18n-title="切换到中文">中</button>
+        <button type="button" data-lang="en" aria-pressed="false" title="切换到英文" data-i18n-title="切换到英文">EN</button>
+      </div>
+      <span id="connectionTag" class="tag" role="status">正在连接</span>
+      <button id="stop" class="stop" title="停止全部运动（Esc）" data-i18n-title="停止全部运动（Esc）"><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg><span data-i18n="停止">停止</span></button>
     </div>
-    <div class="row live" id="live" hidden><strong id="liveLabel"></strong><progress id="liveProgress" max="1" value="0" aria-label="整体播放进度"></progress><button class="sm" id="livePause">暂停</button></div>
+    <div class="row live" id="live" hidden><strong id="liveLabel"></strong><progress id="liveProgress" max="1" value="0" aria-label="整体播放进度" data-i18n-aria-label="整体播放进度"></progress><button class="sm" id="livePause">暂停</button></div>
     <div class="row busy" id="busy" role="status" hidden><span class="spin"></span><span id="busyText" class="wrap"></span></div>
   </div>
 </header>
 <main class="shell">
   <div class="notice error" role="alert" id="fault" hidden></div>
-  <nav class="tabs" aria-label="工作区">
-    <button data-view="servos" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-servo"/></svg>舵机</button>
-    <button data-view="actions" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-frames"/></svg>动作</button>
-    <button data-view="files" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg>文件</button>
+  <nav class="tabs" aria-label="工作区" data-i18n-aria-label="工作区">
+    <button data-view="servos" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-servo"/></svg><span data-i18n="舵机">舵机</span></button>
+    <button data-view="actions" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-frames"/></svg><span data-i18n="动作">动作</span></button>
+    <button data-view="files" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span data-i18n="文件">文件</span></button>
   </nav>
   <section class="panel" id="link" aria-labelledby="linkTitle">
     <div class="connection">
       <span class="title-icon"><svg class="ico" aria-hidden="true"><use href="#i-plug"/></svg></span>
-      <div class="grow"><h2 id="linkTitle">设备连接</h2><p class="hint" id="statusText">正在读取控制服务状态…</p></div>
-      <button class="icon soft" id="refreshStatus" title="刷新连接状态" aria-label="刷新连接状态"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+      <div class="grow"><h2 id="linkTitle" data-i18n="设备连接">设备连接</h2><p class="hint" id="statusText" data-i18n="正在读取控制服务状态…">正在读取控制服务状态…</p></div>
+      <button class="icon soft" id="refreshStatus" title="刷新连接状态" aria-label="刷新连接状态" data-i18n-title="刷新连接状态" data-i18n-aria-label="刷新连接状态"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg></button>
     </div>
     <div id="pyControls" hidden>
-      <div class="field" id="portField"><label for="port">串口</label><div class="row"><select id="port" class="grow"><option value="">请选择串口</option></select><button id="refreshPorts" class="icon soft" aria-label="刷新串口列表" title="刷新串口列表"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg></button></div></div>
-      <label class="field">波特率<input id="baudrate" type="number" min="1" value="115200" class="baud" inputmode="numeric" autocomplete="off"></label>
+      <div class="field" id="portField"><label for="port" data-i18n="串口">串口</label><div class="row"><select id="port" class="grow"><option value="" data-i18n="请选择串口">请选择串口</option></select><button id="refreshPorts" class="icon soft" aria-label="刷新串口列表" title="刷新串口列表" data-i18n-aria-label="刷新串口列表" data-i18n-title="刷新串口列表"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg></button></div></div>
+      <label class="field"><span data-i18n="波特率">波特率</span><input id="baudrate" type="number" min="1" value="115200" class="baud" inputmode="numeric" autocomplete="off"></label>
       <button id="connect" class="primary" disabled>连接</button>
     </div>
   </section>
   <div class="layout">
     <div class="column">
       <section class="panel" id="bus" aria-labelledby="busTitle">
-        <div class="heading"><div class="row"><span class="title-icon"><svg class="ico" aria-hidden="true"><use href="#i-servo"/></svg></span><h2 id="busTitle">舵机控制</h2><span class="badge accent" id="servoCount">0 台</span></div><button class="sm soft" id="read" disabled><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>刷新读数</button></div>
+        <div class="heading"><div class="row"><span class="title-icon"><svg class="ico" aria-hidden="true"><use href="#i-servo"/></svg></span><h2 id="busTitle" data-i18n="舵机控制">舵机控制</h2><span class="badge accent" id="servoCount">0 台</span></div><button class="sm soft" id="read" disabled><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg><span data-i18n="刷新读数">刷新读数</span></button></div>
         <div class="flow scan">
-          <label for="scanStart">ID</label><input class="short" id="scanStart" type="number" min="0" max="253" value="1" inputmode="numeric" aria-label="起始 ID"><span class="sub">至</span><input class="short" id="scanEnd" type="number" min="0" max="253" value="31" inputmode="numeric" aria-label="结束 ID">
-          <button class="primary" id="scan" disabled><svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg>扫描</button><button id="recover" class="quiet sm end" disabled>单机恢复 ID</button>
+          <label for="scanStart">ID</label><input class="short" id="scanStart" type="number" min="0" max="253" value="1" inputmode="numeric" aria-label="起始 ID" data-i18n-aria-label="起始 ID"><span class="sub" data-i18n="至">至</span><input class="short" id="scanEnd" type="number" min="0" max="253" value="31" inputmode="numeric" aria-label="结束 ID" data-i18n-aria-label="结束 ID">
+          <button class="primary" id="scan" disabled><svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg><span data-i18n="扫描">扫描</span></button><button id="recover" class="quiet sm end" disabled><span data-i18n="单机恢复 ID">单机恢复 ID</span></button>
         </div>
         <div class="flow batch" id="batch" hidden>
           <label class="check"><input type="checkbox" id="all"><span id="selection">全选</span></label>
-          <div class="actions sm"><button id="lock" disabled><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>锁定</button><button id="unlock" class="soft" disabled><svg class="ico" aria-hidden="true"><use href="#i-unlock"/></svg>解锁</button><button id="moveAll" class="primary" disabled title="将全部位置模式舵机移到各自目标位置"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>全部移动</button></div>
-          <label class="row tight hint">移动时间<input id="moveDelay" type="number" min="1" max="30000" value="500" inputmode="numeric" aria-label="手动移动时间，毫秒">毫秒</label>
+          <div class="actions sm"><button id="lock" disabled><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="锁定">锁定</span></button><button id="unlock" class="soft" disabled><svg class="ico" aria-hidden="true"><use href="#i-unlock"/></svg><span data-i18n="解锁">解锁</span></button><button id="moveAll" class="primary" disabled title="将全部位置模式舵机移到各自目标位置" data-i18n-title="将全部位置模式舵机移到各自目标位置"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="全部移动">全部移动</span></button></div>
+          <label class="row tight hint"><span data-i18n="移动时间">移动时间</span><input id="moveDelay" type="number" min="1" max="30000" value="500" inputmode="numeric" aria-label="手动移动时间，毫秒" data-i18n-aria-label="手动移动时间，毫秒"><span data-i18n="毫秒">毫秒</span></label>
         </div>
-        <div class="flow live-options" aria-label="持续移动选项">
-          <label class="row tight hint" title="拖动滑块持续移动时，两次下发之间的最小间隔">持续下发间隔<input id="liveInterval" type="number" min="20" max="5000" step="5" value="85" inputmode="numeric" aria-label="持续移动最小下发间隔，毫秒">毫秒</label>
-          <label class="row tight hint" title="输入位置数值后等待多久再自动下发">数值输入停顿<input id="liveSettle" type="number" min="0" max="10000" step="50" value="350" inputmode="numeric" aria-label="数值输入停顿后下发时间，毫秒">毫秒</label>
+        <div class="flow live-options" aria-label="持续移动选项" data-i18n-aria-label="持续移动选项">
+          <label class="row tight hint" title="拖动滑块持续移动时，两次下发之间的最小间隔" data-i18n-title="拖动滑块持续移动时，两次下发之间的最小间隔"><span data-i18n="持续下发间隔">持续下发间隔</span><input id="liveInterval" type="number" min="20" max="5000" step="5" value="85" inputmode="numeric" aria-label="持续移动最小下发间隔，毫秒" data-i18n-aria-label="持续移动最小下发间隔，毫秒"><span data-i18n="毫秒">毫秒</span></label>
+          <label class="row tight hint" title="输入位置数值后等待多久再自动下发" data-i18n-title="输入位置数值后等待多久再自动下发"><span data-i18n="数值输入停顿">数值输入停顿</span><input id="liveSettle" type="number" min="0" max="10000" step="50" value="350" inputmode="numeric" aria-label="数值输入停顿后下发时间，毫秒" data-i18n-aria-label="数值输入停顿后下发时间，毫秒"><span data-i18n="毫秒">毫秒</span></label>
         </div>
         <div id="servoNote" class="notice warn" hidden></div>
         <div class="units scroll" id="servos"></div>
-        <p id="controlHint" class="hint" hidden>拖动拉条会按设置的间隔持续下发目标，修改数值停顿后自动发送，微调键立即移动。需先锁定舵机才能移动和录制。</p>
+        <p id="controlHint" class="hint" hidden data-i18n="拖动拉条会按设置的间隔持续下发目标，修改数值停顿后自动发送，微调键立即移动。需先锁定舵机才能移动和录制。">拖动拉条会按设置的间隔持续下发目标，修改数值停顿后自动发送，微调键立即移动。需先锁定舵机才能移动和录制。</p>
       </section>
       <section class="panel record" id="recorder" aria-labelledby="recordTitle">
-        <div class="heading"><div class="row"><span class="title-icon blush"><svg class="ico" aria-hidden="true"><use href="#i-record"/></svg></span><h2 id="recordTitle">录制姿态</h2></div><span id="recordTarget" class="hint">未选择舵机</span></div>
+        <div class="heading"><div class="row"><span class="title-icon blush"><svg class="ico" aria-hidden="true"><use href="#i-record"/></svg></span><h2 id="recordTitle" data-i18n="录制姿态">录制姿态</h2></div><span id="recordTarget" class="hint">未选择舵机</span></div>
         <div class="pair">
-          <label class="field">动作时间（毫秒）<input type="number" id="delay" value="500" min="0" max="30000" inputmode="numeric"></label>
-          <label class="field">到位停留（毫秒）<input type="number" id="hold" value="0" min="0" max="60000" inputmode="numeric"></label>
+          <label class="field"><span data-i18n="动作时间（毫秒）">动作时间（毫秒）</span><input type="number" id="delay" value="500" min="0" max="30000" inputmode="numeric"></label>
+          <label class="field"><span data-i18n="到位停留（毫秒）">到位停留（毫秒）</span><input type="number" id="hold" value="0" min="0" max="60000" inputmode="numeric"></label>
         </div>
-        <div class="record-actions"><button id="capture" class="record-btn" disabled><svg class="ico" aria-hidden="true"><use href="#i-record"/></svg>录到末尾</button><button id="insert" class="soft" disabled>插到帧前</button><button id="overwrite" class="soft" disabled>覆盖选中帧</button></div>
+        <div class="record-actions"><button id="capture" class="record-btn" disabled><svg class="ico" aria-hidden="true"><use href="#i-record"/></svg><span data-i18n="录到末尾">录到末尾</span></button><button id="insert" class="soft" disabled><span data-i18n="插到帧前">插到帧前</span></button><button id="overwrite" class="soft" disabled><span data-i18n="覆盖选中帧">覆盖选中帧</span></button></div>
         <p class="hint" id="captureHint">采集选中舵机的实时位置（实际反馈），速度模式采用设定值。录制只更新本地草稿。</p>
-        <button id="toActions" class="mobile soft" hidden>查看动作草稿</button>
+        <button id="toActions" class="mobile soft" hidden><span data-i18n="查看动作草稿">查看动作草稿</span></button>
       </section>
     </div>
     <div class="column">
       <section class="panel" id="sequence" aria-labelledby="sequenceTitle">
-        <div class="heading"><div class="row"><span class="title-icon lilac"><svg class="ico" aria-hidden="true"><use href="#i-frames"/></svg></span><h2 id="sequenceTitle">动作编排</h2><span id="frameCount" class="badge">0 帧</span></div><button class="soft sm" id="newFrame"><svg class="ico" aria-hidden="true"><use href="#i-add"/></svg>新建帧</button></div>
+        <div class="heading"><div class="row"><span class="title-icon lilac"><svg class="ico" aria-hidden="true"><use href="#i-frames"/></svg></span><h2 id="sequenceTitle" data-i18n="动作编排">动作编排</h2><span id="frameCount" class="badge">0 帧</span></div><button class="soft sm" id="newFrame"><svg class="ico" aria-hidden="true"><use href="#i-add"/></svg><span data-i18n="新建帧">新建帧</span></button></div>
         <div class="playback">
-          <div class="heading"><div class="row"><strong id="playState">待机</strong><span id="playInfo" class="hint"></span></div><label class="row repeat">播放<input id="repeat" class="short" type="number" min="1" max="99" value="1" inputmode="numeric">次</label></div>
-          <progress id="progress" value="0" max="1" aria-label="播放进度"></progress>
-          <div class="row"><button class="primary play" id="playDraft" disabled><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>播放草稿</button><button class="soft" id="pause" disabled>暂停</button></div>
-          <div class="flow"><span id="playSource" class="hint grow wrap">次数也适用于文件播放</span><label id="syncField" class="check" hidden><input type="checkbox" id="sync" autocomplete="off">同步执行</label></div>
+          <div class="heading"><div class="row"><strong id="playState">待机</strong><span id="playInfo" class="hint"></span></div><label class="row repeat"><span data-i18n="播放">播放</span><input id="repeat" class="short" type="number" min="1" max="99" value="1" inputmode="numeric"><span data-i18n="次">次</span></label></div>
+          <progress id="progress" value="0" max="1" aria-label="播放进度" data-i18n-aria-label="播放进度"></progress>
+          <div class="row"><button class="primary play" id="playDraft" disabled><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="播放草稿">播放草稿</span></button><button class="soft" id="pause" disabled>暂停</button></div>
+          <div class="flow"><span id="playSource" class="hint grow wrap">次数也适用于文件播放</span><label id="syncField" class="check" hidden><input type="checkbox" id="sync" autocomplete="off"><span data-i18n="同步执行">同步执行</span></label></div>
         </div>
         <div class="heading"><h3 id="draftTitle" class="wrap">本地草稿</h3><span id="draftInfo" class="hint"></span></div>
         <div id="frames" class="frames scroll"></div>
-        <div id="pager" class="heading" hidden><button class="soft sm" id="prevPage">上一页</button><span class="hint" id="pageLabel"></span><button class="soft sm" id="nextPage">下一页</button></div>
+        <div id="pager" class="heading" hidden><button class="soft sm" id="prevPage"><span data-i18n="上一页">上一页</span></button><span class="hint" id="pageLabel"></span><button class="soft sm" id="nextPage"><span data-i18n="下一页">下一页</span></button></div>
         <div id="frameTools" class="frame-tools" hidden>
-          <button id="edit"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>编辑</button><button id="up" class="soft"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg>上移</button><button id="down" class="soft"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>下移</button><button id="copy" class="soft"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>复制</button><button id="remove" class="danger"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>删除</button>
+          <button id="edit"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg><span data-i18n="编辑">编辑</span></button><button id="up" class="soft"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg><span data-i18n="上移">上移</span></button><button id="down" class="soft"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg><span data-i18n="下移">下移</span></button><button id="copy" class="soft"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="复制">复制</span></button><button id="remove" class="danger"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg><span data-i18n="删除">删除</span></button>
         </div>
         <div class="stack rule">
-          <div class="row"><input type="text" class="file-name grow" id="draftName" placeholder="草稿名称" value="我的动作" aria-label="草稿文件名" autocomplete="off" spellcheck="false"><button class="primary" id="save" disabled><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg>保存到设备</button></div>
-          <div class="flow actions sm"><button id="import" class="soft"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>导入 JSON</button><button id="export" class="soft" disabled><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>导出 JSON</button><button class="quiet end" id="clear" disabled>清空草稿</button></div>
-          <p id="localNote" class="hint">在浏览器中编辑，保存后可在设备文件中播放。</p>
+          <div class="row"><input type="text" class="file-name grow" id="draftName" placeholder="草稿名称" data-i18n-placeholder="草稿名称" value="我的动作" aria-label="草稿文件名" data-i18n-aria-label="草稿文件名" autocomplete="off" spellcheck="false"><button class="primary" id="save" disabled><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg><span data-i18n="保存到设备">保存到设备</span></button></div>
+          <div class="flow actions sm"><button id="import" class="soft"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg><span data-i18n="导入 JSON">导入 JSON</span></button><button id="export" class="soft" disabled><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="导出 JSON">导出 JSON</span></button><button class="quiet end" id="clear" disabled><span data-i18n="清空草稿">清空草稿</span></button></div>
+          <p id="localNote" class="hint" data-i18n="在浏览器中编辑，保存后可在设备文件中播放。">在浏览器中编辑，保存后可在设备文件中播放。</p>
         </div>
       </section>
       <section class="panel" id="library" aria-labelledby="libraryTitle">
-        <div class="heading"><div class="row"><span class="title-icon"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></span><h2 id="libraryTitle">设备文件</h2><span class="badge" id="fileCount">—</span></div><button class="sm soft" id="refreshFiles" disabled><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>刷新列表</button></div>
-        <div class="flow"><p id="storage" class="hint grow">等待控制服务</p><button id="upload" disabled><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>上传 JSON</button></div>
+        <div class="heading"><div class="row"><span class="title-icon"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg></span><h2 id="libraryTitle" data-i18n="设备文件">设备文件</h2><span class="badge" id="fileCount">—</span></div><button class="sm soft" id="refreshFiles" disabled><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg><span data-i18n="刷新列表">刷新列表</span></button></div>
+        <div class="flow"><p id="storage" class="hint grow">等待控制服务</p><button id="upload" disabled><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg><span data-i18n="上传 JSON">上传 JSON</span></button></div>
         <div id="files" class="stack scroll"></div>
-        <p class="hint" id="fileHint">打开文件可在浏览器中编辑。上传文件不会替换当前草稿。</p>
-        <button class="mobile soft" id="toDraft">返回动作编排</button>
+        <p class="hint" id="fileHint" data-i18n="打开文件可在浏览器中编辑。上传文件不会替换当前草稿。">打开文件可在浏览器中编辑。上传文件不会替换当前草稿。</p>
+        <button class="mobile soft" id="toDraft"><span data-i18n="返回动作编排">返回动作编排</span></button>
       </section>
     </div>
   </div>
 </main>
 <input type="file" accept=".json,application/json" id="jsonFile" hidden>
-<div class="toast row" id="toast" role="status" hidden><span id="toastText"></span><button class="quiet icon" id="dismiss" aria-label="关闭提示"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<div class="toast row" id="toast" role="status" hidden><span id="toastText"></span><button class="quiet icon" id="dismiss" aria-label="关闭提示" data-i18n-aria-label="关闭提示"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
 <dialog id="modal" aria-labelledby="dialogTitle">
-  <div class="dialog-bar heading"><h2 id="dialogTitle"></h2><button class="stop" id="dialogStop"><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg>停止</button></div>
+  <div class="dialog-bar heading"><h2 id="dialogTitle"></h2><button class="stop" id="dialogStop"><svg class="ico" aria-hidden="true"><use href="#i-stop"/></svg><span data-i18n="停止">停止</span></button></div>
   <div id="dialogContent" class="stack"></div>
-  <div class="dialog-foot stack"><p class="bad wrap" id="dialogError" role="alert" hidden></p><div class="row"><button id="cancel" class="soft grow">取消</button><button id="confirm" class="primary grow">确定</button></div></div>
+  <div class="dialog-foot stack"><p class="bad wrap" id="dialogError" role="alert" hidden></p><div class="row"><button id="cancel" class="soft grow" data-i18n="取消">取消</button><button id="confirm" class="primary grow">确定</button></div></div>
 </dialog>
 <script>
 (() => {
@@ -175,10 +182,289 @@ const utf8 = new TextEncoder();
 const LOCAL_LIMIT = 16 * 1024 * 1024;
 const PAGE_SIZE = 40;
 const DRAFT_KEY = 'open-servo-robot.v0.2.draft';
+const LANG_KEY = 'open-servo-robot.lang';
+const EN = {
+  '舵机控制台':'Servo Console', '界面语言':'Interface language', '切换到中文':'Switch to Chinese',
+  '切换到英文':'Switch to English', '停止全部运动（Esc）':'Stop all motion (Esc)', '停止':'Stop',
+  '整体播放进度':'Overall playback progress', '工作区':'Workspace', '舵机':'Servos', '动作':'Actions',
+  '文件':'Files', '设备连接':'Device connection', '正在读取控制服务状态…':'Reading control service status…',
+  '刷新连接状态':'Refresh connection status', '串口':'Serial port', '请选择串口':'Select a serial port',
+  '未找到串口':'No serial port found', '刷新串口列表':'Refresh serial port list', '波特率':'Baud rate',
+  '连接':'Connect', '舵机控制':'Servo control', '刷新读数':'Refresh readings', '至':'to',
+  '起始 ID':'Start ID', '结束 ID':'End ID', '扫描':'Scan', '单机恢复 ID':'Recover single ID',
+  '全选':'Select all', '锁定':'Lock', '解锁':'Unlock',
+  '将全部位置模式舵机移到各自目标位置':'Move every position-mode servo to its own target',
+  '全部移动':'Move all', '移动时间':'Move time', '手动移动时间，毫秒':'Manual move duration in milliseconds',
+  '毫秒':'ms', '持续移动选项':'Continuous movement options',
+  '拖动滑块持续移动时，两次下发之间的最小间隔':'Minimum interval between commands while dragging the slider',
+  '持续下发间隔':'Send interval', '持续移动最小下发间隔，毫秒':'Minimum interval between live commands in milliseconds',
+  '输入位置数值后等待多久再自动下发':'How long to wait after typing a position before sending',
+  '数值输入停顿':'Input settle', '数值输入停顿后下发时间，毫秒':'Settle delay after numeric input in milliseconds',
+  '拖动拉条会按设置的间隔持续下发目标，修改数值停顿后自动发送，微调键立即移动。需先锁定舵机才能移动和录制。':'Dragging a slider sends targets at the configured interval, typed values send after the settle delay, and fine-step buttons move immediately. Servos must be locked before moving or recording.',
+  '录制姿态':'Record pose', '未选择舵机':'No servos selected', '动作时间（毫秒）':'Move time (ms)',
+  '到位停留（毫秒）':'Hold after move (ms)', '录到末尾':'Record at end', '插到帧前':'Insert before frame',
+  '覆盖选中帧':'Overwrite frame',
+  '采集选中舵机的实时位置（实际反馈），速度模式采用设定值。录制只更新本地草稿。':'Records live position feedback for selected servos and the configured value for speed mode. Recording only edits the local draft.',
+  '查看动作草稿':'View action draft', '动作编排':'Action sequence', '{n} 帧':'{n} frames',
+  '新建帧':'New frame', '待机':'Idle', '播放':'Play', '次':'runs', '播放进度':'Playback progress',
+  '播放草稿':'Play draft', '暂停':'Pause', '次数也适用于文件播放':'Repeat count also applies to file playback',
+  '同步执行':'Synchronized start', '本地草稿':'Local draft', '上一页':'Previous', '下一页':'Next',
+  '编辑':'Edit', '上移':'Move up', '下移':'Move down', '复制':'Duplicate', '删除':'Delete',
+  '草稿名称':'Draft name', '我的动作':'My Action', '草稿文件名':'Draft file name', '保存到设备':'Save to device',
+  '导入 JSON':'Import JSON', '导出 JSON':'Export JSON', '清空草稿':'Clear draft',
+  '在浏览器中编辑，保存后可在设备文件中播放。':'Edit in the browser, then save to play from device files.',
+  '设备文件':'Device files', '刷新列表':'Refresh list', '等待控制服务':'Waiting for control service',
+  '上传 JSON':'Upload JSON',
+  '打开文件可在浏览器中编辑。上传文件不会替换当前草稿。':'Open a file to edit it in the browser. Uploading does not replace the current draft.',
+  '返回动作编排':'Back to action sequence', '关闭提示':'Dismiss notification', '取消':'Cancel', '确定':'Confirm',
+  '正在连接':'Connecting', '服务离线':'Service offline', '设备未连接':'Device not connected',
+  '模拟 · 已连接':'Sim · connected', '真机 · 已连接':'Real · connected',
+  '板载端':'Onboard', '桌面端':'Desktop', '暂无设备':'No device', '实际总线':'physical bus',
+  '模拟器，不驱动真机':'Simulator; no physical servos', '波特':'baud',
+  '运行出错，请检查舵机状态':'Runtime error. Check servo status.',
+  '仍可在本地编辑、导入和导出动作':'You can still edit, import and export actions locally',
+  '控制服务未连接':'Control service offline', '服务未连接':'Service offline',
+  '请选择串口或模拟器，然后连接。':'Choose a serial port or simulator, then connect.',
+  '请检查板载总线和设备连接。':'Check the onboard bus and device connection.',
+  '可在动作页编辑本地草稿。':'You can still edit the local draft in the Actions section.',
+  '连接后可扫描舵机。':'Connect to scan servos.', '正在读取状态':'Reading status',
+  '尚未连接设备':'No device connected', '未发现舵机':'No servos found', '等待扫描':'Waiting for scan',
+  '请检查扫描范围、舵机供电及接线。':'Check the scan range, servo power and wiring.',
+  '模拟环境已就绪，扫描可查看模拟舵机。':'Simulator ready. Scan to view simulated servos.',
+  '真机已连接，选择 ID 范围后开始扫描。':'Hardware connected. Choose an ID range and scan.',
+  '播放中':'Playing', '已暂停':'Paused', '点动中':'Jogging', '运行出错':'Runtime error', '已完成':'Completed', '已停止':'Stopped',
+  '打开':'Open', '下载':'Download', '改名':'Rename', '确认恢复':'CONFIRM RECOVERY',
+  ' · 未保存':' · unsaved', ' · 松手停止':' · release to stop', ' · 第 {n} 帧':' · frame {n}',
+  ' 位置 {v}':' position {v}', ' 帧 · ':' frames · ', ' 次':' runs', ' 等 {n} 台':' (+{n} more)', ' 速度 {v}':' speed {v}',
+  'ID {id} 目标位置':'ID {id} target position', 'ID {id} 缺少目标位置':'ID {id} has no target position',
+  '{frame} 停留时间':'{frame} hold time', '{frame} 动作时间':'{frame} move time',
+  '{frame} 的第 {i} 项舵机数据有误':'Invalid servo entry {i} in {frame}',
+  '{frame} 的舵机 ID {id} 重复':'Duplicate servo ID {id} in {frame}', '{frame} 舵机 ID':'{frame} servo ID',
+  '{frame} 舵机 {id}':'{frame} servo {id}', '{frame} 超过 4096 字节，请减少单帧舵机数':'{frame} exceeds 4096 bytes; use fewer servos per frame',
+  '{frame} 需要至少一台舵机':'{frame} needs at least one servo',
+  '{label}需为 {min} 至 {max} 的整数':'{label} must be an integer from {min} to {max}',
+  '{n} 个':'{n} files', '{n} 台':'{n} servos', '{n} 台 · {ms} 毫秒':'{n} servos · {ms} ms',
+  '{page} / {pages} 页':'Page {page} / {pages}', '{prefix} 位置':'{prefix} position', '{prefix} 模式':'{prefix} mode',
+  '{prefix} 的速度模式不能包含位置':'{prefix} speed mode must not include position', '{prefix} 速度':'{prefix} speed',
+  '{prefix} 非零速度需要运行时间':'{prefix} non-zero speed requires a move duration',
+  '上次 ':'Last ', '串口列表格式有误':'Invalid serial port list format', '临时草稿':'Temporary draft',
+  '位置':'Position', '位置模式':'Position mode',
+  '位置范围 0 至 1000，速度范围 −1000 至 1000。编辑不会驱动舵机。':'Position range 0–1000, speed range −1000 to 1000. Editing does not move servos.',
+  '保存本地草稿或上传 JSON 文件。':'Save the local draft or upload a JSON file.', '停留 {ms} 毫秒':'Hold {ms} ms',
+  '停留时间':'Hold time', '全选 {n}/{total}':'Select all {n}/{total}', '删除第 {n} 帧':'Delete frame {n}',
+  '删除设备文件':'Delete device file', '刷新页面不会自动执行动作。':'Reloading will not run actions automatically.',
+  '动作文件需要包含非空的动作数组':'An action file must contain a non-empty actions array', '动作时间':'Move time',
+  '单文件上限 {size}':'File limit {size}', '即将在{device}播放“{name}”。':'About to play “{name}” on the {device}.',
+  '可点击刷新列表重新获取。':'Refresh the list to try again.', '回读速度设定 ':'Speed setting ', '字节':'bytes',
+  '存储可用 {size}':'Free storage {size}', '实时移动失败：':'Live move failed: ', '实测位置 ':'Measured position ',
+  '将从本地草稿移除这一帧。':'This removes the frame from the local draft.',
+  '将更改舵机 {id} 的地址。请确认新 ID 没有被占用，草稿中的 ID 会保持原值。':'This changes the address of servo {id}. Make sure the new ID is unused. IDs in the draft stay unchanged.',
+  '将永久删除设备上的“{name}”。本地草稿会保留。':'This permanently deletes “{name}” from the device. The local draft is kept.',
+  '将用“{name}”的 {loaded} 帧替换当前 {current} 帧。未导出或保存的修改将丢失。':'Replace the current {current} frames with {loaded} frames from “{name}”. Unsaved or unexported changes will be lost.',
+  '将用实时姿态和当前录制时间替换这一帧。':'Replace this frame with the live pose and current recording timing.',
+  '尚未保存到设备。':'Not saved to the device yet.', '已上传 {name}，本地草稿未更改':'Uploaded {name}. The local draft is unchanged.',
+  '已保存到设备 · {name}':'Saved to device · {name}', '已删除设备文件':'Device file deleted', '已刷新舵机读数':'Servo readings refreshed',
+  '已刷新连接状态':'Connection status refreshed', '已发现并选中 {n} 台舵机':'Found and selected {n} servos',
+  '已发送全局停止，等待设备状态更新':'Global stop sent; waiting for device status', '已发送目标 {n}':'Target {n} sent',
+  '已将 {n} 台位置模式舵机移到各自目标位置':'Moved {n} position-mode servos to their targets',
+  '已录制到本地草稿第 {n} 帧':'Recorded frame {n} to the local draft',
+  '已恢复本地草稿。未向设备发送动作。':'Local draft restored. Nothing was sent to the device.', '已有同名文件':'A file with this name already exists',
+  '已校验 {n} 帧':'Validated {n} frames', '已校验 {n} 帧，点击停止可取消':'Validated {n} frames; press Stop to cancel',
+  '已确认舵机 ID {id}，草稿中的 ID 保持不变':'Servo ID {id} confirmed; IDs in the draft are unchanged',
+  '已解锁':'Unlocked', '已解锁 {count} 台':'Unlocked {count} servos', '已解锁 {count} 台，失败 {failed} 台':'Unlocked {count} servos; {failed} failed',
+  '已载入 {n} 帧，未执行动作':'Loaded {n} frames; nothing was played', '已连接模拟器，不会驱动真机':'Connected to simulator; no physical servos are driven',
+  '已连接真机，扫描后可控制舵机':'Hardware connected. Scan to control servos.', '已选 {n} 台':'{n} selected',
+  '已选第 {n} 帧':'Frame {n} selected', '已锁定':'Locked', '已锁定 {count} 台':'Locked {count} servos',
+  '已锁定 {count} 台，失败 {failed} 台':'Locked {count} servos; {failed} failed', '帧内模式':'Frame mode',
+  '广播会同时改写总线上所有舵机的 ID。请断开其他舵机，只为待恢复的这一台供电。扫描结果不能证明总线只有一台。':'Broadcast rewrites the ID of every servo on the bus. Disconnect other servos and power only the one being recovered. A scan cannot prove that only one servo is connected.',
+  '广播恢复':'Broadcast recovery', '应用修改':'Apply changes', '开始播放':'Start playback', '归零':'Zero',
+  '当前文件为“{name}”':'Current file: “{name}”', '当前范围内没有发现舵机':'No servos found in this range',
+  '当前草稿共有 {n} 帧。清空后，设备中的文件仍会保留。':'The draft has {n} frames. Clearing does not delete files on the device.',
+  '录制姿态、新建一帧，或导入动作文件。':'Record a pose, create a frame, or import an action file.',
+  '我已确认总线上只有一台舵机':'I confirm only one servo is on the bus',
+  '所选舵机有未知模式或未响应，请刷新后重试。':'Selected servos have unknown modes or did not respond. Refresh and try again.',
+  '按住点动':'Hold to jog', '控制服务未返回上传令牌':'The control service did not return an upload token',
+  '控制服务返回的数据格式有误':'Invalid data format from the control service', '播放次数':'Repeat count',
+  '播放次数（1 至 99）':'Repeat count (1–99)', '播放设备文件':'Play device file', '操作已取消':'Operation cancelled',
+  '改 ID':'Change ID', '改写已返回，但新 ID 未响应，请重新扫描':'The ID change was sent, but the new ID did not respond. Rescan.',
+  '文件为空':'File is empty', '文件列表获取失败':'Failed to load the file list',
+  '文件大小为 {size}，超过上限 {limit}':'File size {size} exceeds the {limit} limit', '文件已重命名':'File renamed',
+  '新 ID':'New ID', '新 ID 重复或已被占用':'The new ID is duplicated or already in use', '新 ID（0 至 253）':'New ID (0–253)',
+  '新名称（自动补全 .json）':'New name (.json is appended)', '新建动作帧':'New action frame',
+  '无法恢复本地缓存，可导入已有的 JSON 文件。':'Could not restore the local draft. You can import an existing JSON file.',
+  '无法捕获按压，请重试':'Could not capture the press. Try again.', '无法确认停止，请检查设备。':'Could not confirm stop. Check the device. ',
+  '无法确认停止，请立即检查设备。':'Could not confirm stop. Check the device immediately. ',
+  '无法解析文件，请选择 UTF-8 编码的有效 JSON':'Could not parse the file. Choose a valid UTF-8 JSON file.',
+  '无法访问控制服务，请检查网络和服务地址':'Cannot reach the control service. Check the network and service address.',
+  '暂未设定':'Not set', '更改舵机 ID':'Change servo ID', '替换本地草稿':'Replace local draft', '替换草稿':'Replace draft',
+  '未响应':'No response', '未响应的 ID 为 {ids}{more}':'No response from IDs: {ids}{more}',
+  '未完整采集选中舵机，草稿保持不变':'Could not capture every selected servo; the draft is unchanged', '未知':'Unknown',
+  '未能读取全部所选舵机的实时角度，已取消锁定。':'Could not read live positions for all selected servos; lock cancelled. ',
+  '未能连接设备，请检查串口':'Could not connect to the device. Check the serial port.', '松手停止':'Release to stop',
+  '模式':'Mode', '模式未知':'Unknown mode', '模式未知，请刷新读数或选择模式后再操作。':'Mode unknown. Refresh readings or select a mode before operating.',
+  '模拟器':'simulator', '模拟器（不驱动真机）':'Simulator only', '正在上传 {name} · {pct}%':'Uploading {name} · {pct}%',
+  '正在下载文件…':'Downloading file…', '正在保存草稿…':'Saving draft…', '正在全局停止…':'Stopping all motion…',
+  '正在准备上传 {size}…':'Preparing to upload {size}…', '正在准备播放…':'Preparing playback…', '正在切换模式…':'Changing mode…',
+  '正在删除动作帧':'Deleting frame', '正在删除设备文件':'Deleting device file', '正在刷新串口…':'Refreshing serial ports…',
+  '正在刷新实时角度并锁定…':'Reading live angles and locking…', '正在刷新状态…':'Refreshing status…',
+  '正在启动播放…':'Starting playback…', '正在导出草稿…':'Exporting draft…', '正在打开设备文件…':'Opening device file…',
+  '正在扫描舵机…':'Scanning servos…', '正在新建帧':'Creating frame', '正在暂停…':'Pausing…',
+  '正在更新回放后的模式和位置…':'Updating modes and positions after playback…',
+  '正在本地编辑。设备控制和文件管理需通过控制服务打开此页面。':'Local editing only. Open this page through the control service for device control and file management.',
+  '正在校验并挂载文件…':'Validating and mounting file…', '正在校验文件…':'Validating file…', '正在清空草稿':'Clearing draft',
+  '正在移动全部位置舵机…':'Moving all position-mode servos…', '正在移动舵机 {id}…':'Moving servo {id}…',
+  '正在结束点动…':'Ending jog…', '正在继续…':'Resuming…', '正在编辑帧':'Editing frame', '正在解锁…':'Unlocking…',
+  '正在设置舵机 ID…':'Setting servo ID…', '正在读取…':'Reading…', '正在读取实际位置…':'Reading actual positions…',
+  '正在读取文件列表…':'Loading file list…', '正在读取舵机…':'Reading servos…', '正在读取设备信息…':'Reading device information…',
+  '正在连接…':'Connecting…', '正在采集实时姿态…':'Capturing live pose…', '正在重命名文件':'Renaming file',
+  '正负值控制方向。设定速度不会启动电机，按住运行，松手即停。':'Positive and negative values set direction. A speed setting does not start the motor: hold to run and release to stop.',
+  '没有可移动的位置模式舵机':'No position-mode servos can be moved', '没有空闲 ID':'No free ID',
+  '浏览器无法缓存当前草稿，离开前请导出或保存。':'The browser cannot cache this draft. Export or save it before leaving.',
+  '添加到末尾':'Append', '添加舵机':'Add servo', '清空':'Clear', '清空本地草稿':'Clear local draft',
+  '点动已中断，':'Jog interrupted. ', '点动结束未确认，已执行全局停止':'Jog end was not confirmed; global stop sent',
+  '状态未知':'Status unknown', '目标':'Target', '目标位置':'Target position', '目标位置 · 0 至 1000':'Target position · 0 to 1000',
+  '目标位置尚未发送':'Target not sent yet', '真机':'hardware', '确认删除':'Delete', '确认更改':'Confirm change', '确认覆盖':'Overwrite',
+  '移动':'Move', '移除此舵机':'Remove this servo', '第 {n} 帧':'Frame {n}',
+  '等待舵机移动到位后采集实际姿态…':'Waiting for servo motion to finish before capture…',
+  '等待读取文件':'Waiting to read files', '继续':'Resume', '编辑第 {n} 帧':'Edit frame {n}',
+  '自动刷新读数失败，请检查串口后重新连接。':'Automatic readings refresh failed. Check the serial port and reconnect. ',
+  '舵机 ID':'Servo ID', '舵机 {id} 微调 {step}':'Servo {id} fine step {step}', '舵机 {id} 模式':'Servo {id} mode',
+  '舵机 {id} 目标位置':'Servo {id} target position', '舵机 {id} 目标位置滑块':'Servo {id} target position slider',
+  '舵机 {id} 设定速度':'Servo {id} speed setting', '舵机 {id} 设定速度滑块':'Servo {id} speed setting slider',
+  '舵机 {id} 速度':'Servo {id} speed', '舵机读数格式有误':'Invalid servo reading format', '草稿中还没有动作':'No actions in the draft yet',
+  '草稿保留在本浏览器。':'The draft is stored in this browser.', '覆盖同名文件':'Overwrite existing file', '覆盖第 {n} 帧':'Overwrite frame {n}',
+  '设备中还没有动作文件':'No action files on the device yet',
+  '设备已有“{name}”，覆盖后无法还原旧文件。':'“{name}” already exists on the device. Overwriting cannot be undone.',
+  '设备文件 · {name}':'Device file · {name}', '设备文件列表格式有误':'Invalid device file list format',
+  '设备文件暂不可写，请稍后重试':'Device files are not writable right now. Try again later.', '设备文件暂不可用':'Device files unavailable',
+  '设备正在执行动作':'Device is running an action', '设备正在运行，请先停止':'The device is running. Stop it first.',
+  '设备状态格式有误':'Invalid device status format', '试播':'Preview', '试播第 {n} 帧':'Preview frame {n}',
+  '请使用中文、字母、数字、空格或常用连接符，文件名含扩展名限 96 字节':'Use Chinese or English letters, digits, spaces or common separators; filenames including .json are limited to 96 bytes',
+  '请修改文件名':'Change the filename', '请先完成当前操作':'Finish the current operation first',
+  '请先确认舵机 {id} 的模式':'Confirm the mode of servo {id} first', '请先设定非零速度':'Set a non-zero speed first',
+  '请先选择舵机':'Select servos first', '请先锁定所选舵机再录制。未锁定：':'Lock the selected servos before recording. Unlocked: ',
+  '请先锁定所选舵机才能录制。点“锁定”会刷新实时角度；点“全部移动”会自动锁定并转到设定位置。':'Lock the selected servos before recording. “Lock” refreshes live angles; “Move all” locks automatically and moves to the configured targets.',
+  '请求失败（{status}）':'Request failed ({status})', '请求超时，请检查连接和设备状态':'Request timed out. Check the connection and device status.',
+  '请确认仅连接一台舵机，并完整输入“{phrase}”':'Confirm that only one servo is connected and type “{phrase}” exactly',
+  '请选择扩展名为 .json 的动作文件':'Choose an action file with a .json extension', '起始 ID 不能大于结束 ID':'Start ID must not exceed end ID',
+  '输入“确认恢复”以继续':'Type “CONFIRM RECOVERY” to continue', '连接串口':'Connect serial',
+  '连接已变化，请核对设备后重试':'The connection changed. Check the device and try again.',
+  '连接控制服务后即可管理设备文件。':'Connect to the control service to manage device files.',
+  '连接模拟器':'Connect simulator', '速度':'Speed', '速度模式':'Speed mode',
+  '采集选中舵机的实时位置（实际反馈），速度模式采用设定值。只写入本地草稿。':'Captures live position feedback for selected servos and the configured value for speed mode. Only the local draft is updated.',
+  '重命名':'Rename', '重命名设备文件':'Rename device file', '重新连接':'Reconnect', '重读':'Retry read', '锁定状态未知':'Lock state unknown'
+};
+let lang = 'zh';
+try { lang = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'zh'; } catch {}
+function t(text, vars) {
+  let out = lang === 'zh' ? text : (EN[text] !== undefined ? EN[text] : text);
+  if (vars) for (const key of Object.keys(vars)) out = out.split('{' + key + '}').join(String(vars[key]));
+  return out;
+}
 const labels = {idle:'待机',playing:'播放中',paused:'已暂停',jog:'点动中',error:'运行出错',done:'已完成',stopped:'已停止'};
+const FIELD_EN = {'位置':'position','运动时间':'move time','停留时间':'hold time','模式':'mode','速度':'speed','速度 speed':'speed','位置 position':'position','ID':'ID',
+  '序号':'sequence','循环次数':'repeat count','新 ID':'new ID','波特率':'baud rate','帧编号':'frame index',
+  '起始 ID':'start ID','结束 ID':'end ID','持续时间':'duration','目标位置':'target position'};
+const ERROR_EN = {
+  '正在校验其他动作':'Another action is being validated.', '一次只能播放一个来源':'Only one source can play at a time.',
+  '动作选择已改变，请重新加载':'The selected action changed. Reload it.', '请先加载有效动作':'Load a valid action first.',
+  '已取消动作校验':'Action validation cancelled.', '所有同步帧均需覆盖指定的位置组':'Every synchronized frame must cover the configured position group.',
+  '运行已中止':'Run aborted.', '需要上传动作文件':'Upload an action file first.', '表单头无效':'Invalid form header.',
+  '文件不完整':'Incomplete file.', '内存不足，请减少单帧舵机数或分块上传':'Out of memory. Reduce servos per frame or use chunked upload.',
+  '请求失败':'Request failed.', '请指定锁定状态':'Specify the lock state.', '请选择要移动的舵机':'Select servos to move.',
+  '舵机位置数据格式有误':'Invalid servo position data.',
+  '恢复前请只接一台舵机，重新扫描并确认':'Connect only one servo, rescan and confirm before recovery.',
+  '未发现可恢复的单台舵机':'No single recoverable servo found.', '检测到其他 ID，禁止广播恢复':'Other IDs detected; broadcast recovery is blocked.',
+  '原 ID 不在线':'Original ID is not online.', '目标 ID 已占用':'Target ID is already in use.',
+  '新 ID 回读失败，请重新扫描':'Failed to read back the new ID. Rescan.', '上传分块大小应为 1～4096 字节':'Upload chunk must be 1–4096 bytes.',
+  '上传已过期':'Upload expired.', '连接或停止状态已改变，请刷新后重试':'Connection or stop state changed. Refresh and try again.',
+  '起始 ID 大于结束 ID':'Start ID must not exceed end ID.', '未知操作':'Unknown operation.',
+  '请求方法不匹配':'Request method not allowed.', '接口不存在':'API endpoint not found.', '请发送 JSON 数据':'Send JSON data.',
+  '请求需要 JSON 对象':'Request body must be a JSON object.', '动作 JSON 格式错误':'Invalid action JSON.',
+  '读取时文件大小改变':'File size changed while reading.', '单帧超过 4096 字节':'A frame exceeds 4096 bytes.',
+  'JSON 数字过长':'JSON number is too long.', 'JSON 嵌套过深':'JSON nesting is too deep.', '单帧字段过多':'Too many fields in a frame.',
+  '须使用 .json 动作文件名':'An action filename must end in .json.', '文件名含非法字符':'Filename contains invalid characters.',
+  '动作文件名不合法':'Invalid action filename.', '目标不是普通文件':'Target is not a regular file.',
+  '动作目录或大小上限不合法':'Invalid action directory or size limit.', '动作文件不存在':'Action file does not exist.',
+  '动作文件过大':'Action file is too large.', '动作列表为空':'Action list is empty.', '未加载动作':'No action loaded.',
+  '上传大小不合法':'Invalid upload size.', '上传令牌无效':'Invalid upload token.', '上传偏移或数据错误':'Invalid upload offset or data.',
+  '超出声明大小':'Upload exceeds the declared size.', '上传写入不完整':'Incomplete upload write.', '上传不完整':'Incomplete upload.',
+  '旧目录的动作只读':'Actions in the legacy directory are read-only.', '目标文件已存在':'Target file already exists.',
+  '请先锁定该舵机再移动':'Lock this servo before moving it.', '请先锁定该舵机再点动':'Lock this servo before jogging.',
+  '请先连接串口或模拟总线':'Connect the serial port or simulated bus first.', '正在执行，请先停止':'A task is running. Stop it first.',
+  '上次停止未确认，请检查接线并重新停止':'The previous stop was not confirmed. Check wiring and stop again.',
+  '请选择舵机':'Select at least one servo.', '请选择要录制的舵机':'Select servos to record.', '无效的舵机选择':'Invalid servo selection.',
+  '空动作':'Empty action.', '动作应为对象':'Action must be an object.', '动作缺少舵机':'Action has no servos.',
+  '舵机数据格式错误':'Invalid servo data.', '同一帧 ID 重复':'Duplicate ID in the same frame.',
+  '非零速度需要运行时间':'Non-zero speed requires a move duration.', '速度模式请只填写 speed，不要填写 position':'Speed mode accepts speed only, not position.',
+  '位置模式切换时速度必须为零':'Speed must be zero when switching to position mode.', '读取状态必须指定单个 ID':'Status reads require a single ID.',
+  '串口写入不完整':'Incomplete serial write.', 'ID 重复':'ID is duplicated.', '缺少按键标识':'Missing jog token.', '此次点动已结束':'This jog session has ended.',
+  '点动冲突或指令已过期':'Jog conflict or expired command.', '点动已超时':'Jog timed out.',
+  '当前没有正在执行的动作':'No action is running.', '没有暂停的动作':'No paused action.',
+  '播放时动作帧数改变':'The frame count changed during playback.', '同步帧必须覆盖完整位置组':'Synchronized frames must cover the full position group.',
+  '播放数据不完整':'Incomplete playback data.', '同步启动需要预先指定独占总线上的完整 ID 组':'Synchronized start requires the complete ID group on a dedicated bus.',
+  '删除成功':'Deleted.', '正在校验动作，可停止取消':'Validating action; press Stop to cancel.',
+  '请在本机控制页面操作':'Operate this page from the local control UI.', '单个请求超过 16 KiB，请使用分块上传':'Request exceeds 16 KiB; use chunked upload.'
+};
+const ERROR_RULES = [
+  [/^(.+?) 应为 (-?\d+) 到 (-?\d+) 的整数$/, (_, f, lo, hi) => localizeField(f) + ' must be an integer from ' + lo + ' to ' + hi + '.'],
+  [/^第\s*(\d+)\s*帧(?:，|\s*)ID\s*(\d+|\?)(?:，|\s*)(.+)$/, (_, n, id, rest) => 'Frame ' + n + ', ID ' + id + ': ' + trError(rest)],
+  [/^第(\d+)帧错误 (.+)$/, (_, n, rest) => 'Frame ' + n + ' error: ' + trError(rest)],
+  [/^第\s*(\d+)\s*帧$/, (_, n) => 'Frame ' + n],
+  [/^ID (\d+) 未读到当前位置$/, (_, id) => 'Could not read the current position of ID ' + id + '.'],
+  [/^ID (\d+) 锁定未确认$/, (_, id) => 'Lock was not confirmed for ID ' + id + '.'],
+  [/^ID (\d+) 自动锁定未确认$/, (_, id) => 'Automatic lock was not confirmed for ID ' + id + '.'],
+  [/^ID (\d+) 模式读取失败$/, (_, id) => 'Failed to read the mode of ID ' + id + '.'],
+  [/^ID (\d+) 模式切换未确认$/, (_, id) => 'Mode change was not confirmed for ID ' + id + '.'],
+  [/^ID (\d+) 模式已变化，请刷新后重试$/, (_, id) => 'The mode of ID ' + id + ' changed. Refresh and try again.'],
+  [/^ID (\d+) 位置读取失败，未录制$/, (_, id) => 'Failed to read the position of ID ' + id + '; nothing recorded.'],
+  [/^ID (\d+) 未确认零速$/, (_, id) => 'Zero speed was not confirmed for ID ' + id + '.'],
+  [/^ID (\d+) 未锁定或未响应$/, (_, id) => 'ID ' + id + ' is not locked or did not respond.'],
+  [/^ID (\d+) 预载位置或时间未确认，取消同步启动$/, (_, id) => 'Preload position or duration was not confirmed for ID ' + id + '; synchronized start cancelled.'],
+  [/^ID (\d+) 不是位置模式，不能接收位置目标$/, (_, id) => 'ID ' + id + ' is not in position mode and cannot receive a position target.'],
+  [/^ID (\d+) 锁定状态读取失败，取消移动$/, (_, id) => 'Could not read lock state for ID ' + id + '; move cancelled.'],
+  [/^ID (\d+) 重复$/, (_, id) => 'ID ' + id + ' is duplicated.'],
+  [/^请先锁定 ID (\d+) 再录制$/, (_, id) => 'Lock servo ID ' + id + ' before recording.'],
+  [/^停止未确认，检查供电和总线 ID (.+)$/, (_, ids) => 'Stop not confirmed. Check power and bus IDs: ' + ids + '.'],
+  [/^ID (\d+) 未响应$/, (_, id) => 'ID ' + id + ' did not respond.']
+];
+function localizeField(value) { return lang === 'zh' ? value : (FIELD_EN[value] || trError(value)); }
+function trError(message) {
+  if (lang === 'zh' || typeof message !== 'string' || !message) return message;
+  if (ERROR_EN[message]) return ERROR_EN[message];
+  if (!/[一-鿿]/.test(message)) return message;
+  for (const [rule, out] of ERROR_RULES) {
+    const match = message.match(rule);
+    if (match) return typeof out === 'function' ? out(...match) : out;
+  }
+  return message;
+}
+function errorText(error) { return trError(error && error.message ? error.message : String(error)); }
+const DEFAULT_DRAFT = {zh:'我的动作', en:'My Action'};
+function translateStatic() {
+  for (const node of list('[data-i18n]')) node.textContent = t(node.dataset.i18n);
+  for (const node of list('[data-i18n-title]')) node.title = t(node.dataset.i18nTitle);
+  for (const node of list('[data-i18n-aria-label]')) node.setAttribute('aria-label', t(node.dataset.i18nAriaLabel));
+  for (const node of list('[data-i18n-placeholder]')) node.placeholder = t(node.dataset.i18nPlaceholder);
+  for (const node of list('.lang-switch [data-lang]')) node.setAttribute('aria-pressed', String(node.dataset.lang === lang));
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.title = t('舵机控制台') + ' · v0.2';
+}
+function applyLanguage(next, persist = true) {
+  if (next !== 'zh' && next !== 'en') next = 'zh';
+  lang = next;
+  if (draftNameDefault) $('draftName').value = DEFAULT_DRAFT[lang];
+  translateStatic();
+  $('toast').hidden = true;
+  if (units.some(u => u.failed)) servoNotice(failedText(units.filter(u => u.failed).map(u => u.id)));
+  else servoNotice('');
+  renderPorts(); renderServos(); renderFrames(); renderFiles(); renderLocalNote();
+  paintStatus(); progressState(); updateControls();
+  if (persist) { try { localStorage.setItem(LANG_KEY, lang); } catch {} }
+}
 let statusData = null, online = false, serviceError = '', targetKey = '', pendingSetup = true, refreshAfterPlay = false;
 let ports = [], portDetails = new Map(), files = null, filesError = '', units = [], selected = new Set(), scanned = false;
-let frames = [], index = -1, dirty = false, page = 0, playingSource = '', playingFrames = null;
+let frames = [], index = -1, dirty = false, page = 0, playingSource = '', playingFrames = null, draftNameDefault = true;
 let job = null, jog = null, ending = null, stopping = false, pollTimer, revision = 0, dataRevision = 0, lastReadAt = 0, servoPointer = false, toastTimer, dialogResolve;
 const live = {pending:new Map(), timer:null, due:0, lastSentAt:0, sending:false, inflight:null, epoch:0, settle:0, motionUntil:new Map()};
 const DEFAULT_LIVE_INTERVAL = 85, DEFAULT_LIVE_SETTLE = 350;
@@ -218,12 +504,12 @@ function empty(box, glyph, title, detail) {
 }
 function fail(message) { throw new Error(message); }
 function integer(value, min, max, label) {
-  if (!Number.isInteger(value) || value < min || value > max) fail(label + '需为 ' + min + ' 至 ' + max + ' 的整数');
+  if (!Number.isInteger(value) || value < min || value > max) fail(t('{label}需为 {min} 至 {max} 的整数',{label,min,max}));
   return value;
 }
 function numberOf(input, label) { return integer(input.valueAsNumber, Number(input.min), Number(input.max), label); }
 function report(text, error = false) {
-  clearTimeout(toastTimer); $('toastText').textContent = text;
+  clearTimeout(toastTimer); $('toastText').textContent = trError(text);
   $('toast').classList.toggle('error',error); $('toast').hidden = false;
   if (!error) toastTimer = setTimeout(() => { $('toast').hidden = true; }, 3300);
 }
@@ -240,9 +526,10 @@ function view(name) {
   }
 }
 list('.tabs button').forEach(b => b.onclick = () => view(b.dataset.view));
+list('.lang-switch [data-lang]').forEach(b => b.onclick = () => applyLanguage(b.dataset.lang));
 $('toActions').onclick = $('toDraft').onclick = () => view('actions');
 function ask(title, nodes, yes, validate = () => true, danger = false) {
-  if ($('modal').open) fail('请先完成当前操作');
+  if ($('modal').open) fail(t('请先完成当前操作'));
   $('dialogTitle').textContent = title; $('dialogContent').replaceChildren(...nodes);
   $('confirm').textContent = yes; $('confirm').className = (danger ? 'danger' : 'primary') + ' grow';
   $('dialogError').hidden = true; $('toast').hidden = true;
@@ -250,7 +537,7 @@ function ask(title, nodes, yes, validate = () => true, danger = false) {
     dialogResolve = resolve;
     $('confirm').onclick = () => {
       try { closeDialog(validate()); }
-      catch (error) { $('dialogError').textContent = error.message; $('dialogError').hidden = false; }
+      catch (error) { $('dialogError').textContent = errorText(error); $('dialogError').hidden = false; }
     };
     $('modal').showModal(); $('dialogContent').scrollTop = 0;
     ($('dialogContent').querySelector('input,select') || $('cancel')).focus({preventScroll:true});
@@ -267,7 +554,7 @@ $('modal').oncancel = e => { e.preventDefault(); closeDialog(); };
 
 // 除分块外，请求和错误均按 JSON 处理。停止和点动结束始终独立发出。
 async function api(path, body, {task, timeout = 12000, keepalive = false, blob = false} = {}) {
-  if (task?.cancelled) fail('操作已取消');
+  if (task?.cancelled) fail(t('操作已取消'));
   const controller = new AbortController();
   if (task) task.controller = controller;
   const timer = setTimeout(() => controller.abort(),timeout);
@@ -282,15 +569,15 @@ async function api(path, body, {task, timeout = 12000, keepalive = false, blob =
     if (!response.ok) {
       let message;
       try { message = (await response.json()).error; } catch {}
-      fail(message || '请求失败（' + response.status + '）');
+      fail(message ? message : t('请求失败（{status}）',{status:response.status}));
     }
     if (blob) return await response.blob();
     const text = await response.text();
     if (!text.trim()) return {};
-    try { return JSON.parse(text); } catch { fail('控制服务返回的数据格式有误'); }
+    try { return JSON.parse(text); } catch { fail(t('控制服务返回的数据格式有误')); }
   } catch (error) {
-    if (controller.signal.aborted) fail(task?.cancelled ? '操作已取消' : '请求超时，请检查连接和设备状态');
-    if (error instanceof TypeError) fail('无法访问控制服务，请检查网络和服务地址');
+    if (controller.signal.aborted) fail(task?.cancelled ? t('操作已取消') : t('请求超时，请检查连接和设备状态'));
+    if (error instanceof TypeError) fail(t('无法访问控制服务，请检查网络和服务地址'));
     throw error;
   } finally {
     clearTimeout(timer);
@@ -311,7 +598,7 @@ async function run(label, work, {flushLive = false} = {}) {
       if (body && !(body instanceof Uint8Array)) body = {...body,control_id:this.controlId};
       return api(path,body,{...opts,task});
     },
-    check() { if (this.cancelled) fail('操作已取消'); },
+    check() { if (this.cancelled) fail(t('操作已取消')); },
     progress(text) { if (!this.cancelled) busyLabel(text); }
   };
   job = task; dataRevision++; $('toast').hidden = true; busyLabel(label); updateControls();
@@ -324,7 +611,7 @@ async function run(label, work, {flushLive = false} = {}) {
     task.check();
     await work(task);
   }
-  catch (error) { if (!task.cancelled) report(error.message || '操作未完成',true); }
+  catch (error) { if (!task.cancelled) report(errorText(error),true); }
   finally {
     if (task === job) {
       job = null; busyLabel(''); updateControls(); schedulePoll(120);
@@ -353,18 +640,18 @@ function updateControls() {
     if (node.disabled !== disable) node.disabled = disable;
   });
   $('all').checked = count > 0 && count === available.length; $('all').indeterminate = count > 0 && count < available.length;
-  $('selection').textContent = '全选 ' + count + '/' + available.length;
-  $('recordTarget').textContent = (count ? '已选 ' + count + ' 台' : '未选择舵机') + (hasFrame ? ' · 第 ' + (index+1) + ' 帧' : '');
+  $('selection').textContent = t('全选 {n}/{total}',{n:count,total:available.length});
+  $('recordTarget').textContent = (count ? t('已选 {n} 台',{n:count}) : t('未选择舵机')) + (hasFrame ? t(' · 第 {n} 帧',{n:index+1}) : '');
   $('recorder').classList.toggle('ready',count > 0);
   $('toActions').hidden = !hasFrame || document.body.dataset.view === 'actions';
   const chosen = units.filter(u => selected.has(u.id));
   const unknownMode = chosen.some(u => u.failed || u.mode === null);
   const needsLock = chosen.length > 0 && chosen.some(u => u.locked !== true);
-  $('captureHint').textContent = unknownMode ? '所选舵机有未知模式或未响应，请刷新后重试。' :
-    needsLock ? '请先锁定所选舵机才能录制。点“锁定”会刷新实时角度；点“全部移动”会自动锁定并转到设定位置。' :
-    '采集选中舵机的实时位置（实际反馈），速度模式采用设定值。只写入本地草稿。';
+  $('captureHint').textContent = unknownMode ? t('所选舵机有未知模式或未响应，请刷新后重试。') :
+    needsLock ? t('请先锁定所选舵机才能录制。点“锁定”会刷新实时角度；点“全部移动”会自动锁定并转到设定位置。') :
+    t('采集选中舵机的实时位置（实际反馈），速度模式采用设定值。只写入本地草稿。');
   $('captureHint').classList.toggle('bad',unknownMode || needsLock);
-  $('connect').textContent = $('port').value === 'SIM' ? '连接模拟器' : connected() ? '重新连接' : '连接串口';
+  $('connect').textContent = $('port').value === 'SIM' ? t('连接模拟器') : connected() ? t('重新连接') : t('连接串口');
 }
 for (const [key, ids] of Object.entries({
   idle:'refreshStatus', free:'port baudrate refreshPorts refreshFiles upload',
@@ -379,40 +666,40 @@ function progressState() {
   const total = Math.max(0,s.total || 0), repeat = Math.max(1,s.repeat || 1);
   const frame = Math.max(0,Math.min(s.frame || 0,total)), cycle = Math.max(1,Math.min(s.cycle || 1,repeat));
   const amount = state === 'done' ? 1 : total ? ((cycle-1)*total + frame)/(repeat*total) : 0;
-  const label = !online ? '状态未知' : s.preparing ? `已校验 ${s.checked || 0} 帧` : labels[state] || '待机';
-  const detail = total && !s.preparing && (active || state === 'done') ? (active ? '' : '上次 ') + frame + '/' + total + ' 帧 · ' + cycle + '/' + repeat + ' 次' : '';
+  const label = !online ? t('状态未知') : s.preparing ? t('已校验 {n} 帧',{n:s.checked || 0}) : t(labels[state] || '待机');
+  const detail = total && !s.preparing && (active || state === 'done') ? (active ? '' : t('上次 ')) + frame + '/' + total + t(' 帧 · ') + cycle + '/' + repeat + t(' 次') : '';
   $('playState').textContent = label; $('playInfo').textContent = detail; $('progress').value = detail ? amount : 0;
   $('live').hidden = !(active || state === 'jog'); $('livePause').hidden = !active;
-  $('liveLabel').textContent = label + (state === 'jog' && jog ? ' · ID ' + jog.id + ' · 松手停止' : detail ? ' · ' + detail : '');
+  $('liveLabel').textContent = label + (state === 'jog' && jog ? ' · ID ' + jog.id + t(' · 松手停止') : detail ? ' · ' + detail : '');
   $('liveProgress').hidden = !active; $('liveProgress').value = amount;
   for (const button of [$('pause'),$('livePause')]) {
-    const text = paused ? '继续' : '暂停';
+    const text = paused ? t('继续') : t('暂停');
     if (button.dataset.label !== text) { caption(button,paused ? 'play' : 'pause',text); button.dataset.label = text; }
   }
-  $('playSource').textContent = active ? playingSource || '设备正在执行动作' : '次数也适用于文件播放';
+  $('playSource').textContent = active ? playingSource || t('设备正在执行动作') : t('次数也适用于文件播放');
   if (!active) { playingSource = ''; playingFrames = null; }
   list('#frames [data-frame]').forEach(row => row.classList.toggle('current',active && playingFrames === frames && +row.dataset.frame === frame-1));
 }
 function paintStatus() {
   const s = statusData || {}, tag = $('connectionTag');
   tag.className = 'tag';
-  if (!online) { tag.textContent = serviceError ? '服务离线' : '正在连接'; if (serviceError) tag.classList.add('error'); }
-  else if (!s.connected) tag.textContent = '设备未连接';
-  else { tag.textContent = s.simulated ? '模拟 · 已连接' : '真机 · 已连接'; tag.classList.add(s.simulated ? 'sim' : 'real'); }
+  if (!online) { tag.textContent = serviceError ? t('服务离线') : t('正在连接'); if (serviceError) tag.classList.add('error'); }
+  else if (!s.connected) tag.textContent = t('设备未连接');
+  else { tag.textContent = s.simulated ? t('模拟 · 已连接') : t('真机 · 已连接'); tag.classList.add(s.simulated ? 'sim' : 'real'); }
   $('pyControls').hidden = s.platform !== 'py';
-  const platform = s.platform === 'mpy' ? '板载端' : '桌面端';
-  $('statusText').textContent = !online ? (serviceError ? '仍可在本地编辑、导入和导出动作' : '正在读取控制服务状态…') :
-    [platform,s.connected ? (s.simulated ? '模拟器，不驱动真机' : s.port || '实际总线') : '暂无设备',s.connected && s.baudrate ? s.baudrate + ' 波特' : ''].filter(Boolean).join(' · ');
-  const fault = serviceError || s.error || (s.state === 'error' ? '运行出错，请检查舵机状态' : '');
+  const platform = s.platform === 'mpy' ? t('板载端') : t('桌面端');
+  $('statusText').textContent = !online ? (serviceError ? t('仍可在本地编辑、导入和导出动作') : t('正在读取控制服务状态…')) :
+    [platform,s.connected ? (s.simulated ? t('模拟器，不驱动真机') : s.port || t('实际总线')) : t('暂无设备'),s.connected && s.baudrate ? s.baudrate + ' ' + t('波特') : ''].filter(Boolean).join(' · ');
+  const fault = serviceError ? trError(serviceError) : s.error ? trError(s.error) : (s.state === 'error' ? t('运行出错，请检查舵机状态') : '');
   $('fault').textContent = fault; $('fault').hidden = !fault;
   $('syncField').hidden = !(online && s.sync === true);
   if ($('syncField').hidden) $('sync').checked = false;
-  $('storage').textContent = online ? ['单文件上限 ' + sizeText(s.max_bytes),Number.isFinite(s.storage_free) ? '存储可用 ' + sizeText(s.storage_free) : ''].filter(Boolean).join(' · ') : '控制服务未连接';
+  $('storage').textContent = online ? [t('单文件上限 {size}',{size:sizeText(s.max_bytes)}),Number.isFinite(s.storage_free) ? t('存储可用 {size}',{size:sizeText(s.storage_free)}) : ''].filter(Boolean).join(' · ') : t('控制服务未连接');
   progressState(); updateControls();
 }
 function identity(s) { return JSON.stringify([s.platform,s.connected,s.simulated,s.port,s.baudrate]); }
 function acceptStatus(s) {
-  if (!s || !['py','mpy'].includes(s.platform) || typeof s.connected !== 'boolean' || typeof s.simulated !== 'boolean' || !Object.hasOwn(labels,s.state)) fail('设备状态格式有误');
+  if (!s || !['py','mpy'].includes(s.platform) || typeof s.connected !== 'boolean' || typeof s.simulated !== 'boolean' || !Object.hasOwn(labels,s.state)) fail(t('设备状态格式有误'));
   const key = identity(s), changed = key !== targetKey || !online;
   if (!online || s.platform !== statusData?.platform) pendingSetup = true;
   statusData = s; online = true; serviceError = ''; targetKey = key;
@@ -440,8 +727,8 @@ async function readStatus(task) {
 }
 async function checkTarget(task) {
   const expected = targetKey; await readStatus(task);
-  if (expected !== targetKey || !connected()) fail('连接已变化，请核对设备后重试');
-  if (running()) fail('设备正在运行，请先停止');
+  if (expected !== targetKey || !connected()) fail(t('连接已变化，请核对设备后重试'));
+  if (running()) fail(t('设备正在运行，请先停止'));
 }
 function portLabel(device) {
   const description = portDetails.get(device) || '';
@@ -450,13 +737,13 @@ function portLabel(device) {
 function renderPorts(wanted = $('port').value) {
   const options = [...new Set(ports.filter(p => p && p !== 'SIM'))];
   if (connected() && !statusData.simulated && statusData.port && !options.includes(statusData.port)) options.unshift(statusData.port);
-  $('port').replaceChildren(new Option(options.length ? '请选择串口' : '未找到串口',''),...options.map(p => new Option(portLabel(p),p)),new Option('模拟器（不驱动真机）','SIM'));
+  $('port').replaceChildren(new Option(options.length ? t('请选择串口') : t('未找到串口'),''),...options.map(p => new Option(portLabel(p),p)),new Option(t('模拟器（不驱动真机）'),'SIM'));
   $('port').value = wanted === 'SIM' || options.includes(wanted) ? wanted : '';
 }
 async function refreshPorts(task) {
   if (statusData.platform !== 'py') return;
   const data = await task.call('ports');
-  if (!Array.isArray(data.ports) || !data.ports.every(p => typeof p === 'string')) fail('串口列表格式有误');
+  if (!Array.isArray(data.ports) || !data.ports.every(p => typeof p === 'string')) fail(t('串口列表格式有误'));
   ports = [...new Set(data.ports.filter(p => p && p !== 'SIM'))];
   portDetails = new Map();
   if (Array.isArray(data.port_details)) for (const item of data.port_details) {
@@ -479,7 +766,7 @@ async function refreshTelemetry() {
     if (rev !== dataRevision || key !== targetKey || !telemetryAllowed()) return;
     servoResult(data,ids);
   } catch (error) {
-    if (rev === dataRevision && key === targetKey && online) servoNotice('自动刷新读数失败，请检查串口后重新连接。' + error.message);
+    if (rev === dataRevision && key === targetKey && online) servoNotice(t('自动刷新读数失败，请检查串口后重新连接。') + errorText(error));
   }
 }
 function schedulePoll(delay) {
@@ -495,14 +782,14 @@ async function poll() {
     acceptStatus(s);
     if (pendingSetup && !running()) {
       pendingSetup = false;
-      await run('正在读取设备信息…',async task => {
-        try { await refreshPorts(task); } catch (error) { if (!task.cancelled) report(error.message,true); }
+      await run(t('正在读取设备信息…'),async task => {
+        try { await refreshPorts(task); } catch (error) { if (!task.cancelled) report(errorText(error),true); }
         await refreshFiles(task);
       });
     } else if (refreshAfterPlay && !running()) {
       refreshAfterPlay = false;
       if (units.length && connected() && s.state !== 'error') {
-        await run('正在更新回放后的模式和位置…',task => refreshUnits(task));
+        await run(t('正在更新回放后的模式和位置…'),task => refreshUnits(task));
       }
     } else if (telemetryAllowed() && performance.now() - lastReadAt >= 1500) {
       await refreshTelemetry();
@@ -510,22 +797,27 @@ async function poll() {
   } catch (error) { if (ticket === revision) offline(error.message); }
   finally { if (ticket === revision) schedulePoll(!online ? 4000 : running() ? 450 : 2300); }
 }
-bind('refreshStatus','正在刷新状态…',async task => { await readStatus(task); report('已刷新连接状态'); });
-bind('refreshPorts','正在刷新串口…',refreshPorts);
-bind('connect','正在连接…',async task => {
-  const port = $('port').value, baudrate = integer($('baudrate').valueAsNumber,1,Number.MAX_SAFE_INTEGER,'波特率');
-  if (!port || statusData.platform !== 'py') fail('请选择串口');
+bind('refreshStatus',t('正在刷新状态…'),async task => { await readStatus(task); report(t('已刷新连接状态')); });
+bind('refreshPorts',t('正在刷新串口…'),refreshPorts);
+bind('connect',t('正在连接…'),async task => {
+  const port = $('port').value, baudrate = integer($('baudrate').valueAsNumber,1,Number.MAX_SAFE_INTEGER,t('波特率'));
+  if (!port || statusData.platform !== 'py') fail(t('请选择串口'));
   await task.call('connect',{port,baudrate});
   cancelLive(); live.motionUntil.clear(); units = []; selected.clear(); scanned = false; lastReadAt = 0; servoNotice(''); renderServos();
   await readStatus(task);
-  if (!connected()) fail('未能连接设备，请检查串口');
-  report(statusData.simulated ? '已连接模拟器，不会驱动真机' : '已连接真机，扫描后可控制舵机');
+  if (!connected()) fail(t('未能连接设备，请检查串口'));
+  report(statusData.simulated ? t('已连接模拟器，不会驱动真机') : t('已连接真机，扫描后可控制舵机'));
 });
 // 读数与编辑值分开保存。刷新、切换页签、移动滑块都不会下发位置。
-function servoNotice(message) { $('servoNote').hidden = !message; $('servoNote').textContent = message; }
-function failedText(ids) { return ids.length ? '未响应的 ID 为 ' + ids.slice(0,24).join('、') + (ids.length > 24 ? ' 等 ' + ids.length + ' 台' : '') : ''; }
+let servoNoteText = '';
+function servoNotice(message) { servoNoteText = message || ''; $('servoNote').textContent = trError(servoNoteText); $('servoNote').hidden = !servoNoteText; }
+function failedText(ids) {
+  if (!ids.length) return '';
+  return t('未响应的 ID 为 {ids}{more}',{ids:ids.slice(0,24).join(lang === 'zh' ? '、' : ', '),
+    more:ids.length > 24 ? t(' 等 {n} 台',{n:ids.length}) : ''});
+}
 function makeUnit(s, previous) {
-  const id = integer(s.id,0,253,'舵机 ID'), mode = s.mode === 0 || s.mode === 1 ? s.mode : null;
+  const id = integer(s.id,0,253,t('舵机 ID')), mode = s.mode === 0 || s.mode === 1 ? s.mode : null;
   const same = previous && !previous.failed && previous.mode === mode;
   const observed = Number.isInteger(s.position) && s.position >= 0 && s.position <= 1000 ? s.position : '';
   return {id,mode,position:s.position,speed:s.speed,vin:s.vin,temp:s.temp,locked:s.locked,
@@ -533,7 +825,7 @@ function makeUnit(s, previous) {
     lastSent:same ? previous.lastSent : undefined, speedGoal:same ? previous.speedGoal : 0};
 }
 function servoResult(data, ids) {
-  if (!Array.isArray(data?.servos)) fail('舵机读数格式有误');
+  if (!Array.isArray(data?.servos)) fail(t('舵机读数格式有误'));
   const old = new Map(units.map(u => [u.id,u]));
   const failed = new Set(data.failed || []), found = new Map();
   for (const raw of data.servos) {
@@ -558,14 +850,14 @@ async function refreshUnits(task, ids = units.map(u => u.id)) {
   if (!ids.length) return;
   return servoResult(await task.call('read',{ids},{timeout:Math.max(12000,ids.length*800)}),ids);
 }
-bind('scan','正在扫描舵机…',async task => {
-  const start = numberOf($('scanStart'),'起始 ID'), end = numberOf($('scanEnd'),'结束 ID');
-  if (start > end) fail('起始 ID 不能大于结束 ID');
+bind('scan',t('正在扫描舵机…'),async task => {
+  const start = numberOf($('scanStart'),t('起始 ID')), end = numberOf($('scanEnd'),t('结束 ID'));
+  if (start > end) fail(t('起始 ID 不能大于结束 ID'));
   const data = await task.call('scan',{start,end},{timeout:Math.max(20000,(end-start+1)*800)});
   servoResult(data); $('servos').scrollTop = 0;
-  report(units.length ? '已发现并选中 ' + units.length + ' 台舵机' : '当前范围内没有发现舵机');
+  report(units.length ? t('已发现并选中 {n} 台舵机',{n:units.length}) : t('当前范围内没有发现舵机'));
 });
-bind('read','正在读取舵机…',async task => { if (!await refreshUnits(task)) report('已刷新舵机读数'); });
+bind('read',t('正在读取舵机…'),async task => { if (!await refreshUnits(task)) report(t('已刷新舵机读数')); });
 $('all').onchange = () => {
   selected = new Set($('all').checked ? units.filter(u => !u.failed).map(u => u.id) : []);
   list('#servos [data-choice]').forEach(box => { box.checked = selected.has(+box.dataset.choice); box.closest('.unit').classList.toggle('chosen',box.checked); });
@@ -573,13 +865,13 @@ $('all').onchange = () => {
 };
 function toggleLocks(ids, lock) {
   if (!ids.length) return;
-  run(lock ? '正在刷新实时角度并锁定…' : '正在解锁…',async task => {
+  run(lock ? t('正在刷新实时角度并锁定…') : t('正在解锁…'),async task => {
     if (lock) {
       // Refresh measured positions before torque on; stale goals can otherwise
       // become an unintended target. The backend repeats the read and target
       // write before and after enabling torque.
       const reading = await task.call('read',{ids},{timeout:Math.max(12000,ids.length*800)});
-      if (servoResult(reading,ids)) fail('未能读取全部所选舵机的实时角度，已取消锁定。' + $('servoNote').textContent);
+      if (servoResult(reading,ids)) fail(t('未能读取全部所选舵机的实时角度，已取消锁定。') + $('servoNote').textContent);
       for (const u of units) if (ids.includes(u.id) && u.mode === 0) {
         u.goal = u.position; u.edited = false; u.lastSent = u.position;
       }
@@ -598,22 +890,23 @@ function toggleLocks(ids, lock) {
     }
     for (const u of units) if (ids.includes(u.id)) u.locked = failed.has(u.id) ? null : lock;
     servoNotice(failedText([...failed])); renderServos();
-    report('已' + (lock ? '锁定 ' : '解锁 ') + data.count + ' 台' + (failed.size ? '，失败 ' + failed.size + ' 台' : ''),failed.size > 0);
+    report(failed.size ? t(lock ? '已锁定 {count} 台，失败 {failed} 台' : '已解锁 {count} 台，失败 {failed} 台',{count:data.count,failed:failed.size})
+      : t(lock ? '已锁定 {count} 台' : '已解锁 {count} 台',{count:data.count}),failed.size > 0);
   });
 }
 $('lock').onclick = () => toggleLocks([...selected],true);
 $('unlock').onclick = () => toggleLocks([...selected],false);
 function modeSelect(mode, label) {
   const input = el('select','mode'); input.setAttribute('aria-label',label);
-  if (mode === null) { const option = new Option('模式未知',''); option.disabled = true; input.add(option); }
-  input.add(new Option('位置模式','0')); input.add(new Option('速度模式','1')); input.value = mode === null ? '' : String(mode);
+  if (mode === null) { const option = new Option(t('模式未知'),''); option.disabled = true; input.add(option); }
+  input.add(new Option(t('位置模式'),'0')); input.add(new Option(t('速度模式'),'1')); input.value = mode === null ? '' : String(mode);
   return input;
 }
 function setMode(u, node) {
   const mode = Number(node.value);
   node.value = u.mode === null ? '' : String(u.mode);
   if (u.mode === mode || ![0,1].includes(mode)) return;
-  run('正在切换模式…',async task => {
+  run(t('正在切换模式…'),async task => {
     await task.call('mode',{id:u.id,mode});
     live.motionUntil.delete(u.id);
     u.mode = mode; u.speedGoal = 0; u.goal = ''; u.edited = false; u.speed = u.position = null;
@@ -622,19 +915,19 @@ function setMode(u, node) {
 }
 function renameId(id) {
   const recovery = id === 254;
-  run('正在设置舵机 ID…',async task => {
-    const next = numeric(recovery ? 1 : id,0,253,'新 ID');
-    const nodes = [field('新 ID（0 至 253）',next)];
+  run(t('正在设置舵机 ID…'),async task => {
+    const next = numeric(recovery ? 1 : id,0,253,t('新 ID'));
+    const nodes = [field(t('新 ID（0 至 253）'),next)];
     const agree = el('input'), phrase = el('input'); agree.type = 'checkbox'; phrase.type = 'text'; phrase.autocomplete = 'off';
     if (recovery) {
-      nodes.unshift(el('p','notice error','广播会同时改写总线上所有舵机的 ID。请断开其他舵机，只为待恢复的这一台供电。扫描结果不能证明总线只有一台。'));
-      const check = el('label','check'); check.append(agree,'我已确认总线上只有一台舵机');
-      nodes.push(check,field('输入“确认恢复”以继续',phrase));
-    } else nodes.unshift(el('p','wrap','将更改舵机 ' + id + ' 的地址。请确认新 ID 没有被占用，草稿中的 ID 会保持原值。'));
-    const new_id = await ask(recovery ? '单机恢复 ID' : '更改舵机 ID',nodes,recovery ? '广播恢复' : '确认更改',() => {
-      const value = numberOf(next,'新 ID');
-      if (!recovery && (value === id || units.some(u => u.id === value && !u.failed))) fail('新 ID 重复或已被占用');
-      if (recovery && (!agree.checked || phrase.value.trim() !== '确认恢复')) fail('请确认仅连接一台舵机，并完整输入“确认恢复”');
+      nodes.unshift(el('p','notice error',t('广播会同时改写总线上所有舵机的 ID。请断开其他舵机，只为待恢复的这一台供电。扫描结果不能证明总线只有一台。')));
+      const check = el('label','check'); check.append(agree,t('我已确认总线上只有一台舵机'));
+      nodes.push(check,field(t('输入“确认恢复”以继续'),phrase));
+    } else nodes.unshift(el('p','wrap',t('将更改舵机 {id} 的地址。请确认新 ID 没有被占用，草稿中的 ID 会保持原值。',{id})));
+    const new_id = await ask(recovery ? t('单机恢复 ID') : t('更改舵机 ID'),nodes,recovery ? t('广播恢复') : t('确认更改'),() => {
+      const value = numberOf(next,t('新 ID'));
+      if (!recovery && (value === id || units.some(u => u.id === value && !u.failed))) fail(t('新 ID 重复或已被占用'));
+      if (recovery && (!agree.checked || phrase.value.trim() !== t('确认恢复'))) fail(t('请确认仅连接一台舵机，并完整输入“{phrase}”',{phrase:t('确认恢复')}));
       return value;
     },true);
     if (new_id === null) return;
@@ -646,8 +939,8 @@ function renameId(id) {
     if (wasSelected) selected.add(new_id);
     units.push({id:new_id,failed:true,mode:null}); scanned = true;
     try {
-      if (await refreshUnits(task,[new_id])) fail('改写已返回，但新 ID 未响应，请重新扫描');
-      report('已确认舵机 ID ' + new_id + '，草稿中的 ID 保持不变');
+      if (await refreshUnits(task,[new_id])) fail(t('改写已返回，但新 ID 未响应，请重新扫描'));
+      report(t('已确认舵机 ID {id}，草稿中的 ID 保持不变',{id:new_id}));
     } catch (error) { selected.delete(new_id); renderServos(); throw error; }
   });
 }
@@ -661,14 +954,14 @@ function track(input, min, max, label, change) {
     const v = input.valueAsNumber, valid = Number.isInteger(v) && v >= min && v <= max;
     slider.value = valid ? v : (max+min)/2;
     slider.style.setProperty('--fill',valid ? 100*(v-min)/(max-min)+'%' : '0%');
-    slider.setAttribute('aria-valuetext',valid ? String(v) : '暂未设定');
+    slider.setAttribute('aria-valuetext',valid ? String(v) : t('暂未设定'));
   }
   input.oninput = () => { sync(); change('input'); };
   slider.oninput = () => { input.value = slider.value; sync(); change('slider'); };
   row.append(el('span','',min),slider,el('span','',max)); sync(); return row;
 }
 function positionMarkText(u) {
-  return u.edited ? '目标位置尚未发送' : Number.isInteger(u.lastSent) ? '已发送目标 ' + u.lastSent : '目标位置 · 0 至 1000';
+  return u.edited ? t('目标位置尚未发送') : Number.isInteger(u.lastSent) ? t('已发送目标 {n}',{n:u.lastSent}) : t('目标位置 · 0 至 1000');
 }
 function refreshPositionMark(u) {
   const mark = document.querySelector('#servos [data-pos-mark="' + u.id + '"]');
@@ -685,8 +978,8 @@ function liveTiming(id, fallback) {
 function liveInterval() { return liveTiming('liveInterval',DEFAULT_LIVE_INTERVAL); }
 function liveSettleTime() { return liveTiming('liveSettle',DEFAULT_LIVE_SETTLE); }
 for (const id of ['liveInterval','liveSettle']) $(id).onchange = () => {
-  try { numberOf($(id),$(id).ariaLabel || '持续移动选项'); }
-  catch (error) { report(error.message,true); }
+  try { numberOf($(id),t($(id).dataset.i18nAriaLabel || '持续移动选项')); }
+  catch (error) { report(errorText(error),true); }
 };
 function armLive(settle) {
   if (live.timer || live.sending || !live.pending.size) return;
@@ -697,8 +990,8 @@ function queueLiveMove(u, position, settle) {
   if (!Number.isInteger(position) || position < 0 || position > 1000 || u.mode !== 0 || u.locked !== true) return;
   if (!online || !connected() || busy() || running() || stopping) return;
   let delay;
-  try { delay = numberOf($('moveDelay'),'移动时间'); }
-  catch (error) { report(error.message,true); return; }
+  try { delay = numberOf($('moveDelay'),t('移动时间')); }
+  catch (error) { report(errorText(error),true); return; }
   live.pending.set(u.id,{id:u.id,position,delay}); live.settle = settle;
   if (live.sending) return;
   const now = performance.now(), due = Math.max(now + settle, live.lastSentAt + liveInterval());
@@ -735,7 +1028,7 @@ async function flushLive(force = false) {
     } catch (error) {
       if (epoch === live.epoch) {
         live.pending.clear();
-        if (key === targetKey && !task.cancelled) report('实时移动失败：' + error.message,true);
+        if (key === targetKey && !task.cancelled) report(t('实时移动失败：') + errorText(error),true);
       }
     } finally {
       live.sending = false;
@@ -760,7 +1053,7 @@ async function waitForMotion(task, milliseconds) {
   task.check();
 }
 function positionControls(card, u) {
-  const input = gate(numeric(u.goal,0,1000,'舵机 ' + u.id + ' 目标位置'),'control'); input.placeholder = '目标';
+  const input = gate(numeric(u.goal,0,1000,t('舵机 {id} 目标位置',{id:u.id})),'control'); input.placeholder = t('目标');
   const steps = el('div','steps'), foot = el('div','row');
   const mark = el('span','hint grow'); mark.dataset.posMark = u.id;
   let quiet = false;
@@ -771,9 +1064,9 @@ function positionControls(card, u) {
   }
   function syncInput(value) { quiet = true; input.value = value; input.oninput(); quiet = false; }
   function send(delta) {
-    run('正在移动舵机 ' + u.id + '…',async task => {
-      const base = numberOf(input,'目标位置'), position = integer(base+delta,0,1000,'目标位置');
-      const delay = numberOf($('moveDelay'),'移动时间');
+    run(t('正在移动舵机 {id}…',{id:u.id}),async task => {
+      const base = numberOf(input,t('目标位置')), position = integer(base+delta,0,1000,t('目标位置'));
+      const delay = numberOf($('moveDelay'),t('移动时间'));
       await task.call('position',{id:u.id,position,delay});
       live.motionUntil.set(u.id,performance.now() + delay);
       syncInput(position); u.goal = position; u.edited = false; u.lastSent = position; preview();
@@ -781,20 +1074,20 @@ function positionControls(card, u) {
   }
   for (const step of [-10,-1,0,1,10]) {
     if (step === 0) steps.append(input);
-    else steps.append(gate(btn((step > 0 ? '+' : '') + step,'','',() => send(step),'舵机 ' + u.id + ' 微调 ' + step),'control'));
+    else steps.append(gate(btn((step > 0 ? '+' : '') + step,'','',() => send(step),t('舵机 {id} 微调 {step}',{id:u.id,step})),'control'));
   }
   input.onkeydown = e => { if (e.key === 'Enter' && !e.repeat && !e.isComposing) { e.preventDefault(); send(0); } };
-  const range = track(input,0,1000,'舵机 ' + u.id + ' 目标位置滑块',change);
-  preview(); foot.append(mark,gate(btn('移动','play','sm primary',() => send(0)),'control'));
+  const range = track(input,0,1000,t('舵机 {id} 目标位置滑块',{id:u.id}),change);
+  preview(); foot.append(mark,gate(btn(t('移动'),'play','sm primary',() => send(0)),'control'));
   card.append(range,steps,foot);
 }
-bind('moveAll','正在移动全部位置舵机…',async task => {
+bind('moveAll',t('正在移动全部位置舵机…'),async task => {
   const targets = units.filter(u => !u.failed && u.mode === 0);
-  if (!targets.length) fail('没有可移动的位置模式舵机');
-  const delay = numberOf($('moveDelay'),'移动时间');
+  if (!targets.length) fail(t('没有可移动的位置模式舵机'));
+  const delay = numberOf($('moveDelay'),t('移动时间'));
   const servos = targets.map(u => {
-    if (u.goal === '' || u.goal === null) fail('ID ' + u.id + ' 缺少目标位置');
-    return {id:u.id,position:integer(Number(u.goal),0,1000,'ID ' + u.id + ' 目标位置')};
+    if (u.goal === '' || u.goal === null) fail(t('ID {id} 缺少目标位置',{id:u.id}));
+    return {id:u.id,position:integer(Number(u.goal),0,1000,t('ID {id} 目标位置',{id:u.id}))};
   });
   await task.call('positions',{servos,delay},{timeout:Math.max(12000,servos.length*900)});
   const sentAt = performance.now();
@@ -804,18 +1097,18 @@ bind('moveAll','正在移动全部位置舵机…',async task => {
     if (u) { u.goal = item.position; u.edited = false; u.lastSent = item.position; u.locked = true; }
   }
   renderServos();
-  report('已将 ' + servos.length + ' 台位置模式舵机移到各自目标位置');
+  report(t('已将 {n} 台位置模式舵机移到各自目标位置',{n:servos.length}));
 });
 function speedControls(card,u) {
-  const input = gate(numeric(u.speedGoal,-1000,1000,'舵机 ' + u.id + ' 设定速度'),'control');
-  const row = el('div','flow'), hold = gate(btn('按住点动','hand','jog primary'),'control');
-  const zero = gate(btn('归零','','soft sm',() => { input.value = 0; input.oninput(); }),'control');
-  const range = track(input,-1000,1000,'舵机 ' + u.id + ' 设定速度滑块',() => { u.speedGoal = input.value; });
-  const label = el('label','row tight','速度'); label.append(input); row.append(label,zero,hold);
+  const input = gate(numeric(u.speedGoal,-1000,1000,t('舵机 {id} 设定速度',{id:u.id})),'control');
+  const row = el('div','flow'), hold = gate(btn(t('按住点动'),'hand','jog primary'),'control');
+  const zero = gate(btn(t('归零'),'','soft sm',() => { input.value = 0; input.oninput(); }),'control');
+  const range = track(input,-1000,1000,t('舵机 {id} 设定速度滑块',{id:u.id}),() => { u.speedGoal = input.value; });
+  const label = el('label','row tight',t('速度')); label.append(input); row.append(label,zero,hold);
   hold.onpointerdown = e => {
     if (e.button !== 0 || !e.isPrimary) return;
     e.preventDefault();
-    try { hold.setPointerCapture(e.pointerId); } catch { report('无法捕获按压，请重试',true); return; }
+    try { hold.setPointerCapture(e.pointerId); } catch { report(t('无法捕获按压，请重试'),true); return; }
     startJog(u.id,input,hold,e.pointerId,null);
   };
   hold.onlostpointercapture = e => { if (jog?.pointer === e.pointerId) endJog(); };
@@ -825,7 +1118,7 @@ function speedControls(card,u) {
   };
   hold.onblur = () => { if (jog?.button === hold) endJog(); };
   hold.oncontextmenu = e => e.preventDefault();
-  card.append(range,row,el('p','hint','正负值控制方向。设定速度不会启动电机，按住运行，松手即停。'));
+  card.append(range,row,el('p','hint',t('正负值控制方向。设定速度不会启动电机，按住运行，松手即停。')));
 }
 function unitCard(u) {
   const card = el('article','unit'), top = el('div','flow'), label = el('label','check unit-id');
@@ -838,34 +1131,34 @@ function unitCard(u) {
   label.append(check,'ID ' + u.id); top.append(label); card.append(top);
   if (u.failed) {
     check.dataset.blocked = '1'; card.classList.add('failed');
-    top.append(el('span','badge error','未响应'),gate(btn('重读','refresh','sm soft end',() => run('正在读取…',task => refreshUnits(task,[u.id]))),'control'));
+    top.append(el('span','badge error',t('未响应')),gate(btn(t('重读'),'refresh','sm soft end',() => run(t('正在读取…'),task => refreshUnits(task,[u.id]))),'control'));
     return card;
   }
-  const mode = gate(modeSelect(u.mode,'舵机 ' + u.id + ' 模式'),'control'); mode.onchange = () => setMode(u,mode);
-  top.append(mode,gate(btn('改 ID','edit','quiet sm end',() => renameId(u.id)),'control'));
+  const mode = gate(modeSelect(u.mode,t('舵机 {id} 模式',{id:u.id})),'control'); mode.onchange = () => setMode(u,mode);
+  top.append(mode,gate(btn(t('改 ID'),'edit','quiet sm end',() => renameId(u.id)),'control'));
   const stats = el('div','stats flow');
   stats.append(stat('bolt',reading(u.vin,' V',v => (v/1000).toFixed(2))),stat('temp',reading(u.temp,' ℃')),
-    stat('',(u.mode === 1 ? '回读速度设定 ' : '实测位置 ') + reading(u.mode === 1 ? u.speed : u.position,'')));
+    stat('',(u.mode === 1 ? t('回读速度设定 ') : t('实测位置 ')) + reading(u.mode === 1 ? u.speed : u.position,'')));
   const locks = el('div','actions sm');
   const known = typeof u.locked === 'boolean' || u.locked === 1 || u.locked === 0;
-  locks.append(el('span','badge ' + (known && u.locked ? 'real' : ''),known ? (u.locked ? '已锁定' : '已解锁') : '锁定状态未知'));
+  locks.append(el('span','badge ' + (known && u.locked ? 'real' : ''),known ? (u.locked ? t('已锁定') : t('已解锁')) : t('锁定状态未知')));
   for (const lock of [true,false]) {
-    if (!known || !!u.locked !== lock) locks.append(gate(btn(lock ? '锁定' : '解锁',lock ? 'lock' : 'unlock','soft',() => toggleLocks([u.id],lock)),'control'));
+    if (!known || !!u.locked !== lock) locks.append(gate(btn(lock ? t('锁定') : t('解锁'),lock ? 'lock' : 'unlock','soft',() => toggleLocks([u.id],lock)),'control'));
   }
   card.append(stats,locks);
   if (u.mode === 0) positionControls(card,u);
   else if (u.mode === 1) speedControls(card,u);
-  else card.append(el('p','hint','模式未知，请刷新读数或选择模式后再操作。'));
+  else card.append(el('p','hint',t('模式未知，请刷新读数或选择模式后再操作。')));
   return card;
 }
 function renderServos() {
   const box = $('servos'), oldScroll = box.scrollTop;
-  $('servoCount').textContent = units.filter(u => !u.failed).length + ' 台';
+  $('servoCount').textContent = t('{n} 台',{n:units.filter(u => !u.failed).length});
   $('batch').hidden = $('controlHint').hidden = !units.length;
   if (units.length) box.replaceChildren(...units.map(unitCard));
-  else if (!online) empty(box,'plug',serviceError ? '控制服务未连接' : '正在读取状态',serviceError ? '可在动作页编辑本地草稿。' : '连接后可扫描舵机。');
-  else if (!connected()) empty(box,'plug','尚未连接设备',statusData.platform === 'py' ? '请选择串口或模拟器，然后连接。' : '请检查板载总线和设备连接。');
-  else empty(box,'scan',scanned ? '未发现舵机' : '等待扫描',scanned ? '请检查扫描范围、舵机供电及接线。' : (statusData.simulated ? '模拟环境已就绪，扫描可查看模拟舵机。' : '真机已连接，选择 ID 范围后开始扫描。'));
+  else if (!online) empty(box,'plug',serviceError ? t('控制服务未连接') : t('正在读取状态'),serviceError ? t('可在动作页编辑本地草稿。') : t('连接后可扫描舵机。'));
+  else if (!connected()) empty(box,'plug',t('尚未连接设备'),statusData.platform === 'py' ? t('请选择串口或模拟器，然后连接。') : t('请检查板载总线和设备连接。'));
+  else empty(box,'scan',scanned ? t('未发现舵机') : t('等待扫描'),scanned ? t('请检查扫描范围、舵机供电及接线。') : (statusData.simulated ? t('模拟环境已就绪，扫描可查看模拟舵机。') : t('真机已连接，选择 ID 范围后开始扫描。')));
   box.scrollTop = oldScroll; updateControls();
 }
 
@@ -874,12 +1167,12 @@ let jogSeq = 0;
 function startJog(id,input,button,pointer,key) {
   if (busy() || !connected() || running() || document.hidden) return;
   let speed;
-  try { speed = numberOf(input,'速度'); if (!speed) fail('请先设定非零速度'); }
-  catch (error) { report(error.message,true); return; }
+  try { speed = numberOf(input,t('速度')); if (!speed) fail(t('请先设定非零速度')); }
+  catch (error) { report(errorText(error),true); return; }
   invalidatePoll(); $('toast').hidden = true;
   const token = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
   const session = {id,speed,button,pointer,key,token,control_id:statusData.control_id}; jog = session;
-  button.classList.add('held'); caption(button,'hand','松手停止');
+  button.classList.add('held'); caption(button,'hand',t('松手停止'));
   progressState(); updateControls();
   let lastBeat = performance.now();
   function beat() {
@@ -889,7 +1182,7 @@ function startJog(id,input,button,pointer,key) {
     lastBeat = now;
     api('jog',{id,speed,token,seq:++jogSeq,control_id:session.control_id},{timeout:800}).catch(error => {
       if (jog !== session) return;
-      endJog(); report('点动已中断，' + error.message,true);
+      endJog(); report(t('点动已中断，') + errorText(error),true);
     });
   }
   beat(); session.timer = setInterval(beat,250);
@@ -898,13 +1191,13 @@ function endJog() {
   const session = jog;
   if (!session) return ending;
   jog = null; clearInterval(session.timer);
-  if (!stopping) busyLabel('正在结束点动…');
-  session.button.classList.remove('held'); caption(session.button,'hand','按住点动');
+  if (!stopping) busyLabel(t('正在结束点动…'));
+  session.button.classList.remove('held'); caption(session.button,'hand',t('按住点动'));
   const token = session.token;
   ending = api('jog_end',{token,seq:++jogSeq},{keepalive:true,timeout:3000}).catch(async error => {
     if (stopping) return;
-    try { await api('stop',{},{keepalive:true,timeout:4000}); report('点动结束未确认，已执行全局停止',true); }
-    catch { report('无法确认停止，请检查设备。' + error.message,true); }
+    try { await api('stop',{},{keepalive:true,timeout:4000}); report(t('点动结束未确认，已执行全局停止'),true); }
+    catch { report(t('无法确认停止，请检查设备。') + errorText(error),true); }
   }).finally(() => {
     ending = null; progressState(); updateControls();
     if (!stopping) { busyLabel(''); schedulePoll(0); }
@@ -915,12 +1208,12 @@ async function stopAll() {
   if (stopping) return;
   stopping = true; invalidatePoll(); cancelLive(); live.motionUntil.clear(); closeDialog();
   if (job) { job.cancelled = true; job.controller?.abort(); job = null; }
-  endJog(); busyLabel('正在全局停止…'); updateControls();
+  endJog(); busyLabel(t('正在全局停止…')); updateControls();
   try {
     const result = await api('stop',{},{keepalive:true,timeout:5000});
     if (statusData) { statusData.state = 'stopped'; statusData.control_id = result.control_id; }
-    report('已发送全局停止，等待设备状态更新');
-  } catch (error) { report('无法确认停止，请立即检查设备。' + error.message,true); }
+    report(t('已发送全局停止，等待设备状态更新'));
+  } catch (error) { report(t('无法确认停止，请立即检查设备。') + errorText(error),true); }
   finally { stopping = false; busyLabel(''); progressState(); updateControls(); schedulePoll(0); }
 }
 $('stop').onclick = $('dialogStop').onclick = stopAll;
@@ -938,33 +1231,33 @@ document.addEventListener('visibilitychange',() => {
 });
 // 对实时录制、编辑和导入的动作使用同一套校验，旧位置帧允许省略模式和停留时间。
 function normalizeAction(raw, n = 1) {
-  const frame = '第 ' + n + ' 帧';
-  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.servos) || !raw.servos.length) fail(frame + ' 需要至少一台舵机');
-  const delay = integer(raw.delay,0,30000,frame + ' 动作时间');
-  const hold_ms = integer(raw.hold_ms === undefined ? 0 : raw.hold_ms,0,60000,frame + ' 停留时间');
+  const frame = t('第 {n} 帧',{n});
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.servos) || !raw.servos.length) fail(t('{frame} 需要至少一台舵机',{frame}));
+  const delay = integer(raw.delay,0,30000,t('{frame} 动作时间',{frame}));
+  const hold_ms = integer(raw.hold_ms === undefined ? 0 : raw.hold_ms,0,60000,t('{frame} 停留时间',{frame}));
   const ids = new Set();
   const servos = raw.servos.map((s,i) => {
-    if (!s || typeof s !== 'object') fail(frame + ' 的第 ' + (i+1) + ' 项舵机数据有误');
-    const id = integer(s.id,0,253,frame + ' 舵机 ID');
-    if (ids.has(id)) fail(frame + ' 的舵机 ID ' + id + ' 重复');
+    if (!s || typeof s !== 'object') fail(t('{frame} 的第 {i} 项舵机数据有误',{frame,i:i+1}));
+    const id = integer(s.id,0,253,t('{frame} 舵机 ID',{frame}));
+    if (ids.has(id)) fail(t('{frame} 的舵机 ID {id} 重复',{frame,id}));
     ids.add(id);
-    const prefix = frame + ' 舵机 ' + id;
-    const mode = integer(s.mode === undefined ? 0 : s.mode,0,1,prefix + ' 模式');
+    const prefix = t('{frame} 舵机 {id}',{frame,id});
+    const mode = integer(s.mode === undefined ? 0 : s.mode,0,1,t('{prefix} 模式',{prefix}));
     if (mode === 1) {
-      if ('position' in s) fail(prefix + ' 的速度模式不能包含位置');
-      const speed = integer(s.speed,-1000,1000,prefix + ' 速度');
-      if (speed && !delay) fail(prefix + ' 非零速度需要运行时间');
+      if ('position' in s) fail(t('{prefix} 的速度模式不能包含位置',{prefix}));
+      const speed = integer(s.speed,-1000,1000,t('{prefix} 速度',{prefix}));
+      if (speed && !delay) fail(t('{prefix} 非零速度需要运行时间',{prefix}));
       return {id,mode,speed};
     }
-    return {id,mode,position:integer(s.position,0,1000,prefix + ' 位置')};
+    return {id,mode,position:integer(s.position,0,1000,t('{prefix} 位置',{prefix}))};
   });
   const action = {delay,hold_ms,servos};
-  if (utf8.encode(JSON.stringify(action)).length > 4096) fail(frame + ' 超过 4096 字节，请减少单帧舵机数');
+  if (utf8.encode(JSON.stringify(action)).length > 4096) fail(t('{frame} 超过 4096 字节，请减少单帧舵机数',{frame}));
   return action;
 }
 function normalizeSequence(data) {
   const actions = Array.isArray(data) ? data : data?.actions;
-  if (!Array.isArray(actions) || !actions.length) fail('动作文件需要包含非空的动作数组');
+  if (!Array.isArray(actions) || !actions.length) fail(t('动作文件需要包含非空的动作数组'));
   return actions.map((action,i) => normalizeAction(action,i+1));
 }
 function encodeActions(actions) {
@@ -974,34 +1267,45 @@ function encodeActions(actions) {
   return utf8.encode(JSON.stringify({metadata,actions}));
 }
 function sizeText(bytes) {
-  if (!Number.isFinite(bytes)) return '未知';
-  return bytes >= 1048576 ? (bytes/1048576).toFixed(2) + ' MB' : bytes >= 1024 ? (bytes/1024).toFixed(1) + ' KB' : bytes + ' 字节';
+  if (!Number.isFinite(bytes)) return t('未知');
+  return bytes >= 1048576 ? (bytes/1048576).toFixed(2) + ' MB' : bytes >= 1024 ? (bytes/1024).toFixed(1) + ' KB' : bytes + ' ' + t('字节');
 }
 function limitBytes() { return Number.isSafeInteger(statusData?.max_bytes) && statusData.max_bytes > 0 ? statusData.max_bytes : LOCAL_LIMIT; }
 function checkSize(bytes) {
-  if (!bytes) fail('文件为空');
-  if (bytes > limitBytes()) fail('文件大小为 ' + sizeText(bytes) + '，超过上限 ' + sizeText(limitBytes()));
+  if (!bytes) fail(t('文件为空'));
+  if (bytes > limitBytes()) fail(t('文件大小为 {size}，超过上限 {limit}',{size:sizeText(bytes),limit:sizeText(limitBytes())}));
 }
 async function parseFile(blob) {
   checkSize(blob.size);
   let data;
   try { data = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await blob.arrayBuffer())); }
-  catch { fail('无法解析文件，请选择 UTF-8 编码的有效 JSON'); }
+  catch { fail(t('无法解析文件，请选择 UTF-8 编码的有效 JSON')); }
   const actions = normalizeSequence(data); checkSize(encodeActions(actions).byteLength); return actions;
 }
 function filename(input) {
   const stem = input.trim().replace(/\.json$/i,'').trim();
-  if (!/^[一-鿿A-Za-z0-9 _+()（）—，、-]+$/.test(stem) || /^(con|aux|prn|nul|com\d|lpt\d)$/i.test(stem) || utf8.encode(stem+'.json').length > 96) fail('请使用中文、字母、数字、空格或常用连接符，文件名含扩展名限 96 字节');
+  if (!/^[一-鿿A-Za-z0-9 _+()（）—，、-]+$/.test(stem) || /^(con|aux|prn|nul|com\d|lpt\d)$/i.test(stem) || utf8.encode(stem+'.json').length > 96) fail(t('请使用中文、字母、数字、空格或常用连接符，文件名含扩展名限 96 字节'));
   return stem + '.json';
+}
+let localNoteState = '';
+function renderLocalNote() {
+  const node = $('localNote'); node.classList.remove('bad');
+  if (localNoteState === 'restored') node.textContent = t('已恢复本地草稿。未向设备发送动作。');
+  else if (localNoteState === 'restoreError') node.textContent = t('无法恢复本地缓存，可导入已有的 JSON 文件。');
+  else if (localNoteState === 'storageError') { node.textContent = t('浏览器无法缓存当前草稿，离开前请导出或保存。'); node.classList.add('bad'); }
+  else if (!frames.length) node.textContent = t('在浏览器中编辑，保存后可在设备文件中播放。');
+  else {
+    const parts = [t('草稿保留在本浏览器。'),dirty ? t('尚未保存到设备。') : t('刷新页面不会自动执行动作。')];
+    node.textContent = parts.join(lang === 'zh' ? '' : ' ');
+  }
 }
 function remember() {
   try {
     if (frames.length) localStorage.setItem(DRAFT_KEY,JSON.stringify({name:$('draftName').value,actions:frames,index,dirty}));
     else localStorage.removeItem(DRAFT_KEY);
-    $('localNote').textContent = frames.length ? '草稿保留在本浏览器。' + (dirty ? '尚未保存到设备。' : '刷新页面不会自动执行动作。') : '在浏览器中编辑，保存后可在设备文件中播放。';
-    $('localNote').classList.remove('bad');
+    localNoteState = ''; renderLocalNote();
   } catch {
-    $('localNote').textContent = '浏览器无法缓存当前草稿，离开前请导出或保存。'; $('localNote').classList.add('bad');
+    localNoteState = 'storageError'; renderLocalNote();
   }
 }
 function restoreDraft() {
@@ -1009,16 +1313,19 @@ function restoreDraft() {
     const value = localStorage.getItem(DRAFT_KEY);
     if (value) {
       const data = JSON.parse(value); frames = normalizeSequence(data);
-      $('draftName').value = typeof data.name === 'string' ? data.name : '我的动作';
+      const unnamed = typeof data.name !== 'string' || data.name === DEFAULT_DRAFT.zh || data.name === DEFAULT_DRAFT.en;
+      draftNameDefault = unnamed;
+      $('draftName').value = unnamed ? t('我的动作') : data.name;
       index = Number.isInteger(data.index) && frames[data.index] ? data.index : 0; dirty = !!data.dirty;
-      page = Math.floor(index/PAGE_SIZE); $('localNote').textContent = '已恢复本地草稿。未向设备发送动作。';
+      page = Math.floor(index/PAGE_SIZE); localNoteState = 'restored';
     }
-  } catch { $('localNote').textContent = '无法恢复本地缓存，可导入已有的 JSON 文件。'; }
+  } catch { localNoteState = 'restoreError'; }
+  renderLocalNote();
 }
 function draftInfo() {
-  $('frameCount').textContent = frames.length + ' 帧';
-  $('draftTitle').textContent = '本地草稿' + (dirty && frames.length ? ' · 未保存' : '');
-  $('draftInfo').textContent = frames.length ? '已选第 ' + (index+1) + ' 帧' : '';
+  $('frameCount').textContent = t('{n} 帧',{n:frames.length});
+  $('draftTitle').textContent = t('本地草稿') + (dirty && frames.length ? t(' · 未保存') : '');
+  $('draftInfo').textContent = frames.length ? t('已选第 {n} 帧',{n:index+1}) : '';
   $('clear').hidden = !frames.length;
 }
 function selectFrame(i) {
@@ -1032,21 +1339,21 @@ function selectFrame(i) {
 function renderFrames(reveal = false) {
   const box = $('frames'); draftInfo(); $('frameTools').hidden = !frames.length;
   const pages = Math.ceil(frames.length/PAGE_SIZE);
-  $('pager').hidden = pages <= 1; $('pageLabel').textContent = (page+1) + ' / ' + pages + ' 页';
+  $('pager').hidden = pages <= 1; $('pageLabel').textContent = t('{page} / {pages} 页',{page:page+1,pages});
   if (!frames.length) {
-    empty(box,'frames','草稿中还没有动作','录制姿态、新建一帧，或导入动作文件。');
+    empty(box,'frames',t('草稿中还没有动作'),t('录制姿态、新建一帧，或导入动作文件。'));
   } else {
     const rows = document.createDocumentFragment();
     for (let i = page*PAGE_SIZE; i < Math.min((page+1)*PAGE_SIZE,frames.length); ++i) {
       const action = frames[i], row = el('div','frame'); row.dataset.frame = i;
       const pick = gate(btn('','','pick',() => selectFrame(i)),'idle');
       const info = el('span','grow');
-      info.append(el('span','',action.servos.length + ' 台 · ' + action.delay + ' 毫秒'),el('span','hint','停留 ' + action.hold_ms + ' 毫秒'));
-      const summary = action.servos.slice(0,3).map(s => 'ID ' + s.id + (s.mode === 1 ? ' 速度 ' + s.speed : ' 位置 ' + s.position)).join('，');
+      info.append(el('span','',t('{n} 台 · {ms} 毫秒',{n:action.servos.length,ms:action.delay})),el('span','hint',t('停留 {ms} 毫秒',{ms:action.hold_ms})));
+      const summary = action.servos.slice(0,3).map(s => 'ID ' + s.id + (s.mode === 1 ? t(' 速度 {v}',{v:s.speed}) : t(' 位置 {v}',{v:s.position}))).join(lang === 'zh' ? '，' : ', ');
       info.append(el('span','hint clip',summary + (action.servos.length > 3 ? '…' : '')));
       pick.append(el('span','ordinal',String(i+1).padStart(2,'0')),info);
       row.classList.toggle('selected',i === index); pick.setAttribute('aria-pressed',String(i === index));
-      const preview = gate(btn('试播','play','sm soft',() => { selectFrame(i); play('single',i); },'试播第 ' + (i+1) + ' 帧'),'control');
+      const preview = gate(btn(t('试播'),'play','sm soft',() => { selectFrame(i); play('single',i); },t('试播第 {n} 帧',{n:i+1})),'control');
       row.append(pick,preview); rows.append(row);
     }
     box.replaceChildren(rows);
@@ -1065,34 +1372,34 @@ function changed(i, modified = true) {
   index = Math.min(i,frames.length-1); page = Math.max(0,Math.floor(index/PAGE_SIZE)); dirty = modified && !!frames.length;
   renderFrames(true); remember();
 }
-$('draftName').oninput = () => { dirty = !!frames.length; draftInfo(); remember(); };
+$('draftName').oninput = () => { draftNameDefault = false; dirty = !!frames.length; draftInfo(); remember(); };
 for (const [key, step] of [['prevPage',-1],['nextPage',1]]) $(key).onclick = () => {
   page += step; index = page * PAGE_SIZE; renderFrames(); $('frames').scrollTop = 0;
 };
 function capture(kind) {
-  run('正在采集实时姿态…',async task => {
-    const delay = numberOf($('delay'),'动作时间'), hold_ms = numberOf($('hold'),'停留时间');
+  run(t('正在采集实时姿态…'),async task => {
+    const delay = numberOf($('delay'),t('动作时间')), hold_ms = numberOf($('hold'),t('停留时间'));
     const chosen = units.filter(u => selected.has(u.id));
     const unlocked = chosen.filter(u => u.locked !== true).map(u => u.id);
-    if (unlocked.length) fail('请先锁定所选舵机再录制。未锁定：' + unlocked.join('、'));
+    if (unlocked.length) fail(t('请先锁定所选舵机再录制。未锁定：') + unlocked.join(lang === 'zh' ? '、' : ', '));
     const servos = chosen.map(u => {
-      if (u.failed || u.mode === null) fail('请先确认舵机 ' + u.id + ' 的模式');
+      if (u.failed || u.mode === null) fail(t('请先确认舵机 {id} 的模式',{id:u.id}));
       if (u.mode === 0) return {id:u.id,mode:0};
       const value = u.speedGoal === '' ? NaN : Number(u.speedGoal);
-      return {id:u.id,mode:1,speed:integer(value,-1000,1000,'舵机 ' + u.id + ' 速度')};
+      return {id:u.id,mode:1,speed:integer(value,-1000,1000,t('舵机 {id} 速度',{id:u.id}))};
     });
-    if (!servos.length) fail('请先选择舵机');
+    if (!servos.length) fail(t('请先选择舵机'));
     const at = kind === 'append' ? frames.length : index;
-    if (kind === 'overwrite' && !await confirmChange('覆盖第 ' + (at+1) + ' 帧','将用实时姿态和当前录制时间替换这一帧。','确认覆盖')) return;
+    if (kind === 'overwrite' && !await confirmChange(t('覆盖第 {n} 帧',{n:at+1}),t('将用实时姿态和当前录制时间替换这一帧。'),t('确认覆盖'))) return;
     const settle = Math.max(0,...servos.map(s => (live.motionUntil.get(s.id) || 0) - performance.now()));
     if (settle > 0) {
-      task.progress('等待舵机移动到位后采集实际姿态…');
+      task.progress(t('等待舵机移动到位后采集实际姿态…'));
       await waitForMotion(task,settle);
-      task.progress('正在读取实际位置…');
+      task.progress(t('正在读取实际位置…'));
     }
     const data = await task.call('capture',{delay,hold_ms,servos});
     const action = normalizeAction(data.action,at+1);
-    if (action.servos.length !== servos.length || !servos.every(s => action.servos.some(v => v.id === s.id && v.mode === s.mode))) fail('未完整采集选中舵机，草稿保持不变');
+    if (action.servos.length !== servos.length || !servos.every(s => action.servos.some(v => v.id === s.id && v.mode === s.mode))) fail(t('未完整采集选中舵机，草稿保持不变'));
     for (const item of action.servos) {
       const unit = units.find(u => u.id === item.id);
       if (item.mode === 0 && unit) {
@@ -1102,37 +1409,37 @@ function capture(kind) {
     }
     renderServos();
     frames.splice(at,kind === 'overwrite' ? 1 : 0,action); changed(at);
-    report('已录制到本地草稿第 ' + (at+1) + ' 帧');
+    report(t('已录制到本地草稿第 {n} 帧',{n:at+1}));
   },{flushLive:true});
 }
 $('capture').onclick = () => capture('append'); $('insert').onclick = () => capture('insert'); $('overwrite').onclick = () => capture('overwrite');
 function editFrame(create) {
-  run(create ? '正在新建帧' : '正在编辑帧',async task => {
+  run(create ? t('正在新建帧') : t('正在编辑帧'),async task => {
     const at = create ? frames.length : index, action = create ? null : frames[at];
-    const delay = numeric(action?.delay ?? $('delay').value,0,30000,'动作时间');
-    const hold = numeric(action?.hold_ms ?? $('hold').value,0,60000,'停留时间');
-    const timing = el('div','pair'); timing.append(field('动作时间（毫秒）',delay),field('到位停留（毫秒）',hold));
-    const rows = el('div','stack'), add = btn('添加舵机','add','soft',() => addRow());
+    const delay = numeric(action?.delay ?? $('delay').value,0,30000,t('动作时间'));
+    const hold = numeric(action?.hold_ms ?? $('hold').value,0,60000,t('停留时间'));
+    const timing = el('div','pair'); timing.append(field(t('动作时间（毫秒）'),delay),field(t('到位停留（毫秒）'),hold));
+    const rows = el('div','stack'), add = btn(t('添加舵机'),'add','soft',() => addRow());
     function addRow(s) {
       const used = new Set([...rows.querySelectorAll('[data-id]')].map(input => input.valueAsNumber));
       let nextId = 1; while (used.has(nextId) && nextId <= 253) nextId++;
       if (nextId > 253) nextId = 0;
-      if (!s && used.has(nextId)) { $('dialogError').textContent = '没有空闲 ID'; $('dialogError').hidden = false; return; }
-      const row = el('div','editor-line'), id = numeric(s?.id ?? nextId,0,253,'舵机 ID'); id.dataset.id = '';
-      const mode = modeSelect(s?.mode ?? 0,'帧内模式');
+      if (!s && used.has(nextId)) { $('dialogError').textContent = t('没有空闲 ID'); $('dialogError').hidden = false; return; }
+      const row = el('div','editor-line'), id = numeric(s?.id ?? nextId,0,253,t('舵机 ID')); id.dataset.id = '';
+      const mode = modeSelect(s?.mode ?? 0,t('帧内模式'));
       const value = el('div');
       function updateValue(initial) {
-        const speed = mode.value === '1', label = speed ? '速度' : '位置';
+        const speed = mode.value === '1', label = speed ? t('速度') : t('位置');
         const input = numeric(initial ?? (speed ? 0 : 500),speed ? -1000 : 0,1000,label);
         value.replaceChildren(field(label,input));
       }
       updateValue(s?.mode === 1 ? s.speed : s?.position); mode.onchange = () => updateValue();
-      const remove = btn('','close','danger icon',() => row.remove(),'移除此舵机');
-      row.append(field('ID',id),field('模式',mode),value,remove); rows.append(row);
+      const remove = btn('','close','danger icon',() => row.remove(),t('移除此舵机'));
+      row.append(field('ID',id),field(t('模式'),mode),value,remove); rows.append(row);
       if (!s && $('modal').open) { id.focus(); id.select(); }
     }
     if (action) action.servos.forEach(addRow); else addRow();
-    const data = await ask(create ? '新建动作帧' : '编辑第 ' + (at+1) + ' 帧',[timing,el('p','hint','位置范围 0 至 1000，速度范围 −1000 至 1000。编辑不会驱动舵机。'),rows,add],create ? '添加到末尾' : '应用修改',() => {
+    const data = await ask(create ? t('新建动作帧') : t('编辑第 {n} 帧',{n:at+1}),[timing,el('p','hint',t('位置范围 0 至 1000，速度范围 −1000 至 1000。编辑不会驱动舵机。')),rows,add],create ? t('添加到末尾') : t('应用修改'),() => {
       const servos = [...rows.children].map(row => {
         const [id, value] = row.querySelectorAll('input'); const mode = Number(row.querySelector('select').value);
         return {id:id.valueAsNumber,mode,[mode === 1 ? 'speed' : 'position']:value.valueAsNumber};
@@ -1149,19 +1456,19 @@ for (const [key,step] of [['up',-1],['down',1]]) $(key).onclick = () => {
   [frames[index],frames[target]] = [frames[target],frames[index]]; changed(target);
 };
 $('copy').onclick = () => { frames.splice(index+1,0,normalizeAction(frames[index])); changed(index+1); };
-bind('remove','正在删除动作帧',async () => {
-  if (await confirmChange('删除第 ' + (index+1) + ' 帧','将从本地草稿移除这一帧。','删除')) { frames.splice(index,1); changed(index); }
+bind('remove',t('正在删除动作帧'),async () => {
+  if (await confirmChange(t('删除第 {n} 帧',{n:index+1}),t('将从本地草稿移除这一帧。'),t('删除'))) { frames.splice(index,1); changed(index); }
 });
-bind('clear','正在清空草稿',async () => {
-  if (await confirmChange('清空本地草稿','当前草稿共有 ' + frames.length + ' 帧。清空后，设备中的文件仍会保留。','清空')) {
-    frames = []; $('draftName').value = '我的动作'; changed(-1);
+bind('clear',t('正在清空草稿'),async () => {
+  if (await confirmChange(t('清空本地草稿'),t('当前草稿共有 {n} 帧。清空后，设备中的文件仍会保留。',{n:frames.length}),t('清空'))) {
+    frames = []; $('draftName').value = t('我的动作'); draftNameDefault = true; changed(-1);
   }
 });
 // 文件名只在进入查询字符串时编码。JSON 字段保留原始中文文件名。
 async function refreshFiles(task) {
   try {
     const data = await task.call('files',undefined,{timeout:90000});
-    if (!Array.isArray(data?.files) || !data.files.every(f => typeof f === 'string')) fail('设备文件列表格式有误');
+    if (!Array.isArray(data?.files) || !data.files.every(f => typeof f === 'string')) fail(t('设备文件列表格式有误'));
     files = [...new Set(data.files)]; filesError = '';
   } catch (error) {
     if (!task.cancelled) { files = null; filesError = error.message; }
@@ -1169,18 +1476,19 @@ async function refreshFiles(task) {
   } finally { if (!task.cancelled) renderFiles(); }
 }
 function renderFiles() {
-  const box = $('files'); $('fileCount').textContent = online && files ? files.length + ' 个' : '—';
-  if (!online) empty(box,'folder','设备文件暂不可用','连接控制服务后即可管理设备文件。');
-  else if (!files) empty(box,'folder',filesError ? '文件列表获取失败' : '等待读取文件',filesError || '可点击刷新列表重新获取。');
-  else if (!files.length) empty(box,'folder','设备中还没有动作文件','保存本地草稿或上传 JSON 文件。');
+  const box = $('files'); $('fileCount').textContent = online && files ? t('{n} 个',{n:files.length}) : '—';
+  if (!online) empty(box,'folder',t('设备文件暂不可用'),t('连接控制服务后即可管理设备文件。'));
+  else if (!files) empty(box,'folder',filesError ? t('文件列表获取失败') : t('等待读取文件'),filesError ? trError(filesError) : t('可点击刷新列表重新获取。'));
+  else if (!files.length) empty(box,'folder',t('设备中还没有动作文件'),t('保存本地草稿或上传 JSON 文件。'));
   else {
     const fragment = document.createDocumentFragment();
     for (const name of files) {
       const row = el('div','entry'), title = el('div','row grow');
       title.append(icon('file'),el('strong','wrap',name));
       const actions = el('div','actions sm');
-      for (const [label,style,handler] of [['打开','soft',openFile],['播放','',n => play('file',n)],['下载','soft',downloadFile],['改名','soft',renameFile],['删除','danger',deleteFile]]) {
-        actions.append(gate(btn(label,'',style,() => handler(name),label + ' ' + name),label === '播放' ? 'control' : 'free'));
+      for (const [key,style,handler] of [['打开','soft',openFile],['播放','',n => play('file',n)],['下载','soft',downloadFile],['改名','soft',renameFile],['删除','danger',deleteFile]]) {
+        const label = t(key);
+        actions.append(gate(btn(label,'',style,() => handler(name),label + ' ' + name),key === '播放' ? 'control' : 'free'));
       }
       row.append(title,actions); fragment.append(row);
     }
@@ -1188,50 +1496,50 @@ function renderFiles() {
   }
   updateControls();
 }
-bind('refreshFiles','正在读取文件列表…',refreshFiles);
+bind('refreshFiles',t('正在读取文件列表…'),refreshFiles);
 function downloadPath(name) { return 'download?name=' + encodeURIComponent(name); }
 function saveBlob(blob, name) {
   const url = URL.createObjectURL(blob), link = el('a'); link.href = url; link.download = name; link.hidden = true;
   document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url),30000);
 }
 function downloadFile(name) {
-  run('正在下载文件…',async task => {
+  run(t('正在下载文件…'),async task => {
     const blob = await task.call(downloadPath(name),undefined,{blob:true,timeout:60000});
     task.check(); saveBlob(blob,name);
   });
 }
 async function replaceDraft(task, name, actions, fromDevice) {
-  if (frames.length && !await confirmChange('替换本地草稿','将用“' + name + '”的 ' + actions.length + ' 帧替换当前 ' + frames.length + ' 帧。未导出或保存的修改将丢失。','替换草稿')) return;
-  task.check(); frames = actions; $('draftName').value = name.replace(/\.json$/i,'');
+  if (frames.length && !await confirmChange(t('替换本地草稿'),t('将用“{name}”的 {loaded} 帧替换当前 {current} 帧。未导出或保存的修改将丢失。',{name,loaded:actions.length,current:frames.length}),t('替换草稿'))) return;
+  task.check(); frames = actions; $('draftName').value = name.replace(/\.json$/i,''); draftNameDefault = false;
   changed(0,!fromDevice); view('actions'); $('frames').scrollTop = 0;
-  report('已载入 ' + actions.length + ' 帧，未执行动作');
+  report(t('已载入 {n} 帧，未执行动作',{n:actions.length}));
 }
 function openFile(name) {
-  run('正在打开设备文件…',async task => {
+  run(t('正在打开设备文件…'),async task => {
     const blob = await task.call(downloadPath(name),undefined,{blob:true,timeout:60000});
     const actions = await parseFile(blob); task.check(); await replaceDraft(task,name,actions,true);
   });
 }
 function renameFile(name) {
-  run('正在重命名文件',async task => {
+  run(t('正在重命名文件'),async task => {
     const input = el('input'); input.type = 'text'; input.autocomplete = 'off'; input.value = name.replace(/\.json$/i,'');
-    const new_name = await ask('重命名设备文件',[el('p','hint wrap','当前文件为“' + name + '”'),field('新名称（自动补全 .json）',input)],'重命名',() => {
+    const new_name = await ask(t('重命名设备文件'),[el('p','hint wrap',t('当前文件为“{name}”',{name})),field(t('新名称（自动补全 .json）'),input)],t('重命名'),() => {
       const value = filename(input.value);
-      if (files.includes(value)) fail(value === name ? '请修改文件名' : '已有同名文件');
+      if (files.includes(value)) fail(value === name ? t('请修改文件名') : t('已有同名文件'));
       return value;
     });
     if (!new_name) return;
     await task.call('rename',{name,new_name});
-    if (!dirty && $('draftName').value.replace(/\.json$/i,'') === name.replace(/\.json$/i,'')) { $('draftName').value = new_name.replace(/\.json$/i,''); remember(); }
-    await refreshFiles(task); report('文件已重命名');
+    if (!dirty && $('draftName').value.replace(/\.json$/i,'') === name.replace(/\.json$/i,'')) { $('draftName').value = new_name.replace(/\.json$/i,''); draftNameDefault = false; remember(); }
+    await refreshFiles(task); report(t('文件已重命名'));
   });
 }
 function deleteFile(name) {
-  run('正在删除设备文件',async task => {
-    if (!await confirmChange('删除设备文件','将永久删除设备上的“' + name + '”。本地草稿会保留。','确认删除')) return;
+  run(t('正在删除设备文件'),async task => {
+    if (!await confirmChange(t('删除设备文件'),t('将永久删除设备上的“{name}”。本地草稿会保留。',{name}),t('确认删除'))) return;
     await task.call('delete',{name});
     if (frames.length && $('draftName').value.replace(/\.json$/i,'') === name.replace(/\.json$/i,'')) { dirty = true; draftInfo(); remember(); }
-    await refreshFiles(task); report('已删除设备文件');
+    await refreshFiles(task); report(t('已删除设备文件'));
   });
 }
 // 临时草稿每次整段播放都重新上传。偏移量和大小均为 UTF-8 字节数。
@@ -1241,7 +1549,7 @@ async function validatedRequest(task, path, data) {
     if (task.cancelled || done) return;
     try {
       const s = await api('status',undefined,{timeout:2500});
-      if (!done && !task.cancelled && s.preparing) task.progress('已校验 ' + s.checked + ' 帧，点击停止可取消');
+      if (!done && !task.cancelled && s.preparing) task.progress(t('已校验 {n} 帧，点击停止可取消',{n:s.checked}));
     } catch {} // The original request determines the result.
     if (!done && !task.cancelled) timer = setTimeout(update,900);
   }
@@ -1253,26 +1561,26 @@ async function uploadSequence(task, name, actions) {
   const bytes = encodeActions(actions); checkSize(bytes.byteLength);
   if (name) {
     await refreshFiles(task);
-    if (files.includes(name) && !await confirmChange('覆盖同名文件','设备已有“' + name + '”，覆盖后无法还原旧文件。','确认覆盖')) return false;
+    if (files.includes(name) && !await confirmChange(t('覆盖同名文件'),t('设备已有“{name}”，覆盖后无法还原旧文件。',{name}),t('确认覆盖'))) return false;
   }
-  task.progress('正在准备上传 ' + sizeText(bytes.byteLength) + '…');
+  task.progress(t('正在准备上传 {size}…',{size:sizeText(bytes.byteLength)}));
   const {token} = await task.call('begin',{name,size:bytes.byteLength});
-  if (typeof token !== 'string' || !token) fail('控制服务未返回上传令牌');
+  if (typeof token !== 'string' || !token) fail(t('控制服务未返回上传令牌'));
   for (let offset = 0; offset < bytes.byteLength; offset += 4096) {
     const chunk = bytes.subarray(offset,offset+4096);
     await task.call('chunk?token=' + encodeURIComponent(token) + '&offset=' + offset,chunk,{timeout:30000});
-    task.progress('正在上传 ' + (name || '临时草稿') + ' · ' + Math.floor(100*(offset+chunk.byteLength)/bytes.byteLength) + '%');
+    task.progress(t('正在上传 {name} · {pct}%',{name:name || t('临时草稿'),pct:Math.floor(100*(offset+chunk.byteLength)/bytes.byteLength)}));
   }
-  task.progress('正在校验并挂载文件…');
+  task.progress(t('正在校验并挂载文件…'));
   await validatedRequest(task,'finish',{token}); task.check(); return token;
 }
-bind('save','正在保存草稿…',async task => {
+bind('save',t('正在保存草稿…'),async task => {
   const name = filename($('draftName').value);
   if (!await uploadSequence(task,name,frames)) return;
-  $('draftName').value = name.slice(0,-5); dirty = false; remember(); draftInfo();
-  await refreshFiles(task); report('已保存到设备 · ' + name);
+  $('draftName').value = name.slice(0,-5); draftNameDefault = false; dirty = false; remember(); draftInfo();
+  await refreshFiles(task); report(t('已保存到设备 · {name}',{name}));
 });
-bind('export','正在导出草稿…',() => {
+bind('export',t('正在导出草稿…'),() => {
   const name = filename($('draftName').value);
   saveBlob(new Blob([encodeActions(frames)],{type:'application/json;charset=utf-8'}),name);
 });
@@ -1280,13 +1588,13 @@ function chooseFile(upload) {
   const input = $('jsonFile'); input.value = '';
   input.onchange = () => {
     const file = input.files[0]; if (!file) return;
-    run('正在校验文件…',async task => {
-      if (!/\.json$/i.test(file.name)) fail('请选择扩展名为 .json 的动作文件');
+    run(t('正在校验文件…'),async task => {
+      if (!/\.json$/i.test(file.name)) fail(t('请选择扩展名为 .json 的动作文件'));
       const actions = await parseFile(file); task.check();
       if (!upload) { await replaceDraft(task,file.name,actions,false); return; }
-      if (!online || running()) fail('设备文件暂不可写，请稍后重试');
+      if (!online || running()) fail(t('设备文件暂不可写，请稍后重试'));
       const name = filename(file.name);
-      if (await uploadSequence(task,name,actions)) { await refreshFiles(task); report('已上传 ' + name + '，本地草稿未更改'); }
+      if (await uploadSequence(task,name,actions)) { await refreshFiles(task); report(t('已上传 {name}，本地草稿未更改',{name})); }
     });
   };
   input.click();
@@ -1294,15 +1602,15 @@ function chooseFile(upload) {
 $('import').onclick = () => chooseFile(false); $('upload').onclick = () => chooseFile(true);
 
 function play(kind, value) {
-  run('正在准备播放…',async task => {
+  run(t('正在准备播放…'),async task => {
     const single = kind === 'single', file = kind === 'file';
     let sync = statusData.sync === true && $('sync').checked;
-    let repeat = single ? 1 : numberOf($('repeat'),'播放次数');
+    let repeat = single ? 1 : numberOf($('repeat'),t('播放次数'));
     if (file) {
-      const times = numeric(repeat,1,99,'播放次数'), checkbox = el('input'); checkbox.type = 'checkbox'; checkbox.checked = sync;
-      const label = el('label','check'); label.append(checkbox,'同步执行'); label.hidden = statusData.sync !== true;
-      const device = statusData.simulated ? '模拟器' : '真机';
-      const result = await ask('播放设备文件',[el('p','wrap','即将在' + device + '播放“' + value + '”。'),field('播放次数（1 至 99）',times),label],'开始播放',() => ({repeat:numberOf(times,'播放次数'),sync:checkbox.checked}));
+      const times = numeric(repeat,1,99,t('播放次数')), checkbox = el('input'); checkbox.type = 'checkbox'; checkbox.checked = sync;
+      const label = el('label','check'); label.append(checkbox,t('同步执行')); label.hidden = statusData.sync !== true;
+      const device = statusData.simulated ? t('模拟器') : t('真机');
+      const result = await ask(t('播放设备文件'),[el('p','wrap',t('即将在{device}播放“{name}”。',{device,name:value})),field(t('播放次数（1 至 99）'),times),label],t('开始播放'),() => ({repeat:numberOf(times,t('播放次数')),sync:checkbox.checked}));
       if (!result) return;
       repeat = result.repeat; sync = result.sync; $('repeat').value = repeat; $('sync').checked = sync;
     }
@@ -1310,10 +1618,10 @@ function play(kind, value) {
     const body = single ? {action:frames[value]} : file ? {name:value,repeat} : {repeat};
     if (sync && statusData.sync === true) body.sync = true;
     if (kind === 'draft') body.token = await uploadSequence(task,'',frames);
-    task.check(); task.progress('正在启动播放…');
+    task.check(); task.progress(t('正在启动播放…'));
     await validatedRequest(task,'play',body);
     refreshAfterPlay = true;
-    playingSource = single ? '试播第 ' + (value+1) + ' 帧' : file ? '设备文件 · ' + value : '本地草稿';
+    playingSource = single ? t('试播第 {n} 帧',{n:value+1}) : file ? t('设备文件 · {name}',{name:value}) : t('本地草稿');
     playingFrames = kind === 'draft' ? frames : null;
     await readStatus(task);
   });
@@ -1321,12 +1629,13 @@ function play(kind, value) {
 $('playDraft').onclick = () => play('draft');
 $('pause').onclick = $('livePause').onclick = () => {
   const resume = statusData?.state === 'paused';
-  run(resume ? '正在继续…' : '正在暂停…',async task => {
+  run(resume ? t('正在继续…') : t('正在暂停…'),async task => {
     await task.call(resume ? 'resume' : 'pause',{}); await readStatus(task);
   });
 };
 restoreDraft(); renderFrames(); renderServos(); renderFiles(); paintStatus();
-if (location.protocol === 'file:') offline('正在本地编辑。设备控制和文件管理需通过控制服务打开此页面。');
+applyLanguage(lang, false);
+if (location.protocol === 'file:') offline(t('正在本地编辑。设备控制和文件管理需通过控制服务打开此页面。'));
 else poll();
 })();
 </script>

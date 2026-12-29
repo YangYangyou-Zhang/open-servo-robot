@@ -13,11 +13,21 @@ from action_core import Busy
 FRAME = {'delay': 100, 'servos': [{'id': 0, 'position': 123}]}
 
 
+class RecordingWire(SimUART):
+    def __init__(self, ids):
+        super().__init__(ids)
+        self.writes = []
+
+    def write(self, data):
+        self.writes.append(bytes(data))
+        return super().write(data)
+
+
 class Controllers(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.wire = SimUART([0, 1, 2])
+        self.wire = RecordingWire([0, 1, 2])
         # Use the production timeout. A 1 ms deadline can expire between two
         # consecutive integer ticks before the first simulated read.
         self.c = Controller('py', tmp.name, LX225BusServo(self.wire, 0), simulated=True)
@@ -167,6 +177,52 @@ class Controllers(unittest.TestCase):
         self.req('api/scan', {'start':0,'end':10})
         self.req('api/rename_id', {'id':254,'new_id':1,'confirm':True})
         self.assertEqual(list(self.wire.nodes), [1])
+
+    def test_capture_requires_torque_and_lock_uses_measured_target(self):
+        self.req('api/scan', {'start': 0, 'end': 2})
+        self.req('api/lock', {'ids': [0, 1], 'lock': False})
+        self.req('api/capture', {'servos': [{'id': 0, 'mode': 0}]}, code=400)
+        self.req('api/capture', {'servos': [{'id': 1, 'mode': 0}, {'id': 2, 'mode': 0}]}, code=400)
+        self.wire.nodes[0]['position'] = 712
+        self.wire.writes.clear()
+        result = self.req('api/lock', {'ids': [0], 'lock': True})
+        self.assertEqual(result['positions'], {0: 712})
+        self.assertTrue(result['success'])
+        commands = [frame for frame in self.wire.writes if frame[2] == 0 and frame[4] == 1]
+        self.assertEqual(len(commands), 2)
+        for frame in commands:
+            self.assertEqual((frame[5] + (frame[6] << 8), frame[7] + (frame[8] << 8)), (712, 0))
+        self.assertEqual(self.wire.nodes[0]['position'], 712)
+        captured = self.req('api/capture', {'servos': [{'id': 0, 'mode': 0}, {'id': 2, 'mode': 0}]})
+        self.assertEqual((captured['action']['servos'][0]['position'], captured['action']['servos'][1]['position']), (712, 500))
+        self.req('api/lock', {'ids': [0], 'lock': False})
+        self.req('api/capture', {'servos': [{'id': 0, 'mode': 0}]}, code=400)
+
+    def test_batch_position_preflight_and_delivery(self):
+        self.req('api/scan', {'start': 0, 'end': 2})
+        self.req('api/positions', {'servos': [{'id': 0, 'position': 700}, {'id': 1, 'position': 300}], 'delay': 100})
+        self.assertEqual((self.wire.nodes[0]['target'][1], self.wire.nodes[1]['target'][1]), (700, 300))
+        self.assertEqual(self.wire.nodes[0]['target'][3], 100)
+
+        self.req('api/mode', {'id': 1, 'mode': 1})
+        for row in self.wire.nodes.values():
+            row['target'] = None
+        self.req('api/positions', {'servos': [{'id': 0, 'position': 700}, {'id': 1, 'position': 300}], 'delay': 100}, code=400)
+        self.assertIsNone(self.wire.nodes[0]['target'])
+        self.req('api/lock', {'ids': [2], 'lock': False})
+        for bad in ({'servos': []}, {'servos': [{'id': 0, 'position': 700}, {'id': 0, 'position': 300}]},
+                    {'servos': [{'id': 0, 'position': 1001}]}, {'servos': [{'id': 0, 'position': 700}], 'delay': -1}):
+            self.req('api/positions', bad, code=400)
+        self.assertIsNone(self.wire.nodes[0]['target'])
+        # An unlocked position servo receives the requested target first, then
+        # torque is enabled and lock is confirmed in the same operation.
+        self.wire.nodes[2]['position'] = 510
+        result = self.req('api/positions', {'servos': [{'id': 0, 'position': 700}, {'id': 2, 'position': 300}], 'delay': 100})
+        self.assertEqual(result['moved'], [0, 2])
+        self.assertTrue(self.wire.nodes[2]['locked'])
+        self.assertEqual((self.wire.nodes[0]['target'][1], self.wire.nodes[2]['target'][1]), (700, 300))
+        self.assertEqual((self.wire.nodes[2]['target'][0], self.wire.nodes[2]['target'][3]), (510, 100))
+        self.assertEqual(self.wire.nodes[2]['armed'], None)
 
     def test_legacy_single_capture_and_bulk(self):
         self.req('scan_servos', {'start':0,'end':2}, 'GET')

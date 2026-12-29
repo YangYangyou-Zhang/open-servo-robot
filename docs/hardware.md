@@ -2,11 +2,13 @@
 
 [项目首页 / Home](../README.md) · [只读诊断 / Read-only diagnostics](../src/shared/readout.py) · [板卡配置 / Board configuration](board.md) · [验收记录 / Tests](TESTING.md)
 
-**首次接入实物前请先断开舵机电源。** 当前的运动测试使用模拟总线，真实 LX-225 仍需空载验证。<br>
-**Disconnect servo power before wiring.** Motion tests used a simulated bus. An unloaded bench test with a real LX-225 is still required.
+**首次接入实物前请先断开舵机电源。** 自动化运动测试使用模拟总线；ESP32-S3 搭配 LX-225 的实机流程已由用户手动验收通过，新接线仍建议先空载确认。<br>
+**Disconnect servo power before wiring.** Automated motion tests used a simulated bus; the ESP32-S3 with physical LX-225 servos passed the user’s manual hardware validation. An unloaded check is still recommended for new wiring.
 
 - **供电与接口。** 按 [LX-225 产品规格](https://www.hiwonder.com/products/lx-225)选择独立电源，预留堵转电流并准备物理断电开关。使用兼容的半双工单线总线转接器，共地并核对逻辑电平和收发方向。不要直接并接 TX/RX 或用 ESP 的 3.3 V 引脚给舵机供电。<br>
   **Power and interface.** Size a separate supply to the [LX-225 specifications](https://www.hiwonder.com/products/lx-225), allow for stall current and provide a physical power cutoff. Use a compatible half-duplex single-wire adapter with common ground and appropriate signal levels and direction control. Do not short TX and RX together or power a servo from an ESP 3.3 V pin.
+- **板卡引脚。** 排针丝印或编号可能不等于实际 SoC GPIO。本次 ESP32-S3 实测控制板信号落在 GPIO17/18，而丝印/猜测的引脚未收到回复。配置前应核对原理图或实测连通性，并在板端配置中使用实际 GPIO 编号；详见[板卡引脚核对](board.md#引脚核对--pin-verification)。<br>
+  **Board pins.** Header labels may not match actual SoC GPIO numbers. On the tested ESP32-S3 the servo controller signals were found on GPIO17/18, while guessed label-based pins received no replies. Check the schematic or measure continuity before configuring, and enter real GPIO numbers in the board settings. See [pin verification](board.md#引脚核对--pin-verification).
 - **只读检查**。先关闭占用该串口的服务，在[桌面目录](../src/desktop/)中使用已安装依赖的 Python 运行 `python readout.py --port COM3 --start 0 --end 31`。Linux 示例为 `.venv/bin/python readout.py --port /dev/ttyUSB0 --start 0 --end 31`。请替换为实际串口，省略 `--port` 则使用模拟器。板端在部署目录运行 `python -m mpremote connect COM3 run readout.py + reset`，沿用板卡配置。诊断脚本仅发送查询指令。<br>
   **Read-only diagnostics**. Close any service using the port. In the [desktop folder](../src/desktop/), use the Python environment with the dependencies installed. Run `python readout.py --port COM3 --start 0 --end 31` on Windows or `.venv/bin/python readout.py --port /dev/ttyUSB0 --start 0 --end 31` on Linux. Substitute the actual port or omit `--port` for simulation. On the board, run `python -m mpremote connect COM3 run readout.py + reset` from the deployment folder to use the board settings. The diagnostic scripts send queries only.
 - **停止保护。** 点动每 250 ms 续发，控制器约 900 ms 收不到续发就尝试归零。整段播放独立计时。停止时优先下发电机零速并回读，位置舵机用 `0x0C` 停止，保持加载。若出现“停止未确认”，先确保机械安全并切断驱动电源，再排查接线。断电、断线或控制器失效时，软件无法保证物理停转。<br>

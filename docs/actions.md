@@ -4,8 +4,8 @@
 
 ## 动作示例 / Examples
 
-首次体验建议用模拟器。选择“动作” → “导入 JSON”，打开[单舵机位置示例](../examples/position.json)或[位置与速度混合示例](../examples/mixed.json)，再点“播放草稿”。[原始动作](../examples/legacy/)保留六个可导入的旧版文件。<br>
-Start in simulation. In Actions, choose Import JSON, open the [position example](../examples/position.json) or the [mixed example](../examples/mixed.json) and press Play draft. The [legacy examples](../examples/legacy/) contain six original sequences.
+首次体验建议用模拟器。进入“动作”区域，选择“导入 JSON”，打开[单舵机位置示例](../examples/position.json)或[位置与速度混合示例](../examples/mixed.json)，再点“播放草稿”。窄屏下顶部“舵机”“动作”“文件”用于快速跳转，所有卡片仍按单列保留。单列中的“舵机”“动作”“文件”是快速定位按钮，动作编排和设备文件不会被隐藏。[原始动作](../examples/legacy/)保留六个可导入的旧版文件。<br>
+Start in simulation. Go to Actions, choose Import JSON, open the [position example](../examples/position.json) or the [mixed example](../examples/mixed.json) and press Play draft. On narrow screens the top Servo, Actions and Files buttons jump to sections while every card remains visible in one column. They do not hide the Actions or Files panels. The [legacy examples](../examples/legacy/) contain six original sequences.
 
 ## 手机示教 / Teaching from a phone
 
@@ -13,12 +13,12 @@ Start in simulation. In Actions, choose Import JSON, open the [position example]
 
 1. **选择舵机。** 在“舵机”页扫描并勾选本帧要用的 ID。可查看电压、温度、锁定状态、实测位置或回读速度设定。修改 ID 后检查草稿，旧帧会保留原 ID。<br>
    **Select servos.** Scan in “舵机” and check the IDs for this frame. Read voltage, temperature, torque status, measured position or the stored speed setting. Renaming an ID leaves existing frames unchanged, so review the draft.
-2. **摆姿。** 锁定后拖动滑块或输入位置，点“移动”或按回车发送。微调键会立即移动。手动摆姿前托稳机构，解锁、摆好、重新锁定，再等运动结束。<br>
-   **Set a pose.** With torque enabled, drag the slider or enter a position, then press “移动” (Move) or Enter. Fine adjustment buttons move immediately. For hand teaching, support the mechanism, release torque, pose it, re-enable torque and wait for motion to settle.
+2. **摆姿。** 锁定后拖动位置滑块会边拖边下发，修改数值后等待“数值输入停顿”再自动下发，两次下发至少间隔“持续下发间隔”。这两项在舵机面板直接可调，默认分别为 350 ms 和 85 ms，范围分别为 0–10000 ms 和 20–5000 ms。仍可点“移动”或按回车立即发送，微调键也立即移动。**“全部移动”不要求预先锁定：把全部在线位置模式舵机按各自设定目标，先下发位置目标和“移动时间”，再自动上力并确认锁定**；写入前检查整组模式、范围和锁定状态是否可读。手动摆姿时托稳机构，解锁、摆好、再单独点击“锁定”；**单独锁定时会先重新读取实时角度并更新界面目标，再把实测位置作为锁定目标下发（运动时间 0 ms），不会沿用旧目标**。解锁时修改目标不会自动下发；此时点“全部移动”会按新目标移动并自动锁定，之后即可录制。单独点“锁定”会刷新实时角度，因此不会采用未下发的新目标。<br>
+   **Set a pose.** With torque enabled, dragging a position slider sends as it moves. Edited values send after the configurable “数值输入停顿” wait, with consecutive sends separated by at least “持续下发间隔”. Both are editable in the servo panel and default to 350 ms (0–10000 ms) and 85 ms (20–5000 ms). “移动” or Enter sends immediately, as do the fine adjustment buttons. **“全部移动” (Move all) does not require locking first: every online position-mode servo receives its requested target and the shared Move duration, then torque is enabled automatically and lock is confirmed.** It checks the whole group’s modes, ranges and readable lock state first. For hand teaching, support the mechanism, release torque, pose it and press the separate Lock button. **Locking alone refreshes live angles, writes each measured position as the target at 0 ms and then enables torque**, so an old target is not reused. Goals entered while unlocked are not sent automatically; pressing Move all at that point moves to the new goals and locks automatically, ready for capture. Pressing Lock alone discards unsent goals in favour of the measured pose.
 3. **设置电机。** 把对应 ID 切换到“速度模式”，输入正负速度。设定值本身不会启动电机。“按住点动”用于试转，松手发送零速。“归零”只把待录制的输入值设为 0。<br>
    **Set a motor.** Select “速度模式” and enter a signed speed. Entering a value does not start the motor. Hold “按住点动” to test, then release to send zero. “归零” sets the draft input to zero.
-4. **录制一帧。** 指定动作时间和到位停留，点“录到末尾”“插到帧前”或“覆盖选中帧”。位置模式会重新读轴位置，速度模式记录输入的设定值，电机可以静止。任一必要读数失败或模式变化都会保留原草稿并提示 ID。<br>
-   **Capture a frame.** Set motion duration and hold time. Append, insert before the selection or overwrite it. Position servos are sampled again. Motor entries use the entered speed even at standstill. A failed required read or mode mismatch reports the ID and preserves the draft.
+4. **录制一帧。** 所选的每台舵机都必须处于锁定状态；未锁定时“录到末尾”“插到帧前”“覆盖选中帧”会拒绝并提示先锁定，后端也会拒绝未锁定或锁定状态未知的采样。指定动作时间和到位停留后点对应按钮。位置滑块的目标会先自动下发；若仍有待发送目标，录制会先补发，再等待最近一次移动的设定时间结束后读取实际位置。速度模式记录输入的设定值，电机可以静止。任一必要读数失败或模式变化都会保留原草稿并提示 ID。录制的是实际反馈，不是尚未发到的界面目标。<br>
+   **Capture a frame.** Every selected servo must be locked. While unlocked, capture buttons reject the request with a lock prompt, and the backend also rejects sampling while torque is off or unknown. Set motion duration and hold time, then append, insert before the selection or overwrite it. Position targets are sent automatically; if a target is still queued, capture flushes it, waits for the remaining duration of the latest move and reads the actual position. Motor entries use the entered speed even at standstill. A failed required read or mode mismatch reports the ID and preserves the draft. Capture records feedback, not an unsent UI goal.
 5. **编排和播放。** 在“动作”页新建、编辑、复制、移动或删除帧。先试播单帧，再按 1–99 次播放草稿。暂停会停止运动，继续时按剩余时长重新下发。顶部“停止”可中止校验或播放，桌面播放中也可按 Esc。<br>
    **Edit and play.** In “动作”, add, edit, copy, reorder or delete frames. Preview one frame, then play the draft 1–99 times. Pause stops motion. Resume reissues the remaining motion duration. Press “停止” to cancel validation or playback. Esc also stops desktop playback.
 6. **保存和互传。** 网页自动保存本浏览器的草稿。点“保存到设备”可写入 `actions/`。点“导出 JSON”保存到手机或电脑，再在另一端导入。文件页的“上传”保留当前草稿，“打开”把文件读入编辑器。重启后正式文件保留，临时草稿清理，无自动播放。<br>

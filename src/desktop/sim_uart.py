@@ -9,7 +9,7 @@ class SimUART:
         self.nodes = {}
         for i in ids:
             self.nodes[i] = dict(position=500, speed=0, mode=0, locked=True,
-                                 target=None, pending=None, temp=25+i % 5, vin=7400)
+                                 target=None, pending=None, armed=None, temp=25+i % 5, vin=7400)
 
     def any(self):
         return len(self.rx)
@@ -54,15 +54,20 @@ class SimUART:
                 answer = (node['mode'], 0) + word(node['speed'])
             elif cmd == 29:
                 assert arg[1] == 0
-                node.update(mode=arg[0], speed=signed(arg[2], arg[3]), target=None)
+                node.update(mode=arg[0], speed=signed(arg[2], arg[3]), target=None, armed=None)
             elif cmd == 32:
                 answer = (int(node['locked']),)
             elif cmd == 31:
                 node['locked'] = bool(arg[0])
                 if not arg[0]:
-                    node.update(target=None, speed=0)
+                    node.update(target=None, speed=0, armed=None)
+                elif node['armed'] is not None:
+                    if not node['mode']:
+                        dest, duration = node['armed']
+                        node['target'] = (node['position'], dest, ticks_ms(), duration)
+                    node['armed'] = None
             elif cmd == 12:
-                node['target'] = None
+                node.update(target=None, armed=None)
             elif cmd == 8 and node['pending'] is not None:
                 dest, duration = node['pending']
                 answer = word(dest) + word(duration)
@@ -73,7 +78,11 @@ class SimUART:
                     dest, duration = node['pending']
                     node['pending'] = None
                     if node['locked'] and not node['mode']:
+                        node['armed'] = None
                         node['target'] = (node['position'], dest, ticks_ms(), duration)
+                    elif cmd == 1 and not node['mode']:
+                        node['target'] = None
+                        node['armed'] = (dest, duration)
             if answer is not None:
                 self.rx.extend(packet(i, cmd, answer))
         return len(data)

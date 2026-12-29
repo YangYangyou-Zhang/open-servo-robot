@@ -114,6 +114,12 @@ class MotionTests(unittest.TestCase):
         self.uart.missing.add((0, 28))
         with self.assertRaises(OSError):
             self.p.capture(data)
+        self.uart.missing.clear()
+        self.uart.nodes[0]['locked'] = False
+        self.uart.nodes[1]['locked'] = False
+        for servos in ([{'id': 0, 'mode': 0}], [{'id': 1, 'mode': 1, 'speed': 40}]):
+            with self.assertRaisesRegex(ValueError, '锁定'):
+                self.p.capture({'servos': servos})
 
     def test_validation(self):
         for bad in [dict(mode=1, position=500), dict(mode=2), dict(mode=0, position=-1),

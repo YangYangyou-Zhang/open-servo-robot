@@ -31,24 +31,41 @@ class Desktop:
         self.wake = threading.Event()
         self.sync_group = sync_group
         self.api = Controller('py', os.path.abspath(directory))
-        self.api.ports = lambda: [p.device for p in comports()]
+        self.api.ports = self.port_names
+        self.api.port_details = self.port_records
         self.api.connect = self.connect
         if simulate:
             self.connect('SIM', 115200)
         self.worker = threading.Thread(target=self.loop, daemon=True, name='servo-player')
         self.worker.start()
 
+    def port_records(self):
+        records = []
+        for p in comports():
+            description = (getattr(p, 'description', '') or '').strip()
+            suffix = ' (%s)' % p.device
+            if description.endswith(suffix):
+                description = description[:-len(suffix)].strip()
+            records.append(dict(device=p.device, description=description))
+        return records
+
+    def port_names(self):
+        return [p['device'] for p in self.port_records()]
+
     def connect(self, port, baud):
         api = self.api
         if port != 'SIM' and port not in api.ports():
             raise ValueError('请选择本机可用串口')
-        if api.player.bus and port == api.port and baud == api.baudrate:
-            return
-        api.player.stop()
-        if api.player.error:
-            raise OSError(api.player.error)
-        if api.player.bus and not api.simulated:
-            api.player.bus.uart.close()
+        old = api.player
+        if old.bus:
+            # A disconnected adapter can leave a failed stop on the old player.
+            # Explicit reconnect must discard that handle instead of blocking.
+            old.stop()
+            if not api.simulated:
+                try:
+                    old.bus.uart.close()
+                except Exception:
+                    pass
         api.player = Player()
         api._reset_control()
         api._invalidate()

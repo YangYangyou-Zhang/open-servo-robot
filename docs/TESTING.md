@@ -2,8 +2,8 @@
 
 [项目首页 / Home](../README.md) · [桌面安装 / Desktop setup](desktop.md) · [HTTP API](API.md) · [联调脚本 / Integration tests](../tests/integration/)
 
-**2026-12-28** · Windows、Linux（WSL2）和 ESP32-C3 均运行了网页服务、控制器和动作存储。所有运动测试均使用 `SimUART`。实物 UART 仅做空总线查询。<br>
-**2026-12-28** · The web server, controller and file store ran on Windows, Linux under WSL2 and a physical ESP32-C3. All motion tests used `SimUART`. Physical UART testing was limited to read-only queries on an empty bus.
+**2026-12-29** · 本轮修复和界面增强在 Windows 11、隔离 Ubuntu 环境及连接的 ESP32-S3 上复测。自动化运动测试使用模拟总线；ESP32-S3 另完成真实 UART1 只读扫描，并由用户手动完成 LX-225 实机验收，全部通过。<br>
+**2026-12-29** · This round was retested on Windows 11, an isolated Ubuntu environment and the connected ESP32-S3. Automated motion tests used `SimUART`; the ESP32-S3 also passed real-UART1 read-only scans, and the user manually completed physical LX-225 validation with all checks passing.
 
 ## 环境 / Environment
 
@@ -11,15 +11,19 @@
 | --- | --- |
 | Windows 桌面端<br>Windows desktop | Windows 11，CPython 3.12.3，Flask 3.0.3，pySerial 3.5。下文桌面耗时均来自 Windows。<br>Windows 11, CPython 3.12.3, Flask 3.0.3 and pySerial 3.5. Desktop timings below are from Windows. |
 | Linux 桌面端<br>Linux desktop | WSL2 中的 Ubuntu 20.04，CPython 3.8.10，Flask 3.0.3，pySerial 3.5。验证命令行启动和本机 HTTP 模拟操作，未验证原生 Linux 图形桌面和实物串口。<br>Ubuntu 20.04 on WSL2, CPython 3.8.10, Flask 3.0.3 and pySerial 3.5. Tests covered shell launch and local HTTP simulation. Native Linux GUI and physical serial access remain untested. |
-| 板卡<br>Board | ESP32-C3，160 MHz，MicroPython 1.24.0，`mpy-cross` 1.24.0.post2，Microdot 2.3.5，板载加密热点。<br>ESP32-C3 at 160 MHz, MicroPython 1.24.0, `mpy-cross` 1.24.0.post2, Microdot 2.3.5 and the board's encrypted AP. |
+| 本轮 ESP32-S3 模拟验收<br>ESP32-S3 simulation | 原生 USB `COM19`，160 MHz，MicroPython 1.24.1，`mpy-cross` 1.24.1（mpy v6.3），Microdot 2.3.5。12 个部署文件逐个 SHA-256 一致，`SIMULATE=True` 时验证板端控制器和回环 HTTP。<br>Native USB `COM19`, 160 MHz, MicroPython 1.24.1, `mpy-cross` 1.24.1 (mpy v6.3), Microdot 2.3.5. SHA-256 matched all 12 files. Verified the board controller and loopback HTTP with `SIMULATE=True`. |
+| ESP32-S3 实机验收<br>ESP32-S3 hardware | CH340K `COM20` 调试口，MicroPython 1.24.1；舵机总线为真实 UART1，实际 SoC 引脚 **GPIO17 TX / GPIO18 RX**，115200，`SIMULATE=False`。上下拉、低电平连通和 UART 回环排查确认排针标识与 SoC 编号不一致。只读扫描读到 ID 1、2：模式 0、速度 0、未锁定，位置约 252/251，电压约 5.5 V，温度 31 ℃。用户手动完成全部实机测试并通过。<br>CH340K `COM20` console, MicroPython 1.24.1 and real UART1 on actual SoC pins **GPIO17 TX / GPIO18 RX** at 115200 with `SIMULATE=False`. Pull, low-drive continuity and UART loopback checks confirmed header markings did not match SoC GPIO numbers. Read-only scans found IDs 1 and 2: mode 0, speed 0, unlocked, positions about 252/251, voltage about 5.5 V and temperature 31 °C. The user manually completed all hardware tests successfully. |
+| 板卡<br>Board | ESP32-C3，160 MHz，MicroPython 1.24.0，`mpy-cross` 1.24.0.post2，Microdot 2.3.5，板载加密热点。前期验收数据。<br>Earlier ESP32-C3 bench at 160 MHz, MicroPython 1.24.0, `mpy-cross` 1.24.0.post2, Microdot 2.3.5 and encrypted AP. |
 | 浏览器<br>Browser | Edge 158，Playwright 1.66.1。桌面 1400 × 950，手机模拟视口 390 × 844，离线窄屏 320 × 680。未使用实体手机。<br>Edge 158 with Playwright 1.66.1. Desktop at 1400 × 950, an emulated mobile viewport at 390 × 844 and a narrow offline viewport at 320 × 680. No physical phone was tested. |
-| 实物接口<br>Physical interface | UART1，TX GPIO7 / RX GPIO8，115200 波特。配置仅在 RAM 中临时切到真机，查询 ID 0–31，返回空列表，随后释放 UART。<br>UART1, TX GPIO7 / RX GPIO8 at 115200 baud. Hardware mode was enabled in RAM for a read-only scan of IDs 0–31. No devices were found and the UART was released. |
+| 前期 ESP32-C3 接口<br>Earlier ESP32-C3 interface | UART1，TX GPIO7 / RX GPIO8，115200 波特。配置仅在 RAM 中临时切到真机，查询 ID 0–31，返回空列表，随后释放 UART。<br>UART1, TX GPIO7 / RX GPIO8 at 115200 baud. Hardware mode was enabled in RAM for a read-only scan of IDs 0–31. No devices were found and the UART was released. |
 
 ## 结果 / Results
 
 | 项目<br>Check | 实测结果<br>Observed result |
 | --- | --- |
-| 自动化回归<br>Automated regression | Windows 和 Linux 各通过 46 项，覆盖驱动、动作、上传和回滚、控制器冲突、串口打开失败、过期指令、请求限制、共用副本及启动脚本。<br>All 46 tests passed on both Windows and Linux. Coverage includes the driver, motion, uploads and rollback, controller conflicts, serial open failures, stale commands, request limits, source copies and launchers. |
+| 自动化回归<br>Automated regression | Windows 和 Linux 各通过 49 项，覆盖驱动、动作、批量位置预检与下发、未锁定拒绝录制、锁定实测目标写入、未锁定“全部移动”先下发目标再自动上力锁定、上传和回滚、控制器冲突、模拟适配器断线后重新打开、串口描述、过期指令、请求限制、共用副本及启动脚本。<br>All 49 tests passed on both Windows and Linux. Coverage includes the driver, motion, batch position preflight and sends, rejection of unlocked capture, measured-target writes on lock, unlocked Move all sending requested targets before enabling torque automatically, uploads and rollback, controller conflicts, reopening after a simulated adapter disconnect, serial descriptions, stale commands, request limits, source copies and launchers. |
+| 实时控制与界面<br>Live controls and UI | Edge 158 / Playwright 实测未锁定录制提示并保持原草稿、手动摆姿后单独锁定刷新实测目标、未锁定修改目标后直接“全部移动”按新目标移动并自动锁定、可修改的下发间隔与输入停顿实际改变调度、录制自动补发并等待设定运动时间后读取实际位置、电压温度位置自动刷新、端口“COM 号 · 描述”显示，以及 800、390、320 像素宽度下四张卡片全部可见且无横向溢出。原有桌面和手机视口的示教、编辑、保存、回放和草稿恢复也通过。<br>Edge 158 / Playwright verified the unlocked-capture prompt preserving the draft, live-angle refresh and measured target on separate Lock, Move all from unlocked servos moving to the edited goals before auto-locking, editable send interval/input wait affecting scheduling, capture flushing and waiting the requested motion time before reading actual positions, automatic voltage/temperature/position refresh, “COM name · description” labels, and all four panels visible without horizontal overflow at widths 800, 390 and 320 px. Existing desktop and mobile-viewport teaching, editing, saving, playback and draft recovery also passed. |
+| 本轮板端调试<br>Board checks | 模拟阶段在 ESP32-S3 原生 USB `COM19` 验证：12 个文件 SHA-256 一致，板上 `Controller` 通过扫描、未锁定拒绝录制、未锁定两台“全部移动”先下发设定目标再自动上力锁定、随后读数与采集，回环 HTTP 返回完整 98835 字节网页，软复位自动启动模拟模式 `OpenServo`。随后在真实 UART1、GPIO17/18 上完成只读扫描并识别 ID 1、2，实板配置为 `SIMULATE=False`、`UART_TX=17`、`UART_RX=18`；用户手动验收全部通过。<br>During the simulation phase, ESP32-S3 on native USB `COM19` matched all 12 SHA-256 values. On-board `Controller` passed scan, unlocked capture rejection, unlocked two-servo Move all sending requested goals before automatic torque on/lock, readback and capture. Loopback HTTP returned the complete 98835-byte UI, and soft reset auto-started `OpenServo` in simulation. Real UART1 on GPIO17/18 then passed read-only scans identifying IDs 1 and 2. The physical board uses `SIMULATE=False`, `UART_TX=17`, `UART_RX=18`; the user’s manual hardware validation passed completely. |
 | 独立运行<br>Standalone launch | 从其他工作目录分别运行 [start.cmd](../src/desktop/start.cmd) 和 [start.sh](../src/desktop/start.sh)，并单独复制桌面目录到含中文、空格和 `&` 的路径。验证首页、模拟连接及扫描。两端还完成了录制、混合回放、点动超时、分块上传、暂停、继续和停止。<br>Launched [start.cmd](../src/desktop/start.cmd) and [start.sh](../src/desktop/start.sh) from other working directories. A standalone desktop copy in a path containing Chinese text, spaces and `&` served the UI, connected to the simulator and scanned IDs. Both systems also passed capture, mixed playback, jog timeout, chunk upload, pause, resume and stop tests. |
 | 协议<br>Protocol | 验证回显与无回显、分包、噪声、错误校验和、超时、ID 0、位置 0、速度 ±1000。ID 1 的 −100 速度包为 `55 55 01 07 1d 01 00 9c ff 3e`。<br>Covered echo on/off, fragmented input, noise, invalid checksums, timeouts, ID and position zero, and ±1000 speeds. The hex frame shown commands −100 on ID 1. |
 | 网页示教<br>Browser teaching | 两端录到位置 0 和速度 −100。采集中故意改变 2 号模式，后端拒绝该帧，原草稿保持不变。随后录到位置 640 和速度 45，完成编辑、复制、排序、保存、导出、暂停、继续、停止、刷新恢复。<br>Both clients captured position 0 and speed −100. A forced mode mismatch on ID 2 rejected the next capture without changing the draft. Then position 640 and speed 45 were recorded. Editing, copying, reordering, saving, exporting, pausing, resuming, stopping and draft recovery passed. |
@@ -75,9 +79,10 @@ python src/desktop/desktop.py --simulate --port 18532 --directory build/test-act
 ```
 
 保持服务运行，在另一终端执行下列命令。浏览器脚本默认调用已安装的 Edge，输出目录必须是新目录。没有 Edge 时可安装 Playwright Chromium 并附加 `--channel chromium`。请按实际地址替换板卡 URL。<br>
-Leave the server running and use another terminal. Browser tests default to an installed Edge browser and require fresh output folders. Alternatively install Playwright Chromium and add `--channel chromium`. Substitute the actual board URL where needed.
+Leave the server running and use another terminal for the scripts that take a URL. Browser tests default to an installed Edge browser and require fresh output folders. Alternatively install Playwright Chromium and add `--channel chromium`. Substitute the actual board URL where needed. `ui_features.py` starts its own isolated local simulator and takes only a fresh output folder; run it on Windows or Linux with a graphical browser installed, never against the board.
 
 ```sh
+python tests/integration/ui_features.py build/test-ui-features
 python tests/integration/bench.py http://127.0.0.1:18532
 python tests/integration/legacy_samples.py http://127.0.0.1:18532
 python tests/integration/browser.py http://127.0.0.1:18532 build/test-py

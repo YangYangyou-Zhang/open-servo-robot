@@ -108,6 +108,32 @@ class Player:
         self.manual[sid] = ticks_add(self.now(), delay + 100)
         self.bus.set_angle(sid, value, delay)
 
+    def hold(self, sid):
+        """Enable position torque at the measured angle instead of a stale target."""
+        self.require()
+        position = self.bus.read_angle(sid)
+        if position is None:
+            raise OSError('ID %d 未读到当前位置' % sid)
+        self.bus.set_angle(sid, position, 0)
+        self.bus.servo_on(sid)
+        self.bus.set_angle(sid, position, 0)
+        if self.bus.is_locked(sid) is not True:
+            raise OSError('ID %d 锁定未确认' % sid)
+        return position
+
+    def move_and_lock(self, sid, position, delay):
+        """Send the requested move first, then enable torque and confirm lock."""
+        self.idle()
+        self.require()
+        integer(position, 0, 1000, '位置')
+        integer(delay, 0, 30000, '运动时间')
+        self.ensure(sid, 0)
+        self.bus.set_angle(sid, position, delay)
+        self.bus.servo_on(sid)
+        if self.bus.is_locked(sid) is not True:
+            raise OSError('ID %d 自动锁定未确认' % sid)
+        self.manual[sid] = ticks_add(self.now(), delay + 100)
+
     def capture(self, data):
         self.idle()
         self.require()
@@ -122,6 +148,8 @@ class Player:
             mode = integer(entry.get('mode', 0), 0, 1, '模式')
             if self.mode_of(sid)[0] != mode:
                 raise ValueError('ID %d 模式已变化，请刷新后重试' % sid)
+            if self.bus.is_locked(sid) is not True:
+                raise ValueError('请先锁定 ID %d 再录制' % sid)
             item = {'id': sid, 'mode': mode}
             if mode:
                 item['speed'] = entry.get('speed')

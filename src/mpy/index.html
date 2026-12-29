@@ -18,13 +18,13 @@ input:not([type=range],[type=checkbox],[type=file]),select{height:40px;border:1p
 input[type=range]{appearance:none;width:100%;height:32px;background:transparent;margin:0;touch-action:pan-y}input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:10px;background:linear-gradient(to right,#6b8ee4 var(--fill),#dce6f6 var(--fill))}input[type=range]::-moz-range-track{height:7px;border-radius:10px;background:linear-gradient(to right,#6b8ee4 var(--fill),#dce6f6 var(--fill))}input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-7.5px;border-radius:50%;border:3px solid white;background:#3e65c7;box-shadow:0 1px 5px #16376966}input[type=range]::-moz-range-thumb{width:16px;height:16px;border:3px solid white;border-radius:50%;background:#3e65c7;box-shadow:0 1px 5px #16376966}
 .shell{width:min(1240px,calc(100% - 24px));margin:auto}.bar{position:sticky;top:0;background:linear-gradient(100deg,#fff3f9f0,#f1f6ffef);backdrop-filter:blur(18px);z-index:10;border-bottom:1px solid #fffe;padding-top:var(--top);box-shadow:0 2px 12px #1a35640a}.brand{gap:8px;flex:none}.logo{width:36px;height:36px;flex:none}.version{font-size:12px;font-weight:600;color:var(--sub);display:none}.barline{gap:8px;min-height:66px}.tag,.badge{font-size:12px;font-weight:650;line-height:1.45;border-radius:99px;padding:5px 10px;color:#3f5575;background:#e9eef7;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.tag:before{content:"";width:7px;height:7px;border-radius:100%;background:currentColor;flex:none}.real{background:var(--mint);color:var(--green)}.sim,.warn{background:var(--sand);color:var(--gold)}.error{background:var(--pink);color:var(--rose)}.accent{background:var(--sky);color:var(--blue)}.live{padding-bottom:9px;font-size:13px}.live progress{flex:1}.busy{font-size:13px;color:var(--blue);padding-bottom:8px}.spin{width:15px;height:15px;border-radius:100%;border:2px solid #bfd0ee;border-top-color:currentColor;animation:spin .8s linear infinite;flex:none}@keyframes spin{to{transform:rotate(360deg)}}
 main.shell{padding-top:var(--gap);display:grid;gap:var(--gap)}.panel{background:#ffffffce;border:1px solid #fffe;box-shadow:0 8px 28px #2233640c,inset 0 1px 1px #fff9;border-radius:22px;padding:var(--pad);display:grid;gap:14px;align-content:start}.title-icon{display:grid;place-items:center;flex:none;color:var(--blue);background:#e4edff;border-radius:12px;width:34px;height:34px}.title-icon .ico{width:20px;height:20px}.title-icon.blush{background:#ffe6ef;color:#ae365e}.title-icon.lilac{background:#ede8ff;color:#684eb4}.notice{border-radius:14px;padding:10px 14px;font-size:13px;overflow-wrap:anywhere}.notice.error{border:1px solid #ffb9cf}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#ffffffa8;padding:4px;border-radius:99px;border:1px solid #fff}.tabs button{background:transparent;color:var(--sub);padding-inline:6px}.tabs button[aria-pressed=true]{color:var(--blue);background:#fff;box-shadow:0 3px 9px #31508821}.layout{display:grid;gap:var(--gap)}.column{display:contents}
-body:not([data-view=servos]) :is(#link,#bus),body:not([data-view=actions]) #sequence,body:not([data-view=files]) #library,body[data-view=files] #recorder,body[data-view=actions] #recorder:not(.ready){display:none}.connection{display:flex;align-items:center;gap:10px}.connection .field{min-width:0}.connection select{width:100%}#pyControls{display:flex;align-items:end;flex-wrap:wrap;gap:10px}#portField{flex:1 0 100%}#connect{flex:1}#statusText{overflow-wrap:anywhere}.scan{gap:6px}.scan .short{flex:0 1 56px}.batch{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}.batch .check{font-size:13px}.scroll{max-height:60vh;overflow:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#acbfdf transparent;padding:3px;margin:-3px}.units{display:grid;gap:10px}.unit,.entry,.frame{border-radius:17px;border:1px solid var(--line);background:#ffffffdb}.unit{padding:12px;display:grid;gap:9px}.unit.chosen{border-color:#95b0eb;background:linear-gradient(115deg,#f4f8ff,#fff)}.unit.failed{border-color:#e7a4b8}.unit .mode{padding:4px 6px;height:35px;font-size:14px;font-weight:600}.unit-id{font-size:16px;font-weight:750}.stats{font-size:13px;gap:7px 13px;color:var(--sub)}.stats .ico{width:16px;height:16px}.stats b{color:var(--ink)}.stats span{display:inline-flex;gap:4px;align-items:center}.track{display:flex;align-items:center;gap:9px;color:var(--sub);font-size:12px}.track span{flex:none}.steps{display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr 1fr;gap:5px}.steps input[type=number]{width:100%;padding-inline:2px;font-weight:700}.steps button{padding:5px 3px}.jog{flex:1;min-height:46px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.jog.held{background:var(--rose);color:white;box-shadow:0 0 0 4px #ffccda}.empty{border-radius:16px;border:1px dashed #c5d4ea;background:#f8faffab;padding:22px 12px;text-align:center;display:grid;gap:5px;justify-items:center}.empty>svg{color:#6484c8;margin-bottom:4px}.empty .ico{width:31px;height:31px;stroke-width:1.45}.empty p{font-size:13px;color:var(--sub)}.empty button{margin-top:7px}.record{background:linear-gradient(125deg,#fff3f9ef,#f8faffec)}.record-btn{background:#af345c;color:white}.record-btn .ico{width:16px;height:16px}.record-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.record-actions button:first-child{grid-column:1/-1}.playback{padding:12px;border-radius:16px;background:linear-gradient(110deg,#e5edff,#f0effe);display:grid;gap:10px}.playback button{flex:1}.playback .play{flex:2}.playback .check{font-size:13px}.repeat{gap:5px;font-size:13px}progress{appearance:none;width:100%;height:7px;background:#d5def2;border-radius:99px;overflow:hidden;border:none;display:block}progress::-webkit-progress-bar{background:#d5def2}progress::-webkit-progress-value{background:linear-gradient(95deg,#416ad1,#866aca);border-radius:99px}progress::-moz-progress-bar{background:#4568c8;border-radius:99px}
+.live-options{gap:6px 12px;padding:1px 0}.live-options input{width:4.4em;padding-inline:4px}.panel{scroll-margin-top:112px}.connection{display:flex;align-items:center;gap:10px}.connection .field{min-width:0}.connection select{width:100%}#pyControls{display:flex;align-items:end;flex-wrap:wrap;gap:10px}#portField{flex:1 0 100%}#connect{flex:1}#statusText{overflow-wrap:anywhere}.scan{gap:6px}.scan .short{flex:0 1 56px}.batch{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}.batch .check{font-size:13px}.scroll{max-height:60vh;overflow:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#acbfdf transparent;padding:3px;margin:-3px}.units{display:grid;gap:10px}.unit,.entry,.frame{border-radius:17px;border:1px solid var(--line);background:#ffffffdb}.unit{padding:12px;display:grid;gap:9px}.unit.chosen{border-color:#95b0eb;background:linear-gradient(115deg,#f4f8ff,#fff)}.unit.failed{border-color:#e7a4b8}.unit .mode{padding:4px 6px;height:35px;font-size:14px;font-weight:600}.unit-id{font-size:16px;font-weight:750}.stats{font-size:13px;gap:7px 13px;color:var(--sub)}.stats .ico{width:16px;height:16px}.stats b{color:var(--ink)}.stats span{display:inline-flex;gap:4px;align-items:center}.track{display:flex;align-items:center;gap:9px;color:var(--sub);font-size:12px}.track span{flex:none}.steps{display:grid;grid-template-columns:1fr 1fr 1.6fr 1fr 1fr;gap:5px}.steps input[type=number]{width:100%;padding-inline:2px;font-weight:700}.steps button{padding:5px 3px}.jog{flex:1;min-height:46px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.jog.held{background:var(--rose);color:white;box-shadow:0 0 0 4px #ffccda}.empty{border-radius:16px;border:1px dashed #c5d4ea;background:#f8faffab;padding:22px 12px;text-align:center;display:grid;gap:5px;justify-items:center}.empty>svg{color:#6484c8;margin-bottom:4px}.empty .ico{width:31px;height:31px;stroke-width:1.45}.empty p{font-size:13px;color:var(--sub)}.empty button{margin-top:7px}.record{background:linear-gradient(125deg,#fff3f9ef,#f8faffec)}.record-btn{background:#af345c;color:white}.record-btn .ico{width:16px;height:16px}.record-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.record-actions button:first-child{grid-column:1/-1}.playback{padding:12px;border-radius:16px;background:linear-gradient(110deg,#e5edff,#f0effe);display:grid;gap:10px}.playback button{flex:1}.playback .play{flex:2}.playback .check{font-size:13px}.repeat{gap:5px;font-size:13px}progress{appearance:none;width:100%;height:7px;background:#d5def2;border-radius:99px;overflow:hidden;border:none;display:block}progress::-webkit-progress-bar{background:#d5def2}progress::-webkit-progress-value{background:linear-gradient(95deg,#416ad1,#866aca);border-radius:99px}progress::-moz-progress-bar{background:#4568c8;border-radius:99px}
 .frames{display:grid;gap:7px;max-height:45vh}.frame{display:flex;align-items:center;gap:5px;padding-right:9px;border-radius:14px}.frame.selected{border-color:#7d9fe7;background:#edf3ff;box-shadow:inset 3px 0 #4d74ce}.frame.current .ordinal{background:var(--green);color:white}.frame .pick{border:none;background:none;text-align:left;color:var(--ink);white-space:normal;padding:11px;gap:10px;flex:1;justify-content:start;border-radius:13px;box-shadow:none}.pick .hint{display:block;font-weight:400}.ordinal{display:grid;place-items:center;border-radius:11px;min-width:32px;height:32px;padding-inline:5px;background:#e9eef9;color:var(--sub);font-size:13px;flex:none}.selected .ordinal{background:#4468c5;color:white}.frame-tools{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.frame-tools button{font-size:13px;padding:6px 3px;gap:4px}.frame-tools .ico{display:none}.file-name{width:100%}.rule{border-top:1px solid var(--line);padding-top:13px}.entry{padding:11px 12px;display:grid;gap:9px}.entry .actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.entry .actions button{padding-inline:2px}.entry .ico{flex:none;color:var(--blue)}#files{max-height:52vh}.toast{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:10px 12px 10px 17px;border-radius:17px;background:#213759;color:white;max-width:min(92vw,640px);width:max-content;box-shadow:0 5px 25px #29477940;font-size:14px}.toast.error{background:#952748;color:#fff}.toast span{max-height:25vh;overflow:auto;overflow-wrap:anywhere}.toast button{color:inherit;flex:none}.toast:has(button:focus){outline:2px solid white}
 dialog{width:min(510px,calc(100% - 24px));max-height:90vh;max-height:90dvh;padding:0;border:1px solid white;border-radius:23px;background:#f7faff;color:var(--ink);box-shadow:0 24px 80px #10275340;overscroll-behavior:contain}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#192b4d66;backdrop-filter:blur(3px)}body:has(dialog[open]){overflow:hidden}.dialog-bar,.dialog-foot{flex:none;padding:13px var(--pad);background:white}.dialog-bar{border-bottom:1px solid var(--line)}.dialog-foot{border-top:1px solid var(--line)}#dialogContent{overflow-y:auto;padding:var(--pad)}#dialogContent input[type=text]{width:100%}#dialogError{max-height:15vh;overflow:auto}.editor-line{display:grid;grid-template-columns:minmax(50px,.7fr) minmax(74px,1fr) minmax(70px,1fr) 36px;align-items:end;gap:6px}.editor-line input[type=number],.editor-line select{padding-inline:4px;width:100%}.editor-line button{width:36px;padding:4px}.editor-line .field{font-weight:500}
 @media(max-width:380px){:root{--pad:12px;--gap:10px}.shell{width:calc(100% - 16px)}.logo{width:30px;height:30px}.brand{gap:5px}h1{font-size:16px}.barline{gap:5px}.tag{font-size:11px;padding:5px 7px;gap:4px}button.stop{padding-inline:12px}.unit{padding:10px}.unit .mode{font-size:13px}.actions button{padding-inline:9px}.scan button{padding-inline:9px}.editor-line{gap:4px}.title-icon{width:30px;height:30px}.record-actions button{padding-inline:6px}}
 @media(min-width:430px){.version{display:inline}.frame-tools .ico{display:inline-block;width:16px}.record-actions{grid-template-columns:1.2fr 1fr 1fr}.record-actions button:first-child{grid-column:auto}.unit{padding:14px}.entry .actions button{padding-inline:7px}}
 @media(min-width:600px){:root{--pad:19px;--gap:17px}.shell{width:min(1240px,calc(100% - 44px))}h1{font-size:21px}.logo{width:41px;height:41px}.barline{min-height:72px;gap:15px}#portField{flex:1 1 160px}#connect{flex:none}.barline .tag{font-size:13px;padding:6px 13px}.barline .stop{padding-inline:24px}.record-actions button{padding-inline:9px}.frame-tools .ico{display:inline-block}.tag{font-size:13px}.hint,small{font-size:13px}}
-@media(min-width:920px){:root{--gap:20px;--pad:20px}.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.column{display:grid}.tabs,.mobile{display:none!important}body[data-view] :is(#bus,#recorder,#sequence,#library){display:grid!important}body[data-view] #link{display:flex;align-items:center;gap:18px;justify-content:space-between;padding-block:15px}#pyControls{flex:1;max-width:635px;flex-wrap:nowrap;align-items:center}#pyControls .field{display:flex;align-items:center;gap:9px;white-space:nowrap}#portField .row{flex:1}#portField select{flex:1}#pyControls .baud{width:6.3em}.connection{flex:1}.panel{gap:15px}.entry{display:flex;align-items:center;justify-content:space-between}.entry .actions{flex:none}.entry .actions button{padding-inline:9px}input:not([type=range],[type=checkbox],[type=file]),select{font-size:14px}#servos{max-height:min(68vh,750px)}#frames{max-height:420px}.shell{width:min(1240px,calc(100% - 56px))}.live{max-width:570px;margin-left:auto}.live button{min-width:76px}.frame-tools button{min-height:36px}.steps button{font-size:15px}.empty{padding:29px 14px}}
+@media(min-width:920px){:root{--gap:20px;--pad:20px}.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.column{display:grid}.tabs,.mobile{display:none!important}body[data-view] #link{display:flex;align-items:center;gap:18px;justify-content:space-between;padding-block:15px}#pyControls{flex:1;max-width:635px;flex-wrap:nowrap;align-items:center}#pyControls .field{display:flex;align-items:center;gap:9px;white-space:nowrap}#portField .row{flex:1}#portField select{flex:1}#pyControls .baud{width:6.3em}.connection{flex:1}.panel{gap:15px}.entry{display:flex;align-items:center;justify-content:space-between}.entry .actions{flex:none}.entry .actions button{padding-inline:9px}input:not([type=range],[type=checkbox],[type=file]),select{font-size:14px}#servos{max-height:min(68vh,750px)}#frames{max-height:420px}.shell{width:min(1240px,calc(100% - 56px))}.live{max-width:570px;margin-left:auto}.live button{min-width:76px}.frame-tools button{min-height:36px}.steps button{font-size:15px}.empty{padding:29px 14px}}
 @media(min-width:1100px){:root{--pad:23px}.panel{border-radius:24px}.layout{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr)}.playback{padding:15px}.unit{padding:15px 17px}.entry .actions{display:flex}.entry .actions button{padding-inline:11px}.steps{gap:7px}.steps input[type=number]{font-size:16px}.frame .pick{padding:12px 14px}.frame-tools button{font-size:14px}.editor-line{gap:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -105,12 +105,16 @@ dialog{width:min(510px,calc(100% - 24px));max-height:90vh;max-height:90dvh;paddi
         </div>
         <div class="flow batch" id="batch" hidden>
           <label class="check"><input type="checkbox" id="all"><span id="selection">全选</span></label>
-          <div class="actions sm"><button id="lock" disabled><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>锁定</button><button id="unlock" class="soft" disabled><svg class="ico" aria-hidden="true"><use href="#i-unlock"/></svg>解锁</button></div>
+          <div class="actions sm"><button id="lock" disabled><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>锁定</button><button id="unlock" class="soft" disabled><svg class="ico" aria-hidden="true"><use href="#i-unlock"/></svg>解锁</button><button id="moveAll" class="primary" disabled title="将全部位置模式舵机移到各自目标位置"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>全部移动</button></div>
           <label class="row tight hint">移动时间<input id="moveDelay" type="number" min="1" max="30000" value="500" inputmode="numeric" aria-label="手动移动时间，毫秒">毫秒</label>
+        </div>
+        <div class="flow live-options" aria-label="持续移动选项">
+          <label class="row tight hint" title="拖动滑块持续移动时，两次下发之间的最小间隔">持续下发间隔<input id="liveInterval" type="number" min="20" max="5000" step="5" value="85" inputmode="numeric" aria-label="持续移动最小下发间隔，毫秒">毫秒</label>
+          <label class="row tight hint" title="输入位置数值后等待多久再自动下发">数值输入停顿<input id="liveSettle" type="number" min="0" max="10000" step="50" value="350" inputmode="numeric" aria-label="数值输入停顿后下发时间，毫秒">毫秒</label>
         </div>
         <div id="servoNote" class="notice warn" hidden></div>
         <div class="units scroll" id="servos"></div>
-        <p id="controlHint" class="hint" hidden>拖动或输入目标后点「移动」。微调键立即移动。解锁前请托稳机械臂。</p>
+        <p id="controlHint" class="hint" hidden>拖动拉条会按设置的间隔持续下发目标，修改数值停顿后自动发送，微调键立即移动。需先锁定舵机才能移动和录制。</p>
       </section>
       <section class="panel record" id="recorder" aria-labelledby="recordTitle">
         <div class="heading"><div class="row"><span class="title-icon blush"><svg class="ico" aria-hidden="true"><use href="#i-record"/></svg></span><h2 id="recordTitle">录制姿态</h2></div><span id="recordTarget" class="hint">未选择舵机</span></div>
@@ -119,7 +123,7 @@ dialog{width:min(510px,calc(100% - 24px));max-height:90vh;max-height:90dvh;paddi
           <label class="field">到位停留（毫秒）<input type="number" id="hold" value="0" min="0" max="60000" inputmode="numeric"></label>
         </div>
         <div class="record-actions"><button id="capture" class="record-btn" disabled><svg class="ico" aria-hidden="true"><use href="#i-record"/></svg>录到末尾</button><button id="insert" class="soft" disabled>插到帧前</button><button id="overwrite" class="soft" disabled>覆盖选中帧</button></div>
-        <p class="hint" id="captureHint">采集选中舵机的实时位置，速度模式采用设定值。录制只更新本地草稿。</p>
+        <p class="hint" id="captureHint">采集选中舵机的实时位置（实际反馈），速度模式采用设定值。录制只更新本地草稿。</p>
         <button id="toActions" class="mobile soft" hidden>查看动作草稿</button>
       </section>
     </div>
@@ -173,9 +177,11 @@ const PAGE_SIZE = 40;
 const DRAFT_KEY = 'open-servo-robot.v0.2.draft';
 const labels = {idle:'待机',playing:'播放中',paused:'已暂停',jog:'点动中',error:'运行出错',done:'已完成',stopped:'已停止'};
 let statusData = null, online = false, serviceError = '', targetKey = '', pendingSetup = true, refreshAfterPlay = false;
-let ports = [], files = null, filesError = '', units = [], selected = new Set(), scanned = false;
+let ports = [], portDetails = new Map(), files = null, filesError = '', units = [], selected = new Set(), scanned = false;
 let frames = [], index = -1, dirty = false, page = 0, playingSource = '', playingFrames = null;
-let job = null, jog = null, ending = null, stopping = false, pollTimer, revision = 0, toastTimer, dialogResolve;
+let job = null, jog = null, ending = null, stopping = false, pollTimer, revision = 0, dataRevision = 0, lastReadAt = 0, servoPointer = false, toastTimer, dialogResolve;
+const live = {pending:new Map(), timer:null, due:0, lastSentAt:0, sending:false, inflight:null, epoch:0, settle:0, motionUntil:new Map()};
+const DEFAULT_LIVE_INTERVAL = 85, DEFAULT_LIVE_SETTLE = 350;
 function el(tag, cls, text) {
   const node = document.createElement(tag);
   if (cls) node.className = cls;
@@ -227,7 +233,11 @@ function view(name) {
   document.body.dataset.view = name;
   list('.tabs button').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.view === name)));
   updateControls();
-  if (matchMedia('(max-width:919px)').matches) window.scrollTo(0,0);
+  if (matchMedia('(max-width:919px)').matches) {
+    const target = {servos:null,actions:'sequence',files:'library'}[name];
+    if (target) $(target).scrollIntoView({behavior:'smooth',block:'start'});
+    else window.scrollTo({top:0,behavior:'smooth'});
+  }
 }
 list('.tabs button').forEach(b => b.onclick = () => view(b.dataset.view));
 $('toActions').onclick = $('toDraft').onclick = () => view('actions');
@@ -292,7 +302,7 @@ function connected() { return online && statusData?.connected === true; }
 function running() { return online && (statusData?.preparing || ['playing','paused','jog'].includes(statusData?.state)); }
 function busyLabel(text) { $('busyText').textContent = text; $('busy').hidden = !text; }
 function invalidatePoll() { ++revision; clearTimeout(pollTimer); }
-async function run(label, work) {
+async function run(label, work, {flushLive = false} = {}) {
   if (busy()) return;
   invalidatePoll();
   const task = {
@@ -304,8 +314,16 @@ async function run(label, work) {
     check() { if (this.cancelled) fail('操作已取消'); },
     progress(text) { if (!this.cancelled) busyLabel(text); }
   };
-  job = task; $('toast').hidden = true; busyLabel(label); updateControls();
-  try { await work(task); }
+  job = task; dataRevision++; $('toast').hidden = true; busyLabel(label); updateControls();
+  try {
+    if (flushLive) await drainLive();
+    else {
+      cancelLive();
+      if (live.inflight) { try { await live.inflight; } catch {} }
+    }
+    task.check();
+    await work(task);
+  }
   catch (error) { if (!task.cancelled) report(error.message || '操作未完成',true); }
   finally {
     if (task === job) {
@@ -322,7 +340,8 @@ function updateControls() {
   const canCapture = control && count > 0 && available.every(u => !selected.has(u.id) || u.mode === 0 || u.mode === 1);
   const allowed = {
     idle, free, control, local:idle && !running(), read:control && units.length > 0,
-    select:control && available.length > 0, batch:control && count > 0, capture:canCapture,
+    select:control && available.length > 0, batch:control && count > 0, moveAll:control && available.some(u => u.mode === 0),
+    capture:canCapture,
     replace:canCapture && hasFrame, draft:idle && frames.length > 0, save:free && frames.length > 0,
     play:control && frames.length > 0, pause:idle && online && ['playing','paused'].includes(statusData?.state),
     connect:free && statusData?.platform === 'py' && !!$('port').value,
@@ -338,13 +357,19 @@ function updateControls() {
   $('recordTarget').textContent = (count ? '已选 ' + count + ' 台' : '未选择舵机') + (hasFrame ? ' · 第 ' + (index+1) + ' 帧' : '');
   $('recorder').classList.toggle('ready',count > 0);
   $('toActions').hidden = !hasFrame || document.body.dataset.view === 'actions';
-  $('captureHint').textContent = count && available.some(u => selected.has(u.id) && u.mode === null) ? '所选舵机有未知模式，请先指定模式或取消选择。' : '录制时实时读取位置，速度模式采用设定值。只写入本地草稿。';
+  const chosen = units.filter(u => selected.has(u.id));
+  const unknownMode = chosen.some(u => u.failed || u.mode === null);
+  const needsLock = chosen.length > 0 && chosen.some(u => u.locked !== true);
+  $('captureHint').textContent = unknownMode ? '所选舵机有未知模式或未响应，请刷新后重试。' :
+    needsLock ? '请先锁定所选舵机才能录制。点“锁定”会刷新实时角度；点“全部移动”会自动锁定并转到设定位置。' :
+    '采集选中舵机的实时位置（实际反馈），速度模式采用设定值。只写入本地草稿。';
+  $('captureHint').classList.toggle('bad',unknownMode || needsLock);
   $('connect').textContent = $('port').value === 'SIM' ? '连接模拟器' : connected() ? '重新连接' : '连接串口';
 }
 for (const [key, ids] of Object.entries({
   idle:'refreshStatus', free:'port baudrate refreshPorts refreshFiles upload',
   control:'scanStart scanEnd scan recover moveDelay', connect:'connect', read:'read', select:'all', batch:'lock unlock',
-  capture:'capture', replace:'insert overwrite', local:'delay hold newFrame edit copy remove import clear draftName repeat sync',
+  moveAll:'moveAll', capture:'capture', replace:'insert overwrite', local:'delay hold newFrame edit copy remove import clear draftName repeat sync',
   play:'playDraft', pause:'pause livePause', save:'save', draft:'export', up:'up', down:'down', prev:'prevPage', next:'nextPage'
 })) ids.split(' ').forEach(id => gate($(id),key));
 $('port').onchange = updateControls;
@@ -393,7 +418,9 @@ function acceptStatus(s) {
   statusData = s; online = true; serviceError = ''; targetKey = key;
   if (s.state === 'playing' || s.state === 'paused') refreshAfterPlay = true;
   if (changed) {
+    dataRevision++;
     refreshAfterPlay = false;
+    live.motionUntil.clear();
     units = []; selected.clear(); scanned = false; servoNotice(''); playingSource = ''; playingFrames = null;
     $('sync').checked = false;
     if (s.platform === 'py') { $('baudrate').value = s.baudrate || 115200; renderPorts(s.simulated && s.connected ? 'SIM' : s.port || ''); }
@@ -416,17 +443,44 @@ async function checkTarget(task) {
   if (expected !== targetKey || !connected()) fail('连接已变化，请核对设备后重试');
   if (running()) fail('设备正在运行，请先停止');
 }
+function portLabel(device) {
+  const description = portDetails.get(device) || '';
+  return description ? device + ' · ' + description : device;
+}
 function renderPorts(wanted = $('port').value) {
   const options = [...new Set(ports.filter(p => p && p !== 'SIM'))];
   if (connected() && !statusData.simulated && statusData.port && !options.includes(statusData.port)) options.unshift(statusData.port);
-  $('port').replaceChildren(new Option(options.length ? '请选择串口' : '未找到串口',''),...options.map(p => new Option(p,p)),new Option('模拟器（不驱动真机）','SIM'));
+  $('port').replaceChildren(new Option(options.length ? '请选择串口' : '未找到串口',''),...options.map(p => new Option(portLabel(p),p)),new Option('模拟器（不驱动真机）','SIM'));
   $('port').value = wanted === 'SIM' || options.includes(wanted) ? wanted : '';
 }
 async function refreshPorts(task) {
   if (statusData.platform !== 'py') return;
   const data = await task.call('ports');
-  if (!Array.isArray(data.ports)) fail('串口列表格式有误');
-  ports = data.ports.filter(p => typeof p === 'string'); renderPorts();
+  if (!Array.isArray(data.ports) || !data.ports.every(p => typeof p === 'string')) fail('串口列表格式有误');
+  ports = [...new Set(data.ports.filter(p => p && p !== 'SIM'))];
+  portDetails = new Map();
+  if (Array.isArray(data.port_details)) for (const item of data.port_details) {
+    if (item && ports.includes(item.device)) portDetails.set(item.device,typeof item.description === 'string' ? item.description.trim() : '');
+  }
+  renderPorts();
+}
+function telemetryAllowed() {
+  const active = document.activeElement;
+  const editing = active && $('servos').contains(active) && /^(INPUT|SELECT|TEXTAREA)$/.test(active.tagName) && !active.disabled;
+  return !busy() && online && connected() && !running() && !stopping && units.length > 0 && !document.hidden &&
+    !servoPointer && !editing && !live.sending && !live.pending.size;
+}
+async function refreshTelemetry() {
+  const ids = units.filter(u => !u.failed).map(u => u.id);
+  if (!ids.length) return;
+  const key = targetKey, rev = dataRevision;
+  try {
+    const data = await api('read',{ids},{timeout:Math.max(12000,ids.length*800)});
+    if (rev !== dataRevision || key !== targetKey || !telemetryAllowed()) return;
+    servoResult(data,ids);
+  } catch (error) {
+    if (rev === dataRevision && key === targetKey && online) servoNotice('自动刷新读数失败，请检查串口后重新连接。' + error.message);
+  }
 }
 function schedulePoll(delay) {
   clearTimeout(pollTimer);
@@ -450,6 +504,8 @@ async function poll() {
       if (units.length && connected() && s.state !== 'error') {
         await run('正在更新回放后的模式和位置…',task => refreshUnits(task));
       }
+    } else if (telemetryAllowed() && performance.now() - lastReadAt >= 1500) {
+      await refreshTelemetry();
     }
   } catch (error) { if (ticket === revision) offline(error.message); }
   finally { if (ticket === revision) schedulePoll(!online ? 4000 : running() ? 450 : 2300); }
@@ -460,7 +516,7 @@ bind('connect','正在连接…',async task => {
   const port = $('port').value, baudrate = integer($('baudrate').valueAsNumber,1,Number.MAX_SAFE_INTEGER,'波特率');
   if (!port || statusData.platform !== 'py') fail('请选择串口');
   await task.call('connect',{port,baudrate});
-  units = []; selected.clear(); scanned = false; servoNotice(''); renderServos();
+  cancelLive(); live.motionUntil.clear(); units = []; selected.clear(); scanned = false; lastReadAt = 0; servoNotice(''); renderServos();
   await readStatus(task);
   if (!connected()) fail('未能连接设备，请检查串口');
   report(statusData.simulated ? '已连接模拟器，不会驱动真机' : '已连接真机，扫描后可控制舵机');
@@ -474,7 +530,7 @@ function makeUnit(s, previous) {
   const observed = Number.isInteger(s.position) && s.position >= 0 && s.position <= 1000 ? s.position : '';
   return {id,mode,position:s.position,speed:s.speed,vin:s.vin,temp:s.temp,locked:s.locked,
     goal:same && previous.edited ? previous.goal : observed, edited:!!(same && previous.edited),
-    speedGoal:same ? previous.speedGoal : 0};
+    lastSent:same ? previous.lastSent : undefined, speedGoal:same ? previous.speedGoal : 0};
 }
 function servoResult(data, ids) {
   if (!Array.isArray(data?.servos)) fail('舵机读数格式有误');
@@ -494,6 +550,7 @@ function servoResult(data, ids) {
     units = [...old.values()];
   }
   units.sort((a,b) => a.id-b.id);
+  lastReadAt = performance.now();
   servoNotice(failedText([...failed])); renderServos();
   return failed.size;
 }
@@ -516,9 +573,29 @@ $('all').onchange = () => {
 };
 function toggleLocks(ids, lock) {
   if (!ids.length) return;
-  run(lock ? '正在锁定…' : '正在解锁…',async task => {
+  run(lock ? '正在刷新实时角度并锁定…' : '正在解锁…',async task => {
+    if (lock) {
+      // Refresh measured positions before torque on; stale goals can otherwise
+      // become an unintended target. The backend repeats the read and target
+      // write before and after enabling torque.
+      const reading = await task.call('read',{ids},{timeout:Math.max(12000,ids.length*800)});
+      if (servoResult(reading,ids)) fail('未能读取全部所选舵机的实时角度，已取消锁定。' + $('servoNote').textContent);
+      for (const u of units) if (ids.includes(u.id) && u.mode === 0) {
+        u.goal = u.position; u.edited = false; u.lastSent = u.position;
+      }
+      renderServos();
+    }
     const data = await task.call('lock',{ids,lock});
     const failed = new Set(data.failed || []);
+    if (lock) {
+      const positions = data.positions || {};
+      for (const u of units) if (ids.includes(u.id) && !failed.has(u.id)) {
+        const actual = positions[u.id] ?? positions[String(u.id)];
+        if (Number.isInteger(actual) && u.mode === 0) {
+          u.position = actual; u.goal = actual; u.edited = false; u.lastSent = actual;
+        }
+      }
+    }
     for (const u of units) if (ids.includes(u.id)) u.locked = failed.has(u.id) ? null : lock;
     servoNotice(failedText([...failed])); renderServos();
     report('已' + (lock ? '锁定 ' : '解锁 ') + data.count + ' 台' + (failed.size ? '，失败 ' + failed.size + ' 台' : ''),failed.size > 0);
@@ -538,6 +615,7 @@ function setMode(u, node) {
   if (u.mode === mode || ![0,1].includes(mode)) return;
   run('正在切换模式…',async task => {
     await task.call('mode',{id:u.id,mode});
+    live.motionUntil.delete(u.id);
     u.mode = mode; u.speedGoal = 0; u.goal = ''; u.edited = false; u.speed = u.position = null;
     renderServos(); await refreshUnits(task,[u.id]);
   });
@@ -585,21 +663,120 @@ function track(input, min, max, label, change) {
     slider.style.setProperty('--fill',valid ? 100*(v-min)/(max-min)+'%' : '0%');
     slider.setAttribute('aria-valuetext',valid ? String(v) : '暂未设定');
   }
-  input.oninput = () => { sync(); change(); };
-  slider.oninput = () => { input.value = slider.value; sync(); change(); };
+  input.oninput = () => { sync(); change('input'); };
+  slider.oninput = () => { input.value = slider.value; sync(); change('slider'); };
   row.append(el('span','',min),slider,el('span','',max)); sync(); return row;
+}
+function positionMarkText(u) {
+  return u.edited ? '目标位置尚未发送' : Number.isInteger(u.lastSent) ? '已发送目标 ' + u.lastSent : '目标位置 · 0 至 1000';
+}
+function refreshPositionMark(u) {
+  const mark = document.querySelector('#servos [data-pos-mark="' + u.id + '"]');
+  if (mark) mark.textContent = positionMarkText(u);
+}
+function cancelLive() {
+  clearTimeout(live.timer); live.timer = null; live.due = 0; live.settle = 0;
+  live.pending.clear(); live.epoch++;
+}
+function liveTiming(id, fallback) {
+  const node = $(id), value = node.valueAsNumber;
+  return Number.isInteger(value) && value >= Number(node.min) && value <= Number(node.max) ? value : fallback;
+}
+function liveInterval() { return liveTiming('liveInterval',DEFAULT_LIVE_INTERVAL); }
+function liveSettleTime() { return liveTiming('liveSettle',DEFAULT_LIVE_SETTLE); }
+for (const id of ['liveInterval','liveSettle']) $(id).onchange = () => {
+  try { numberOf($(id),$(id).ariaLabel || '持续移动选项'); }
+  catch (error) { report(error.message,true); }
+};
+function armLive(settle) {
+  if (live.timer || live.sending || !live.pending.size) return;
+  const now = performance.now(), due = Math.max(now + settle, live.lastSentAt + liveInterval());
+  live.due = due; live.timer = setTimeout(flushLive,Math.max(0,due-now));
+}
+function queueLiveMove(u, position, settle) {
+  if (!Number.isInteger(position) || position < 0 || position > 1000 || u.mode !== 0 || u.locked !== true) return;
+  if (!online || !connected() || busy() || running() || stopping) return;
+  let delay;
+  try { delay = numberOf($('moveDelay'),'移动时间'); }
+  catch (error) { report(error.message,true); return; }
+  live.pending.set(u.id,{id:u.id,position,delay}); live.settle = settle;
+  if (live.sending) return;
+  const now = performance.now(), due = Math.max(now + settle, live.lastSentAt + liveInterval());
+  if (live.timer) {
+    if (settle === 0 && due >= live.due) return;
+    clearTimeout(live.timer); live.timer = null;
+  }
+  live.due = due; live.timer = setTimeout(flushLive,Math.max(0,due-now));
+}
+async function flushLive(force = false) {
+  live.timer = null;
+  if (live.sending || !live.pending.size) return;
+  if (!online || !connected() || running() || stopping || (!force && busy())) { live.pending.clear(); return; }
+  const items = [...live.pending.values()]; live.pending.clear();
+  const epoch = live.epoch, key = targetKey, rev = dataRevision;
+  const task = {cancelled:false,controller:null};
+  const request = (async () => {
+    try {
+      await api('positions',{servos:items.map(({id,position}) => ({id,position})),delay:items[0].delay,
+        control_id:statusData.control_id},{task,timeout:8000});
+      const sentAt = performance.now();
+      live.lastSentAt = sentAt;
+      if (epoch === live.epoch && key === targetKey && rev === dataRevision) {
+        for (const item of items) {
+          live.motionUntil.set(item.id,sentAt + items[0].delay);
+          const current = units.find(u => u.id === item.id);
+          if (!current) continue;
+          if (current.goal === item.position || current.goal === String(item.position)) {
+            current.goal = item.position; current.edited = false; current.lastSent = item.position;
+          }
+          refreshPositionMark(current);
+        }
+      }
+    } catch (error) {
+      if (epoch === live.epoch) {
+        live.pending.clear();
+        if (key === targetKey && !task.cancelled) report('实时移动失败：' + error.message,true);
+      }
+    } finally {
+      live.sending = false;
+      if (live.inflight === request) live.inflight = null;
+      if (live.pending.size && online && connected() && !busy() && !running() && !stopping) armLive(live.settle);
+    }
+  })();
+  live.sending = true; live.inflight = request;
+  await request;
+}
+async function drainLive() {
+  clearTimeout(live.timer); live.timer = null;
+  if (live.inflight) { try { await live.inflight; } catch {} }
+  if (live.pending.size && online && connected() && !running() && !stopping) await flushLive(true);
+}
+async function waitForMotion(task, milliseconds) {
+  const end = performance.now() + milliseconds;
+  while (performance.now() < end) {
+    task.check();
+    await new Promise(resolve => setTimeout(resolve,Math.min(60,Math.max(1,end - performance.now()))));
+  }
+  task.check();
 }
 function positionControls(card, u) {
   const input = gate(numeric(u.goal,0,1000,'舵机 ' + u.id + ' 目标位置'),'control'); input.placeholder = '目标';
   const steps = el('div','steps'), foot = el('div','row');
-  const mark = el('span','hint grow');
-  function preview() { mark.textContent = u.edited ? '目标位置尚未发送' : Number.isInteger(u.lastSent) ? '已发送目标 ' + u.lastSent : '目标位置 · 0 至 1000'; }
+  const mark = el('span','hint grow'); mark.dataset.posMark = u.id;
+  let quiet = false;
+  function preview() { mark.textContent = positionMarkText(u); }
+  function change(source) {
+    u.goal = input.value; u.edited = true; preview();
+    if (!quiet) queueLiveMove(u,input.valueAsNumber,source === 'slider' ? 0 : liveSettleTime());
+  }
+  function syncInput(value) { quiet = true; input.value = value; input.oninput(); quiet = false; }
   function send(delta) {
     run('正在移动舵机 ' + u.id + '…',async task => {
       const base = numberOf(input,'目标位置'), position = integer(base+delta,0,1000,'目标位置');
       const delay = numberOf($('moveDelay'),'移动时间');
       await task.call('position',{id:u.id,position,delay});
-      input.value = position; input.oninput(); u.edited = false; u.lastSent = position; preview();
+      live.motionUntil.set(u.id,performance.now() + delay);
+      syncInput(position); u.goal = position; u.edited = false; u.lastSent = position; preview();
     });
   }
   for (const step of [-10,-1,0,1,10]) {
@@ -607,10 +784,28 @@ function positionControls(card, u) {
     else steps.append(gate(btn((step > 0 ? '+' : '') + step,'','',() => send(step),'舵机 ' + u.id + ' 微调 ' + step),'control'));
   }
   input.onkeydown = e => { if (e.key === 'Enter' && !e.repeat && !e.isComposing) { e.preventDefault(); send(0); } };
-  const range = track(input,0,1000,'舵机 ' + u.id + ' 目标位置滑块',() => { u.goal = input.value; u.edited = true; preview(); });
+  const range = track(input,0,1000,'舵机 ' + u.id + ' 目标位置滑块',change);
   preview(); foot.append(mark,gate(btn('移动','play','sm primary',() => send(0)),'control'));
   card.append(range,steps,foot);
 }
+bind('moveAll','正在移动全部位置舵机…',async task => {
+  const targets = units.filter(u => !u.failed && u.mode === 0);
+  if (!targets.length) fail('没有可移动的位置模式舵机');
+  const delay = numberOf($('moveDelay'),'移动时间');
+  const servos = targets.map(u => {
+    if (u.goal === '' || u.goal === null) fail('ID ' + u.id + ' 缺少目标位置');
+    return {id:u.id,position:integer(Number(u.goal),0,1000,'ID ' + u.id + ' 目标位置')};
+  });
+  await task.call('positions',{servos,delay},{timeout:Math.max(12000,servos.length*900)});
+  const sentAt = performance.now();
+  for (const item of servos) {
+    live.motionUntil.set(item.id,sentAt + delay);
+    const u = units.find(unit => unit.id === item.id);
+    if (u) { u.goal = item.position; u.edited = false; u.lastSent = item.position; u.locked = true; }
+  }
+  renderServos();
+  report('已将 ' + servos.length + ' 台位置模式舵机移到各自目标位置');
+});
 function speedControls(card,u) {
   const input = gate(numeric(u.speedGoal,-1000,1000,'舵机 ' + u.id + ' 设定速度'),'control');
   const row = el('div','flow'), hold = gate(btn('按住点动','hand','jog primary'),'control');
@@ -718,7 +913,7 @@ function endJog() {
 }
 async function stopAll() {
   if (stopping) return;
-  stopping = true; invalidatePoll(); closeDialog();
+  stopping = true; invalidatePoll(); cancelLive(); live.motionUntil.clear(); closeDialog();
   if (job) { job.cancelled = true; job.controller?.abort(); job = null; }
   endJog(); busyLabel('正在全局停止…'); updateControls();
   try {
@@ -729,6 +924,8 @@ async function stopAll() {
   finally { stopping = false; busyLabel(''); progressState(); updateControls(); schedulePoll(0); }
 }
 $('stop').onclick = $('dialogStop').onclick = stopAll;
+$('servos').addEventListener('pointerdown',() => { servoPointer = true; });
+for (const type of ['pointerup','pointercancel']) window.addEventListener(type,() => { servoPointer = false; },true);
 for (const type of ['pointerup','pointercancel']) window.addEventListener(type,e => { if (jog?.pointer === e.pointerId) endJog(); },true);
 window.addEventListener('pointermove',e => { if (jog?.pointer === e.pointerId && !(e.buttons & 1)) endJog(); },true);
 window.addEventListener('keyup',e => { if (jog?.key === e.key) endJog(); },true);
@@ -875,7 +1072,10 @@ for (const [key, step] of [['prevPage',-1],['nextPage',1]]) $(key).onclick = () 
 function capture(kind) {
   run('正在采集实时姿态…',async task => {
     const delay = numberOf($('delay'),'动作时间'), hold_ms = numberOf($('hold'),'停留时间');
-    const servos = units.filter(u => selected.has(u.id)).map(u => {
+    const chosen = units.filter(u => selected.has(u.id));
+    const unlocked = chosen.filter(u => u.locked !== true).map(u => u.id);
+    if (unlocked.length) fail('请先锁定所选舵机再录制。未锁定：' + unlocked.join('、'));
+    const servos = chosen.map(u => {
       if (u.failed || u.mode === null) fail('请先确认舵机 ' + u.id + ' 的模式');
       if (u.mode === 0) return {id:u.id,mode:0};
       const value = u.speedGoal === '' ? NaN : Number(u.speedGoal);
@@ -884,6 +1084,12 @@ function capture(kind) {
     if (!servos.length) fail('请先选择舵机');
     const at = kind === 'append' ? frames.length : index;
     if (kind === 'overwrite' && !await confirmChange('覆盖第 ' + (at+1) + ' 帧','将用实时姿态和当前录制时间替换这一帧。','确认覆盖')) return;
+    const settle = Math.max(0,...servos.map(s => (live.motionUntil.get(s.id) || 0) - performance.now()));
+    if (settle > 0) {
+      task.progress('等待舵机移动到位后采集实际姿态…');
+      await waitForMotion(task,settle);
+      task.progress('正在读取实际位置…');
+    }
     const data = await task.call('capture',{delay,hold_ms,servos});
     const action = normalizeAction(data.action,at+1);
     if (action.servos.length !== servos.length || !servos.every(s => action.servos.some(v => v.id === s.id && v.mode === s.mode))) fail('未完整采集选中舵机，草稿保持不变');
@@ -897,7 +1103,7 @@ function capture(kind) {
     renderServos();
     frames.splice(at,kind === 'overwrite' ? 1 : 0,action); changed(at);
     report('已录制到本地草稿第 ' + (at+1) + ' 帧');
-  });
+  },{flushLive:true});
 }
 $('capture').onclick = () => capture('append'); $('insert').onclick = () => capture('insert'); $('overwrite').onclick = () => capture('overwrite');
 function editFrame(create) {

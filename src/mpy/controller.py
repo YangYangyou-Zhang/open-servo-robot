@@ -150,7 +150,7 @@ class Controller:
         self.port, self.baudrate, self.simulated = port, baudrate, simulated
         self.player = Player(bus, sync_group)
         self.ids = []
-        self.ports = self.connect = None
+        self.ports = self.connect = self.port_details = None
         self.draft = None
         self.storage_free = None
         self.preflight = None
@@ -195,26 +195,72 @@ class Controller:
     def _lock(self, ids, lock):
         if type(lock) is not bool:
             raise ValueError('请指定锁定状态')
-        p, failed = self.player, []
+        p, failed, positions = self.player, [], {}
         for sid in check_ids(ids):
             try:
                 mode, speed = p.mode_of(sid)
-                if mode:
-                    p.ensure(sid, 1, True)
-                elif lock and p.bus.read_angle(sid) is None:
-                    raise OSError('未读到位置')
                 if lock:
-                    p.bus.servo_on(sid)
+                    if mode:
+                        p.ensure(sid, 1, True)
+                        p.bus.servo_on(sid)
+                    else:
+                        # Re-locking must hold the measured shaft angle. The
+                        # player writes it as target before and after torque on.
+                        position = p.hold(sid)
+                    if p.bus.is_locked(sid) is not True:
+                        failed.append(sid)
+                        continue
+                    if not mode:
+                        positions[sid] = position
                 else:
+                    if mode:
+                        p.ensure(sid, 1, True)
                     p.bus.servo_off(sid)
                     p.manual.pop(sid, None)
-                if p.bus.is_locked(sid) is not lock:
-                    failed.append(sid)
+                    if p.bus.is_locked(sid) is not False:
+                        failed.append(sid)
             except OSError:
                 failed.append(sid)
         count = len(ids) - len(failed)
         return dict(success=not failed, count=count, failed=failed,
-                    locked_servos=count if lock else 0, failed_servos=len(failed))
+                    positions=positions, locked_servos=count if lock else 0, failed_servos=len(failed))
+
+    def _positions(self, items, delay):
+        p = self.player
+        if not isinstance(items, list) or not items:
+            raise ValueError('请选择要移动的舵机')
+        delay = integer(delay, 0, 30000, '运动时间')
+        targets, seen = [], set()
+        for item in items:
+            if not isinstance(item, dict):
+                raise ValueError('舵机位置数据格式有误')
+            sid = check_id(item.get('id'))
+            if sid in seen:
+                raise ValueError('ID %d 重复' % sid)
+            seen.add(sid)
+            targets.append((sid, integer(item.get('position'), 0, 1000, '位置')))
+        p.idle()
+        p.require()
+        # Check the whole group before changing torque or sending targets.
+        # Commands already sent are not rolled back if a later write fails.
+        statuses = []
+        for sid, _ in targets:
+            mode, _ = p.mode_of(sid)
+            if mode != 0:
+                raise ValueError('ID %d 不是位置模式，不能接收位置目标' % sid)
+            locked = p.bus.is_locked(sid)
+            if locked not in (True, False):
+                raise OSError('ID %d 锁定状态读取失败，取消移动' % sid)
+            statuses.append(locked)
+        # Move all also works from released position servos. Every target is
+        # validated first; each released servo receives its requested target,
+        # then torque is enabled automatically and confirmed locked.
+        for (sid, position), locked in zip(targets, statuses):
+            if locked:
+                p.position(sid, position, delay)
+            else:
+                p.move_and_lock(sid, position, delay)
+        return {'success': True, 'moved': [sid for sid, _ in targets]}
 
     def _rename_id(self, data):
         old, new = integer(data['id'], 0, 254, 'ID'), check_id(data['new_id'])
@@ -305,7 +351,10 @@ class Controller:
             if op in ('begin', 'chunk', 'finish', 'files', 'download', 'delete', 'rename'):
                 return self._files(op, d, args, raw)
             if op == 'ports':
-                return {'ports': self.ports() if self.ports else []}
+                if self.port_details:
+                    details = self.port_details()
+                    return {'ports': [item['device'] for item in details], 'port_details': details}
+                return {'ports': self.ports() if self.ports else [], 'port_details': []}
             if op == 'connect' and self.connect:
                 self.connect(d['port'], integer(d.get('baudrate', 115200), 1200, 2000000, '波特率'))
                 return self.status()
@@ -321,6 +370,8 @@ class Controller:
                 return {'action': p.capture(d)}
             if op == 'position':
                 p.position(d['id'], d['position'], d.get('delay', 500))
+            elif op == 'positions':
+                return self._positions(d.get('servos'), d.get('delay', 500))
             elif op == 'mode':
                 p.ensure(d['id'], d['mode'], True)
             elif op == 'rename_id':
